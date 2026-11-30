@@ -14,7 +14,7 @@ export function SiteLayout({ active, children }) {
     </header>
     <main className="site-main">{children}</main>
     <footer className="site-foot">
-      <span>© {new Date().getFullYear()} {PUBLISHER}</span>
+      <span>© {new Date().getFullYear()} {PUBLISHER} | Digital Partner: ValamAI</span>
       <span><a href={href("/books/")}>Books</a> · <a href={href("/blog/")}>Blog</a> · <a href={href("/")}>Reading app</a></span>
     </footer>
   </div>;

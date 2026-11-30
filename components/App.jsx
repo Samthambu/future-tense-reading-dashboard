@@ -79,7 +79,7 @@ export default function App() {
       {view === "progress" && <Progress state={state} update={update} toast={toast} openIdea={openIdea} />}
 
       <footer className="foot">
-        <span>© {new Date().getFullYear()} {PUBLISHER}</span>
+        <span>© {new Date().getFullYear()} {PUBLISHER} | Digital Partner: ValamAI</span>
         <span><a href={href("/books/")} style={{ color: "var(--orange)", fontWeight: 700, textDecoration: "none" }}>Books</a> · <a href={href("/blog/")} style={{ color: "var(--orange)", fontWeight: 700, textDecoration: "none" }}>Blog</a></span>
       </footer>
     </main>
