@@ -2,8 +2,10 @@ import Document, { Html, Head, Main, NextScript } from "next/document";
 import adminConfig from "../admin.config.json";
 import { SETTINGS } from "../data/books";
 import { cspSources, activeTrackers } from "../lib/tracking";
+import { createHash } from "node:crypto";
 
 const T = cspSources(SETTINGS);
+const hashes = T.inline.map(js => "'sha256-" + createHash("sha256").update(js, "utf8").digest("base64") + "'").join(" ");
 const add = s => (s ? " " + s : "");
 
 /* Content Security Policy.
@@ -14,7 +16,7 @@ const add = s => (s ? " " + s : "");
 const origin = u => { try { return new URL(u).origin; } catch (e) { return ""; } };
 const csp = admin => [
   "default-src 'self'",
-  "script-src 'self'" + (admin ? "" : add(T.script)),
+  "script-src 'self'" + (admin ? "" : add(T.script) + add(hashes)),
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "img-src 'self' data: blob:" + (admin ? " https://avatars.githubusercontent.com" : add(T.img)),

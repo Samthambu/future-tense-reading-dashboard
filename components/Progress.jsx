@@ -5,7 +5,7 @@ import { exportData, clearAllData } from "../lib/storage";
 import { resetConsent } from "./Tracking";
 import { activeTrackers } from "../lib/tracking";
 import { SETTINGS as _S } from "../data/books";
-const TRACKING_ON = activeTrackers(_S).some(t => !t.meta);
+const TRACKING_ON = activeTrackers(_S).some(t => !t.meta) || ((_S.tracking || {}).custom || []).some(c => c && c.enabled);
 
 export function Progress({ state, update, toast, openIdea }) {
   const [confirm, setConfirm] = useState(false);

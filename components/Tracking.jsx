@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { SETTINGS } from "../data/books";
-import { activeTrackers } from "../lib/tracking";
+import { activeTrackers, activeCustom, parseCustom } from "../lib/tracking";
 
 /* Loads the tracking tools switched on in Admin → Analytics, after the visitor
    accepts (when consent is required). Scripts are added from here rather than
@@ -11,6 +11,11 @@ const addScript = src => { const s = document.createElement("script"); s.async =
 function load(list) {
   if (window.__ftTrackingLoaded) return;
   window.__ftTrackingLoaded = true;
+  for (const c of activeCustom(SETTINGS)) {
+    const p = parseCustom(c.code);
+    p.inline.forEach(js => { const s = document.createElement("script"); s.textContent = js; document.head.appendChild(s); });
+    p.src.forEach(addScript);
+  }
   const g = list.filter(t => t.key === "ga4" || t.key === "gads");
   if (g.length || list.some(t => t.key === "gtm")) {
     window.dataLayer = window.dataLayer || [];
@@ -42,10 +47,11 @@ function load(list) {
 
 export function Tracking() {
   const list = activeTrackers(SETTINGS).filter(t => !t.meta);
+  const hasCustom = activeCustom(SETTINGS).length > 0;
   const needConsent = (SETTINGS.tracking || {}).consent !== false;
   const [ask, setAsk] = useState(false);
   useEffect(() => {
-    if (process.env.FT_PREVIEW || !list.length || location.pathname.startsWith("/admin")) return;
+    if (process.env.FT_PREVIEW || (!list.length && !hasCustom) || location.pathname.startsWith("/admin")) return;
     let choice = null;
     try { choice = localStorage.getItem(CONSENT_KEY); } catch (e) {}
     if (!needConsent || choice === "yes") load(list);
