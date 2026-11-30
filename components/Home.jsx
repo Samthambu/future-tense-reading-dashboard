@@ -20,7 +20,7 @@ export function Home({ state, go, openIdea, openBook }) {
   const sched = DAILY[todayKey(now)];
   const custom = sched && sched.type === "custom" && sched.title ? sched : null;
   const picked = sched && sched.type === "idea" ? ideaById(sched.ideaId) : null;
-  const daily = custom || picked || (plan ? plan.ideas[now.getDate() - plan.calendar.firstDay] : ALL_IDEAS[day % ALL_IDEAS.length]);
+  const daily = custom || picked || (plan ? plan.ideas[now.getDate() - plan.calendar.firstDay] : ALL_IDEAS[Math.floor(day / 2) % ALL_IDEAS.length]);
   const dailyTag = custom || picked ? "Today’s idea" : plan ? (plan.unitLabel || "Idea") + " " + daily.n + " of " + plan.title : "Today’s idea";
   const [showDaily, setShowDaily] = useState(false);
   const totalDone = Object.keys(state.completed).length;

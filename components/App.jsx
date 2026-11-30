@@ -10,6 +10,7 @@ import { Journal, JournalEditor } from "./Journal";
 import { Progress } from "./Progress";
 import { Search } from "./Search";
 import { href } from "../lib/links";
+import { WhatsAppButton } from "./WhatsAppButton";
 
 export default function App() {
   const [state, update] = useReaderState();
@@ -84,6 +85,7 @@ export default function App() {
       </footer>
     </main>
 
+    <WhatsAppButton hidden={view === "explore"} />
     <nav className="bottomnav" aria-label="Main navigation">{nav("navbtn")}</nav>
 
     {bookSheet && <BookSheet book={bookSheet} state={state} onClose={() => setBookSheet(null)} openIdea={openIdea} />}

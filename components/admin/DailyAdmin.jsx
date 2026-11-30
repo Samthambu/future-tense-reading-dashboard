@@ -64,7 +64,7 @@ export function DailyAdmin({ ctx }) {
               {d}{daily[key(d)] && <i />}
             </button>)}
         </div>
-        <p className="small muted" style={{ margin: "10px 2px 0" }}><span className="cal-dot" /> Scheduled · other days are automatic{plan ? ". " + plan.title + " runs its dated plan this month." : "."}</p>
+        <p className="small muted" style={{ margin: "10px 2px 0" }}><span className="cal-dot" /> Scheduled · on other days a new idea from the books is picked automatically every 2 days{plan ? " (this month " + plan.title + " runs its dated plan instead)" : ""}.</p>
       </div>
 
       <div className="card">

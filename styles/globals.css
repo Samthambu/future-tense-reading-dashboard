@@ -583,3 +583,12 @@ button.arow:hover{border-color:var(--orange)}
 .adduser .abtn{min-height:44px}
 @media(max-width:640px){.adduser{grid-template-columns:1fr}}
 .sheet .prose{font-size:18px}
+
+/* floating WhatsApp button */
+.wa-fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:45;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.22);text-decoration:none;transition:transform .2s}
+.wa-fab:hover{transform:scale(1.06)}
+.wa-fab:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wa-tip{position:absolute;right:66px;white-space:nowrap;background:var(--brown);color:var(--on-brown);font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s}
+.wa-fab:hover .wa-tip,.wa-fab:focus-visible .wa-tip{opacity:1}
+@media(min-width:900px){.wa-fab{bottom:28px;right:28px}}
+.site ~ .wa-fab,.site .wa-fab{bottom:24px}

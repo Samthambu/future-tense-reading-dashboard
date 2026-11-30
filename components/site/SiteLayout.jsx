@@ -1,6 +1,7 @@
 import { SETTINGS, PUBLISHER } from "../../data/books";
 import { href } from "../../lib/links";
 import { Brand } from "../ui";
+import { WhatsAppButton } from "../WhatsAppButton";
 
 export function SiteLayout({ active, children }) {
   const nav = [["/", "Read", "read"], ["/books/", "Books", "books"], ["/blog/", "Blog", "blog"]];
@@ -13,6 +14,7 @@ export function SiteLayout({ active, children }) {
       </nav>
     </header>
     <main className="site-main">{children}</main>
+    <WhatsAppButton />
     <footer className="site-foot">
       <span>© {new Date().getFullYear()} {PUBLISHER} | Digital Partner: ValamAI</span>
       <span><a href={href("/books/")}>Books</a> · <a href={href("/blog/")}>Blog</a> · <a href={href("/")}>Reading app</a></span>
