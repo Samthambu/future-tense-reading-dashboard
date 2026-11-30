@@ -22,9 +22,26 @@ export function StatusBadge({ s }) {
 export function BooksAdmin({ ctx }) {
   const [editing, setEditing] = useState(null); // id, or "new"
   const [filter, setFilter] = useState("all");
+  const [order, setOrder] = useState(null); // list of book ids while reordering
+  const [busy, setBusy] = useState(false);
   const { content } = ctx;
+  const canOrder = can(ctx.role, "books.status");
   if (editing) return <BookEditor ctx={ctx} id={editing === "new" ? null : editing} onDone={() => setEditing(null)} />;
-  const list = content.books.filter(b => filter === "all" || b.status === filter);
+  const ids = order || content.books.map(b => b.id);
+  const ordered = ids.map(id => content.books.find(b => b.id === id)).filter(Boolean);
+  const list = ordered.filter(b => filter === "all" || b.status === filter);
+  const reorder = filter === "all" && canOrder;
+  const move = (i, d) => { const a = [...ids]; const [x] = a.splice(i, 1); a.splice(i + d, 0, x); setOrder(a); };
+  const saveOrder = async () => {
+    setBusy(true);
+    try {
+      const changes = ordered.map((b, i) => ({ path: "content/books/" + b.id + ".json", json: { ...ctx.files["content/books/" + b.id + ".json"], order: i + 1 } }))
+        .filter(c => ctx.files[c.path] && ctx.files[c.path].order !== c.json.order);
+      if (changes.length) await ctx.save(changes, "Reorder books");
+      setOrder(null); ctx.toast(changes.length ? ctx.saveNote : "Nothing changed.");
+    } catch (e) { ctx.toast(e.message); }
+    setBusy(false);
+  };
   return <div>
     <div className="ahead">
       <div><h1>Books</h1><p className="muted">{content.books.length} books · {content.books.filter(b => b.status === "available").length} live</p></div>
@@ -34,8 +51,16 @@ export function BooksAdmin({ ctx }) {
       {[["all", "All"], ...STATUSES.map(s => [s, STATUS_LABEL[s]])].map(([v, l]) =>
         <button key={v} className={"chip" + (filter === v ? " on" : "")} onClick={() => setFilter(v)}>{l}</button>)}
     </div>
+    {reorder && <p className="af-hint" style={{ margin: "0 0 10px" }}>Use the arrows to set the order books appear in across the site (library, home page and book lists). The first live book is also the one new visitors see first.</p>}
+    {order && <div className="anote warn" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}><b style={{ flex: 1 }}>New order not saved yet.</b><button className="abtn ghost sm" onClick={() => setOrder(null)} disabled={busy}>Cancel</button><button className="abtn primary sm" onClick={saveOrder} disabled={busy}>{busy ? "Saving…" : "Save order"}</button></div>}
     {list.length === 0 ? <div className="empty"><h3>No books here</h3><p>Add a book to get started.</p></div> :
-      <div className="alist">{list.map(b => <button key={b.id} className="arow" onClick={() => setEditing(b.id)}>
+      <div className="alist">{list.map((b, i) => <div key={b.id} className="arow-wrap">
+        {reorder && <div className="ord">
+          <span className="ord-n">{i + 1}</span>
+          <button className="iconbtn sm" onClick={() => move(i, -1)} disabled={i === 0 || busy} aria-label={"Move " + b.title + " up"}><Icon name="up" /></button>
+          <button className="iconbtn sm" onClick={() => move(i, 1)} disabled={i === list.length - 1 || busy} aria-label={"Move " + b.title + " down"}><Icon name="down" /></button>
+        </div>}
+        <button className="arow" onClick={() => setEditing(b.id)} disabled={!!order}>
         <BookCover book={b} />
         <div className="arow-main">
           <b>{b.title}</b>
@@ -44,7 +69,7 @@ export function BooksAdmin({ ctx }) {
         <span className="arow-price">{formatPrice(b.price, ctx.content.settings.currency) || <span className="muted small">No price</span>}</span>
         <StatusBadge s={b.status} />
         <Icon name="right" />
-      </button>)}</div>}
+      </button></div>)}</div>}
   </div>;
 }
 

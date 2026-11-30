@@ -1,5 +1,10 @@
 import Document, { Html, Head, Main, NextScript } from "next/document";
 import adminConfig from "../admin.config.json";
+import { SETTINGS } from "../data/books";
+import { cspSources, activeTrackers } from "../lib/tracking";
+
+const T = cspSources(SETTINGS);
+const add = s => (s ? " " + s : "");
 
 /* Content Security Policy.
    GitHub Pages cannot send custom HTTP headers, so the policy is set with a
@@ -9,13 +14,13 @@ import adminConfig from "../admin.config.json";
 const origin = u => { try { return new URL(u).origin; } catch (e) { return ""; } };
 const csp = admin => [
   "default-src 'self'",
-  "script-src 'self'",
+  "script-src 'self'" + (admin ? "" : add(T.script)),
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  "img-src 'self' data: blob:" + (admin ? " https://avatars.githubusercontent.com" : ""),
+  "img-src 'self' data: blob:" + (admin ? " https://avatars.githubusercontent.com" : add(T.img)),
   "worker-src 'self'",
   "manifest-src 'self'",
-  "connect-src 'self'" + (admin ? " https://api.github.com " + origin(adminConfig.authUrl) : ""),
+  "connect-src 'self'" + (admin ? " https://api.github.com " + origin(adminConfig.authUrl) : add(T.connect)),
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'none'",
@@ -31,6 +36,7 @@ export default class MyDocument extends Document {
         <Head>
           {prod && <meta httpEquiv="Content-Security-Policy" content={csp(admin)} />}
           <meta name="referrer" content="strict-origin-when-cross-origin" />
+          {activeTrackers(SETTINGS).filter(t => t.meta).map(t => <meta key={t.key} name={t.meta} content={t.id} />)}
           <meta name="theme-color" content="#4A120B" />
           <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
           {!admin && <link rel="manifest" href="/manifest.webmanifest" />}

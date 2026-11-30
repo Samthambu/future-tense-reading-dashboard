@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { BOOKS, assetUrl, bookNowUrl, priceOf } from "../data/books";
 import { Icon } from "./ui";
+import { track } from "../lib/track";
 
 /* "From the library": a 3D carousel of every book. The chosen book sits in the
    centre; neighbours tilt away. Arrows, tapping a side book, swiping and the
@@ -76,7 +77,7 @@ export function BookCarousel({ openIdea, openBook, state }) {
         <button className="flow-arrow next" onClick={() => go(a + 1)} aria-label="Next book"><Icon name="right" /></button>
       </div>
       <div className="flow-buy">
-        {buy && <a className="btn btn-primary" href={buy} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" />{live ? "Book now" + (price ? " · " + price : "") : "Pre-order on WhatsApp"}</a>}
+        {buy && <a className="btn btn-primary" href={buy} target="_blank" rel="noopener noreferrer" onClick={() => track("book_now_click", { book_title: cur.title, book_id: cur.id, page_path: location.pathname + location.hash })}><Icon name="whatsapp" />{live ? "Book now" + (price ? " · " + price : "") : "Pre-order on WhatsApp"}</a>}
         <button className="flow-about" onClick={() => openBook(cur)}>About this book</button>
       </div>
     </div>
