@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Icon } from "../ui";
-import { Field, Text, Area, Select, Section } from "./fields";
+import { Field, Text, Area, Select, Section, MarkdownEditor } from "./fields";
 import { todayKey } from "../../lib/content";
 
 /* Calendar for Today's idea. A scheduled date overrides the automatic choice
@@ -12,6 +12,7 @@ export function DailyAdmin({ ctx }) {
   const daily = content.daily || {};
   const [draft, setDraft] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [uploads, setUploads] = useState({});
   const books = content.books.filter(b => b.status !== "draft" && b.ideas.length);
   const ideaTitle = id => { const [b, n] = String(id).split(":"); const bk = content.books.find(x => x.id === b); const i = bk && bk.ideas[Number(n) - 1]; return i ? i.title + " · " + bk.title : "Missing idea"; };
 
@@ -23,7 +24,12 @@ export function DailyAdmin({ ctx }) {
 
   const persist = async (next, msg) => {
     setBusy(true);
-    try { await save([{ path: "content/daily.json", json: next }], msg); setDraft(null); toast(ctx.saveNote); }
+    try {
+      const used = JSON.stringify(next);
+      await save([{ path: "content/daily.json", json: next },
+        ...Object.entries(uploads).filter(([p]) => used.includes(p.replace(/^public/, ""))).map(([path, u]) => ({ path, ...u }))], msg);
+      setDraft(null); setUploads({}); toast(ctx.saveNote);
+    }
     catch (e) { toast(e.message); }
     setBusy(false);
   };
@@ -84,7 +90,9 @@ export function DailyAdmin({ ctx }) {
           </> : <>
             <Field label="Title" required><Text value={entry.title} onChange={v => setD("title", v)} /></Field>
             <Field label="Bible reference"><Text value={entry.ref} onChange={v => setD("ref", v)} /></Field>
-            <Field label="Text" required count={entry.text || ""} hint="The first sentence shows on the home card; the rest opens when readers tap it."><Area value={entry.text} onChange={v => setD("text", v)} rows={6} /></Field>
+            <Field label="Text" required hint="The first sentence shows on the home card; the full text opens when readers tap it.">
+              <MarkdownEditor value={entry.text || ""} onChange={v => setD("text", v)} rows={9} uploads={uploads} setUploads={setUploads} toast={toast} folder="daily" name={"idea-" + sel} placeholder={"Start with one clear sentence. It shows on the home card.\n\nThen go deeper. Use **bold**, lists, quotes or a ## subheading."} />
+            </Field>
             <Field label="Reflection question"><Area value={entry.question} onChange={v => setD("question", v)} rows={2} /></Field>
           </>}
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>

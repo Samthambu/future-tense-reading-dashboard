@@ -18,10 +18,14 @@ export function UsersAdmin({ ctx }) {
     if (l.toLowerCase() === (owner || "").toLowerCase() || users.some(u => u.github.toLowerCase() === l.toLowerCase())) { toast("That person already has access."); return; }
     setBusy(true);
     try {
-      await backend.invite(l);
+      let invited = true;
+      try { await backend.invite(l); }
+      catch (e) { if (e.status === 403 || e.status === 404) invited = false; else throw e; }
       await write([...users, { github: l, role, added: new Date().toISOString().slice(0, 10), addedBy: user.login }], "Add " + ROLES[role].label + ": " + l);
       setLogin("");
-      toast(backend.kind === "github" ? "Invited " + l + ". They must accept the email invite from GitHub before signing in." : "Added " + l + ".");
+      toast(backend.kind !== "github" ? "Added " + l + "." : invited
+        ? "Invited " + l + ". They must accept the email invite from GitHub before signing in."
+        : "Saved " + l + " as " + ROLES[role].label + ". Only the repository owner (" + owner + ") can send the GitHub invite: ask them to add " + l + " under the repo’s Settings → Collaborators.");
     } catch (e) { toast(e.message); }
     setBusy(false);
   };
@@ -43,11 +47,12 @@ export function UsersAdmin({ ctx }) {
     <div className="roles">{Object.entries(ROLES).map(([k, r]) => <div key={k} className="card"><b>{r.label}</b><p className="small muted" style={{ margin: "4px 0 0" }}>{r.about}</p></div>)}</div>
 
     <Section title="Add a user">
-      <div className="agrid" style={{ alignItems: "end" }}>
-        <Field label="GitHub username" hint="They need a free GitHub account. GitHub emails them an invite to accept."><Text value={login} onChange={setLogin} placeholder="e.g. ralson-dev" onKeyDown={e => e.key === "Enter" && add()} /></Field>
-        <Field label="Role"><Select value={role} onChange={setRole} options={[["editor", "Editor"], ["admin", "Admin"], ["superadmin", "Super admin"]]} /></Field>
+      <div className="adduser">
+        <label className="af"><span className="af-l">GitHub username</span><Text value={login} onChange={setLogin} placeholder="e.g. ralson-dev" onKeyDown={e => e.key === "Enter" && add()} /></label>
+        <label className="af"><span className="af-l">Role</span><Select value={role} onChange={setRole} options={[["editor", "Editor"], ["admin", "Admin"], ["superadmin", "Super admin"]]} /></label>
+        <button className="abtn primary" onClick={add} disabled={busy}><Icon name="plus" />{busy ? "Adding…" : "Add user"}</button>
       </div>
-      <button className="abtn primary" onClick={add} disabled={busy}><Icon name="plus" />{busy ? "Adding…" : "Add user"}</button>
+      <p className="af-hint" style={{ marginTop: 8 }}>They need a free GitHub account. GitHub emails them an invite to the repository, which they accept before signing in.</p>
     </Section>
 
     <Section title={"People with access (" + (users.length + 1) + ")"}>
@@ -67,6 +72,6 @@ export function UsersAdmin({ ctx }) {
         </div>)}
       </div>
     </Section>
-    {backend.kind === "github" && <p className="af-hint">On a free private GitHub repo, the roles are enforced by this dashboard. Anyone you add can technically edit the repo on GitHub itself, so add only people you trust.</p>}
+    {backend.kind === "github" && <p className="af-hint">Roles are enforced by this dashboard. Everyone you add can also edit the repository on GitHub itself, so add only people you trust.</p>}
   </div>;
 }
