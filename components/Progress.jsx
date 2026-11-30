@@ -2,6 +2,10 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { PUBLISHER, TAGLINE, SITE_URL, CATEGORIES, BOOKS, ALL_IDEAS, ideaById, bookById, AVAILABLE } from "../data/books";
 import { Icon, Brand, BookCover, ProgressBar, Sheet, bookStats, VIEWS } from "./ui";
 import { exportData, clearAllData } from "../lib/storage";
+import { resetConsent } from "./Tracking";
+import { activeTrackers } from "../lib/tracking";
+import { SETTINGS as _S } from "../data/books";
+const TRACKING_ON = activeTrackers(_S).some(t => !t.meta);
 
 export function Progress({ state, update, toast, openIdea }) {
   const [confirm, setConfirm] = useState(false);
@@ -74,7 +78,7 @@ export function Progress({ state, update, toast, openIdea }) {
 
     <h2 className="h-sec">Your data</h2>
     <div className="card">
-      <p style={{ marginTop: 0 }}>Everything you do here is stored only in this browser. Nothing is uploaded. Download a copy to keep a backup, or delete it all from this device.</p>
+      <p style={{ marginTop: 0 }}>Your progress, saved ideas and reflections are stored only in this browser and are never uploaded. Download a copy to keep a backup, or delete it all from this device.{TRACKING_ON && <> We also collect anonymous visit statistics to improve the site. <button className="linkbtn" onClick={resetConsent}>Cookie settings</button></>}</p>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
         <button className="btn btn-ghost" onClick={() => exportData(state).then(r => r === "saved" && toast("Your data has been downloaded"), e => toast(e.message))}>Download my data</button>
         {!wipe ? <button className="btn btn-ghost" onClick={() => setWipe(true)}><Icon name="trash" />Delete all my data</button> :

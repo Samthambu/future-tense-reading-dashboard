@@ -72,7 +72,11 @@ export function SettingsAdmin({ ctx }) {
     </Section>
 
     <Section title="Categories">
-      <div className="acats">{(form.categories || []).map(c => <span key={c} className="acat">{c} <span className="muted small">({inUse(c)})</span>
+      <p className="af-hint" style={{ marginTop: 0 }}>The Library and Books pages group books by category in this order. Use the arrows to reorder.</p>
+      <div className="acats">{(form.categories || []).map((c, i, all) => <span key={c} className="acat">
+        <button aria-label={"Move " + c + " earlier"} disabled={i === 0} onClick={() => { const a = [...all]; a.splice(i - 1, 0, a.splice(i, 1)[0]); set("categories", a); }}><Icon name="left" /></button>
+        {c} <span className="muted small">({inUse(c)})</span>
+        <button aria-label={"Move " + c + " later"} disabled={i === all.length - 1} onClick={() => { const a = [...all]; a.splice(i + 1, 0, a.splice(i, 1)[0]); set("categories", a); }}><Icon name="right" /></button>
         <button aria-label={"Remove " + c} disabled={inUse(c) > 0} title={inUse(c) ? "Move its books to another category first" : "Remove"} onClick={() => set("categories", form.categories.filter(x => x !== c))}><Icon name="x" /></button></span>)}</div>
       <div style={{ display: "flex", gap: 8, marginTop: 10, maxWidth: 420 }}>
         <input className="ai" value={newCat} onChange={e => setNewCat(e.target.value)} onKeyDown={e => e.key === "Enter" && addCat()} placeholder="New category" maxLength={40} />

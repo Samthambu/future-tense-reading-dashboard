@@ -12,6 +12,7 @@ import { BlogAdmin } from "./BlogAdmin";
 import { DailyAdmin } from "./DailyAdmin";
 import { SettingsAdmin } from "./SettingsAdmin";
 import { UsersAdmin } from "./UsersAdmin";
+import { AnalyticsAdmin } from "./AnalyticsAdmin";
 
 const PREVIEW = !!process.env.FT_PREVIEW;
 const configured = !/YOUR-/.test(config.owner + config.repo);
@@ -21,6 +22,7 @@ const NAV = [
   ["books", "Books", "library", "books"],
   ["blog", "Blog", "blog", "blog"],
   ["daily", "Today’s idea", "calendar", "daily"],
+  ["analytics", "Analytics", "progress", "settings"],
   ["settings", "Settings", "settings", "settings"],
   ["users", "Users", "users", "users"]
 ];
@@ -151,6 +153,7 @@ function AdminShell({ session, setSession, signOut, toast }) {
       {view === "books" && <BooksAdmin ctx={ctx} />}
       {view === "blog" && can(role, "blog") && <BlogAdmin ctx={ctx} />}
       {view === "daily" && can(role, "daily") && <DailyAdmin ctx={ctx} />}
+      {view === "analytics" && can(role, "settings") && <AnalyticsAdmin ctx={ctx} />}
       {view === "settings" && can(role, "settings") && <SettingsAdmin ctx={ctx} />}
       {view === "users" && can(role, "users") && <UsersAdmin ctx={ctx} />}
     </div>

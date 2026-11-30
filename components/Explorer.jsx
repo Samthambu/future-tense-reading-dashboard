@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { PUBLISHER, TAGLINE, SITE_URL, CATEGORIES, BOOKS, ALL_IDEAS, ideaById, bookById, AVAILABLE } from "../data/books";
 import { BookNow } from "./site/BookNow";
+import { track } from "../lib/track";
 import { Icon, Brand, BookCover, ProgressBar, Sheet, bookStats, VIEWS } from "./ui";
 
 export function Explorer({ state, update, bookId, index, setIndex, toast, openJournal }) {
@@ -15,7 +16,8 @@ export function Explorer({ state, update, bookId, index, setIndex, toast, openJo
     update(s => ({ ...s, position: { ...s.position, [book.id]: index }, lastBook: book.id }));
   }, [book.id, index]);
 
-  const markDone = (v = true) => update(s => {
+  const markDone = (v = true) => { if (v && !done) track("idea_read", { book_title: book.title, book_id: book.id, idea_title: idea.title }); return markDoneRaw(v); };
+  const markDoneRaw = (v = true) => update(s => {
     const c = { ...s.completed };
     if (v) c[idea.id] = Date.now(); else delete c[idea.id];
     return { ...s, completed: c };
