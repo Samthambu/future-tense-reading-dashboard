@@ -1,13 +1,15 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { PUBLISHER, TAGLINE, SITE_URL, CATEGORIES, BOOKS, ALL_IDEAS, ideaById, bookById, AVAILABLE } from "../data/books";
 import { DAILY } from "../data/books";
-import { InstallCard } from "./Pwa";
-import { ReadingNow, booksInProgress } from "./ReadingNow";
-import { BookCarousel } from "./Carousel";
 import { todayKey } from "../lib/content";
 import { Icon, Brand, BookCover, ProgressBar, Sheet, bookStats, VIEWS } from "./ui";
 
 export function Home({ state, go, openIdea, openBook }) {
+  const book = bookById(state.lastBook) || AVAILABLE[0];
+  const s = bookStats(book, state);
+  const pos = state.position[book.id] || 0;
+  const hour = new Date().getHours();
+  const greet = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   const day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
   const now = new Date();
   const plan = BOOKS.find(b => b.calendar && now.getMonth() + 1 === b.calendar.month &&
@@ -21,21 +23,35 @@ export function Home({ state, go, openIdea, openBook }) {
   const dailyTag = custom || picked ? "Today’s idea" : plan ? (plan.unitLabel || "Idea") + " " + daily.n + " of " + plan.title : "Today’s idea";
   const [showDaily, setShowDaily] = useState(false);
   const totalDone = Object.keys(state.completed).length;
-  const inProgress = booksInProgress(state);
   const reflections = Object.values(state.journal).filter(j => (j.thought || j.response || "").trim()).length;
 
   return <div className="fade">
-    <ReadingNow state={state} openIdea={openIdea} openBook={openBook} go={go} />
+    <section className="hero">
+      <div>
+        <p className="greet">{greet}, reader</p>
+        <h1>{book.title}</h1>
+        <p>{book.blurb}</p>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <button className="btn btn-primary" onClick={() => openIdea(book.id, pos)}>
+            <Icon name="book" />{s.done ? "Continue reading" : "Start reading"}
+          </button>
+          <button className="btn btn-ghost" style={{ color: "#FBE9C9", borderColor: "rgba(251,233,201,.35)" }} onClick={() => openBook(book)}>About this book</button>
+        </div>
+      </div>
+      <BookCover book={book} large />
+    </section>
 
-    <InstallCard />
     <div className="grid2" style={{ marginTop: 16 }}>
       <div className="card">
-        <h3 style={{ fontSize: 18 }}>Your reading</h3>
-        <p className="muted small" style={{ margin: "4px 0 12px" }}>{inProgress.length ? inProgress.length + (inProgress.length === 1 ? " book" : " books") + " in progress" : "Pick a book to begin"}</p>
-        {inProgress.slice(0, 3).map(b => { const st = bookStats(b, state); const p = state.position[b.id] || 0; return <button key={b.id} className="mini-row" onClick={() => openIdea(b.id, p)}>
-          <span className="mini-t"><b>{b.title}</b><span className="small muted">{st.done} of {st.total} · {st.pct}%</span></span>
-          <ProgressBar value={st.pct} />
-        </button>; })}
+        <h3 style={{ fontSize: 18 }}>Continue reading</h3>
+        <p className="muted small" style={{ margin: "4px 0 14px" }}>
+          {book.unitLabel || "Idea"} {pos + 1} of {s.total}: {book.ideas[pos].title}
+        </p>
+        <ProgressBar value={s.pct} />
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 12 }}>
+          <span className="small muted">{s.done} of {s.total} ideas complete</span>
+          <button className="linkbtn" onClick={() => openIdea(book.id, pos)}>Resume</button>
+        </div>
         <div className="stats">
           <div className="stat"><b>{totalDone}</b><span>Ideas read</span></div>
           <div className="stat"><b>{Object.keys(state.saved).length}</b><span>Saved</span></div>
@@ -60,7 +76,13 @@ export function Home({ state, go, openIdea, openBook }) {
       {custom.question && <div className="question"><div className="q-l">Reflect</div><p>{custom.question}</p></div>}
     </Sheet>}
 
-    <BookCarousel state={state} openIdea={openIdea} openBook={openBook} />
+    <h2 className="h-sec">From the library</h2>
+    <div className="shelf">
+      {BOOKS.map(b => <div key={b.id} className="bookitem">
+        <BookCover book={b} onClick={() => openBook(b)} />
+        <div className="meta"><b>{b.title}</b><span className="muted">{b.category}</span></div>
+      </div>)}
+    </div>
   </div>;
 }
 
