@@ -5,6 +5,9 @@ import { InstallCard } from "./Pwa";
 import { ReadingNow, booksInProgress } from "./ReadingNow";
 import { BookCarousel } from "./Carousel";
 import { todayKey } from "../lib/content";
+import { Markdown, plainText } from "./site/Markdown";
+
+const firstSentence = t => { const p = plainText(t); return (p.match(/^.*?[.!?](?=\s+[A-Z“"]|$)/) || [p])[0]; };
 import { Icon, Brand, BookCover, ProgressBar, Sheet, bookStats, VIEWS } from "./ui";
 
 export function Home({ state, go, openIdea, openBook }) {
@@ -45,7 +48,7 @@ export function Home({ state, go, openIdea, openBook }) {
       <div className="card daily">
         <span className="tag">{dailyTag}</span>
         <h3>{daily.title}</h3>
-        <p style={{ margin: "0 0 10px", fontFamily: "var(--serif)" }}>{(daily.text.match(/^.*?[.!?](?=\s+[A-Z“"]|$)/) || [daily.text])[0]}</p>
+        <p style={{ margin: "0 0 10px", fontFamily: "var(--serif)" }}>{firstSentence(daily.text)}</p>
         <p className="small muted" style={{ margin: "0 0 14px" }}>{daily.ref}</p>
         <button className="btn btn-dark" onClick={() => custom ? setShowDaily(true) : openIdea(daily.bookId, daily.n - 1)}>Read today’s idea</button>
       </div>
@@ -56,7 +59,7 @@ export function Home({ state, go, openIdea, openBook }) {
         <div><span className="small muted">Today’s idea{custom.ref ? " · " + custom.ref : ""}</span><h2 style={{ fontSize: 26 }}>{custom.title}</h2></div>
         <button className="iconbtn" onClick={() => setShowDaily(false)} aria-label="Close"><Icon name="x" /></button>
       </div>
-      <p style={{ fontFamily: "var(--serif)", fontSize: 18, lineHeight: 1.7, whiteSpace: "pre-line" }}>{custom.text}</p>
+      <Markdown source={custom.text} />
       {custom.question && <div className="question"><div className="q-l">Reflect</div><p>{custom.question}</p></div>}
     </Sheet>}
 

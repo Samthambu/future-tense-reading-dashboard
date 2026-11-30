@@ -577,3 +577,9 @@ button.arow:hover{border-color:var(--orange)}
 .flow-about{background:none;border:0;color:#FBE9C9;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 @media (prefers-reduced-motion: reduce){.flow-card,.segbar span,.rr-fill,.rr-art{transition:none}}
 @media(max-width:619px){.hero.reading .rn-cover{display:none}}
+
+.adduser{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:14px;align-items:end}
+.adduser .af{margin:0;display:block}
+.adduser .abtn{min-height:44px}
+@media(max-width:640px){.adduser{grid-template-columns:1fr}}
+.sheet .prose{font-size:18px}
