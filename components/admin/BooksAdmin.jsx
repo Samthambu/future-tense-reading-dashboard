@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import { Icon, BookCover } from "../ui";
 import { Field, Text, Area, Select, Lines, ImageField, MarkdownEditor, Section } from "./fields";
 import { SeoPanel } from "./SeoPanel";
@@ -26,12 +26,52 @@ export function BooksAdmin({ ctx }) {
   const [busy, setBusy] = useState(false);
   const { content } = ctx;
   const canOrder = can(ctx.role, "books.status");
+  const listRef = useRef(null);
+  const drag = useRef(null);       // the drag in progress
+  const justDragged = useRef(false);
+  const [dragId, setDragId] = useState(null);
   if (editing) return <BookEditor ctx={ctx} id={editing === "new" ? null : editing} onDone={() => setEditing(null)} />;
   const ids = order || content.books.map(b => b.id);
   const ordered = ids.map(id => content.books.find(b => b.id === id)).filter(Boolean);
   const list = ordered.filter(b => filter === "all" || b.status === filter);
   const reorder = filter === "all" && canOrder;
-  const move = (i, d) => { const a = [...ids]; const [x] = a.splice(i, 1); a.splice(i + d, 0, x); setOrder(a); };
+  const move = (i, d) => { if (i + d < 0 || i + d >= ids.length) return; const a = [...ids]; const [x] = a.splice(i, 1); a.splice(i + d, 0, x); setOrder(a); };
+  /* Drag and drop: with a mouse, drag the whole row; on touch screens, drag the
+     handle on the left (so the list still scrolls normally). The handle also
+     works with the keyboard: focus it and press the up/down arrow keys. */
+  const startDrag = (e, id, viaHandle) => {
+    if (!reorder || busy || (e.pointerType !== "mouse" && !viaHandle) || e.button > 0) return;
+    if (viaHandle) e.preventDefault();
+    const d = { id, y: e.clientY, moved: false };
+    d.onMove = ev => {
+      if (!d.moved && Math.abs(ev.clientY - d.y) < 6) return;
+      if (!d.moved) { d.moved = true; setDragId(id); document.body.classList.add("dragging-row"); }
+      ev.preventDefault();
+      const rows = [...listRef.current.querySelectorAll("[data-id]")];
+      const over = rows.find(r => { const b = r.getBoundingClientRect(); return ev.clientY >= b.top && ev.clientY <= b.bottom; })
+        || (ev.clientY < rows[0].getBoundingClientRect().top ? rows[0] : ev.clientY > rows[rows.length - 1].getBoundingClientRect().bottom ? rows[rows.length - 1] : null);
+      const target = over && over.dataset.id;
+      if (target && target !== id) setOrder(prev => {
+        const a = [...(prev || content.books.map(b => b.id))];
+        const to = a.indexOf(target); a.splice(a.indexOf(id), 1); a.splice(to, 0, id); return a;
+      });
+      if (ev.clientY < 70) window.scrollBy(0, -14); else if (ev.clientY > window.innerHeight - 70) window.scrollBy(0, 14);
+    };
+    d.onUp = () => {
+      window.removeEventListener("pointermove", d.onMove); window.removeEventListener("pointerup", d.onUp); window.removeEventListener("pointercancel", d.onUp);
+      document.body.classList.remove("dragging-row");
+      if (d.moved) { justDragged.current = true; setTimeout(() => { justDragged.current = false; }, 50); }
+      setDragId(null); drag.current = null;
+    };
+    drag.current = d;
+    window.addEventListener("pointermove", d.onMove, { passive: false });
+    window.addEventListener("pointerup", d.onUp); window.addEventListener("pointercancel", d.onUp);
+  };
+  const openBook = id => {
+    if (justDragged.current) return;
+    if (order) { ctx.toast("Save or cancel the new order first."); return; }
+    setEditing(id);
+  };
   const saveOrder = async () => {
     setBusy(true);
     try {
@@ -51,16 +91,17 @@ export function BooksAdmin({ ctx }) {
       {[["all", "All"], ...STATUSES.map(s => [s, STATUS_LABEL[s]])].map(([v, l]) =>
         <button key={v} className={"chip" + (filter === v ? " on" : "")} onClick={() => setFilter(v)}>{l}</button>)}
     </div>
-    {reorder && <p className="af-hint" style={{ margin: "0 0 10px" }}>Use the arrows to set the order books appear in across the site (library, home page and book lists). The first live book is also the one new visitors see first.</p>}
-    {order && <div className="anote warn" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}><b style={{ flex: 1 }}>New order not saved yet.</b><button className="abtn ghost sm" onClick={() => setOrder(null)} disabled={busy}>Cancel</button><button className="abtn primary sm" onClick={saveOrder} disabled={busy}>{busy ? "Saving…" : "Save order"}</button></div>}
+    {reorder && <p className="af-hint" style={{ margin: "0 0 10px" }}>Drag books into the order they should appear across the site (library, home page and book lists), then save. The first live book is also the one new visitors see first. On a phone, drag by the dotted handle.</p>}
+    {order && <div className="orderbar" role="status"><b>New order not saved yet</b><button className="abtn ghost sm" onClick={() => setOrder(null)} disabled={busy}>Cancel</button><button className="abtn primary sm" onClick={saveOrder} disabled={busy}>{busy ? "Saving…" : "Save order"}</button></div>}
     {list.length === 0 ? <div className="empty"><h3>No books here</h3><p>Add a book to get started.</p></div> :
-      <div className="alist">{list.map((b, i) => <div key={b.id} className="arow-wrap">
+      <div className="alist" ref={listRef}>{list.map((b, i) => <div key={b.id} data-id={b.id} className={"arow-wrap" + (dragId === b.id ? " is-dragging" : "") + (reorder ? " can-drag" : "")}>
         {reorder && <div className="ord">
           <span className="ord-n">{i + 1}</span>
-          <button className="iconbtn sm" onClick={() => move(i, -1)} disabled={i === 0 || busy} aria-label={"Move " + b.title + " up"}><Icon name="up" /></button>
-          <button className="iconbtn sm" onClick={() => move(i, 1)} disabled={i === list.length - 1 || busy} aria-label={"Move " + b.title + " down"}><Icon name="down" /></button>
+          <button className="grip" onPointerDown={e => startDrag(e, b.id, true)} disabled={busy}
+            onKeyDown={e => { if (e.key === "ArrowUp") { e.preventDefault(); move(i, -1); } if (e.key === "ArrowDown") { e.preventDefault(); move(i, 1); } }}
+            aria-label={"Reorder " + b.title + ", position " + (i + 1) + " of " + list.length + ". Drag, or use the up and down arrow keys."}><Icon name="grip" /></button>
         </div>}
-        <button className="arow" onClick={() => setEditing(b.id)} disabled={!!order}>
+        <button className="arow" onClick={() => openBook(b.id)} onPointerDown={e => startDrag(e, b.id, false)}>
         <BookCover book={b} />
         <div className="arow-main">
           <b>{b.title}</b>
