@@ -1,0 +1,31 @@
+{
+  "title": "Strange Prayers",
+  "subtitle": "",
+  "headline": "",
+  "author": "",
+  "category": "Faith & Life",
+  "price": null,
+  "status": "draft",
+  "featured": false,
+  "sample": true,
+  "order": 6,
+  "unitLabel": "",
+  "calendar": null,
+  "cover": "/uploads/covers/strange-prayers-mx2xnbwt.jpg",
+  "coverAlt": "",
+  "palette": {
+    "bg": "#4A120B",
+    "fg": "#F5A536",
+    "sun": "#DA7028",
+    "sun2": "#FBE9C9"
+  },
+  "blurb": "",
+  "description": "",
+  "seo": {
+    "title": "",
+    "description": "",
+    "keyword": "",
+    "image": ""
+  },
+  "ideas": []
+}
