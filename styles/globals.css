@@ -627,3 +627,5 @@ body.dragging-row,body.dragging-row *{cursor:grabbing !important;user-select:non
 .orderbar .abtn.ghost{color:var(--on-brown);border-color:rgba(251,233,201,.35)}
 .view-site{transition:opacity .2s}
 body:has(.orderbar) .view-site{opacity:0;pointer-events:none}
+.trk-ta{flex:1;min-width:220px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;resize:vertical}
+.trk-edit .trk-ta[rows="1"]{min-height:44px}
