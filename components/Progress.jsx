@@ -76,7 +76,7 @@ export function Progress({ state, update, toast, openIdea }) {
     <div className="card">
       <p style={{ marginTop: 0 }}>Everything you do here is stored only in this browser. Nothing is uploaded. Download a copy to keep a backup, or delete it all from this device.</p>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-        <button className="btn btn-ghost" onClick={() => { exportData(state); toast("Your data has been downloaded"); }}>Download my data</button>
+        <button className="btn btn-ghost" onClick={() => exportData(state).then(r => r === "saved" && toast("Your data has been downloaded"), e => toast(e.message))}>Download my data</button>
         {!wipe ? <button className="btn btn-ghost" onClick={() => setWipe(true)}><Icon name="trash" />Delete all my data</button> :
           <button className="btn btn-dark" onClick={() => { clearAllData(); location.reload(); }}>Yes, delete everything</button>}
       </div>

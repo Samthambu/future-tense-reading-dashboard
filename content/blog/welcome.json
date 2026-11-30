@@ -1,0 +1,19 @@
+{
+  "title": "Welcome to the Future Tense blog",
+  "date": "2026-11-17",
+  "author": "Future Tense Publishing",
+  "status": "published",
+  "excerpt": "Short books, big ideas: what this blog is for and what to expect.",
+  "cover": "",
+  "coverAlt": "",
+  "tags": [
+    "news"
+  ],
+  "body": "This is a sample post. Edit or delete it from the admin dashboard before you publish your first real article.\n\n## What you will find here\n\n- Notes on new and upcoming **Future Tense** books\n- Reflections that go deeper than a single idea card\n- Reading plans for seasons like Advent\n\n> Simple. Sincere. Sacred.\n\nStart with [Advent Devotions](/books/advent-devotions/), twenty-five short readings for December.",
+  "seo": {
+    "title": "",
+    "description": "",
+    "keyword": "future tense blog",
+    "image": ""
+  }
+}

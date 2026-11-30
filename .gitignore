@@ -4,3 +4,9 @@ out/
 .env*
 .DS_Store
 *.log
+preview/dist/
+data/content.generated.json
+public/sitemap.xml
+public/robots.txt
+public/sw.js
+public/manifest.webmanifest

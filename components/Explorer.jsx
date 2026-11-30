@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { PUBLISHER, TAGLINE, SITE_URL, CATEGORIES, BOOKS, ALL_IDEAS, ideaById, bookById, AVAILABLE } from "../data/books";
+import { BookNow } from "./site/BookNow";
 import { Icon, Brand, BookCover, ProgressBar, Sheet, bookStats, VIEWS } from "./ui";
 
 export function Explorer({ state, update, bookId, index, setIndex, toast, openJournal }) {
@@ -115,7 +116,7 @@ export function Explorer({ state, update, bookId, index, setIndex, toast, openJo
     {index === total - 1 && <div className="card daily" style={{ marginTop: 18, textAlign: "center" }}>
       <h3>Want to go deeper?</h3>
       <p className="muted" style={{ margin: "6px 0 14px" }}>These cards are a taste. The full book has the whole story.</p>
-      <a className="btn btn-dark" href={book.buyUrl} target="_blank" rel="noopener noreferrer"><Icon name="ext" />Get the full book</a>
+      <BookNow book={book} />
     </div>}
   </div>;
 }

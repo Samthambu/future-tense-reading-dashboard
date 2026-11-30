@@ -1,0 +1,31 @@
+{
+  "title": "Ready for Influence",
+  "subtitle": "Coming soon",
+  "headline": "",
+  "author": "",
+  "category": "Faith & Life",
+  "price": null,
+  "status": "soon",
+  "featured": false,
+  "sample": false,
+  "order": 5,
+  "unitLabel": "",
+  "calendar": null,
+  "cover": "",
+  "coverAlt": "",
+  "palette": {
+    "bg": "#2E0B07",
+    "fg": "#F5A536",
+    "sun": "#F5A536",
+    "sun2": "#DA7028"
+  },
+  "blurb": "Faithful influence in professional life.",
+  "description": "",
+  "seo": {
+    "title": "",
+    "description": "",
+    "keyword": "",
+    "image": ""
+  },
+  "ideas": []
+}

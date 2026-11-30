@@ -1,5 +1,7 @@
-import Head from "next/head";
 import dynamic from "next/dynamic";
+import { SETTINGS } from "../data/books";
+import { siteMeta } from "../lib/seo";
+import { Meta } from "../components/site/Meta";
 
 /* The app reads the reader's private data from their browser, so it renders
    only in the browser (no server-side rendering). */
@@ -11,11 +13,8 @@ const App = dynamic(() => import("../components/App"), {
 export default function Page() {
   return (
     <>
-      <Head>
-        <title>Future Tense Reading Dashboard</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-      </Head>
-      <noscript><p style={{ padding: 40 }}>Please turn on JavaScript to use the Future Tense Reading Dashboard.</p></noscript>
+      <Meta m={siteMeta(SETTINGS, "/")} />
+      <noscript><p style={{ padding: 40 }}>Please turn on JavaScript to use the reading app. You can still browse our <a href="/books/">books</a> and <a href="/blog/">blog</a>.</p></noscript>
       <App />
     </>
   );

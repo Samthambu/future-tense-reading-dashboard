@@ -9,13 +9,15 @@ import { Stash } from "./Stash";
 import { Journal, JournalEditor } from "./Journal";
 import { Progress } from "./Progress";
 import { Search } from "./Search";
+import { href } from "../lib/links";
 
 export default function App() {
   const [state, update] = useReaderState();
   const initial = (location.hash || "").replace("#", "");
-  const [view, setView] = useState(VIEWS.some(v => v.id === initial) ? initial : "home");
-  const [exBook, setExBook] = useState(state.lastBook || AVAILABLE[0].id);
-  const [exIndex, setExIndex] = useState(state.position[state.lastBook] || 0);
+  const readId = initial.startsWith("read-") && bookById(initial.slice(5)) && bookById(initial.slice(5)).ideas.length ? initial.slice(5) : null;
+  const [view, setView] = useState(readId ? "explore" : VIEWS.some(v => v.id === initial) ? initial : "home");
+  const [exBook, setExBook] = useState(readId || state.lastBook || AVAILABLE[0].id);
+  const [exIndex, setExIndex] = useState(state.position[readId || state.lastBook] || 0);
   const [bookSheet, setBookSheet] = useState(null);
   const [journalId, setJournalId] = useState(null);
   const [searching, setSearching] = useState(false);
@@ -25,7 +27,12 @@ export default function App() {
   const toast = useCallback(m => { setMsg(m); clearTimeout(tTimer.current); tTimer.current = setTimeout(() => setMsg(null), 2400); }, []);
 
   useEffect(() => {
-    const h = () => { const v = location.hash.replace("#", ""); if (VIEWS.some(x => x.id === v)) setView(v); else if (!v) setView("home"); };
+    const h = () => {
+      const v = location.hash.replace("#", "");
+      const b = v.startsWith("read-") && bookById(v.slice(5));
+      if (b && b.ideas.length) { setExBook(b.id); setExIndex(0); setView("explore"); }
+      else if (VIEWS.some(x => x.id === v)) setView(v); else if (!v) setView("home");
+    };
     window.addEventListener("hashchange", h);
     return () => window.removeEventListener("hashchange", h);
   }, []);
@@ -51,6 +58,7 @@ export default function App() {
     <aside className="side" aria-label="Main navigation">
       <Brand />
       {nav("sidebtn")}
+      <div className="side-links"><a href={href("/books/")}><Icon name="cart" />Books</a><a href={href("/blog/")}><Icon name="blog" />Blog</a>{process.env.FT_PREVIEW && <a href="#admin"><Icon name="settings" />Admin</a>}</div>
       <div className="side-foot">{PUBLISHER}<br />{TAGLINE}</div>
     </aside>
 
@@ -58,6 +66,7 @@ export default function App() {
       <header className="topbar">
         <Brand />
         <div style={{ flex: 1 }} />
+        {process.env.FT_PREVIEW && <a className="admin-pill" href="#admin"><Icon name="settings" />Admin</a>}
         <button className="iconbtn" onClick={() => setSearching(true)} aria-label="Search"><Icon name="search" /></button>
         <button className="iconbtn" onClick={toggleTheme} aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}><Icon name={isDark ? "sun" : "moon"} /></button>
       </header>
@@ -71,7 +80,7 @@ export default function App() {
 
       <footer className="foot">
         <span>© {new Date().getFullYear()} {PUBLISHER}</span>
-        <a href={SITE_URL} target="_blank" rel="noopener noreferrer" style={{ color: "var(--orange)", fontWeight: 700, textDecoration: "none" }}>Explore the full books</a>
+        <span><a href={href("/books/")} style={{ color: "var(--orange)", fontWeight: 700, textDecoration: "none" }}>Books</a> · <a href={href("/blog/")} style={{ color: "var(--orange)", fontWeight: 700, textDecoration: "none" }}>Blog</a></span>
       </footer>
     </main>
 

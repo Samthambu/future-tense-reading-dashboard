@@ -4,7 +4,8 @@ import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/600.css";
 import "@fontsource/manrope/700.css";
 import "../styles/globals.css";
+import { PwaUpdates } from "../components/Pwa";
 
 export default function MyApp({ Component, pageProps }) {
-  return <Component {...pageProps} />;
+  return <><Component {...pageProps} /><PwaUpdates /></>;
 }

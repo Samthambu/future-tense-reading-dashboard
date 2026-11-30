@@ -1,37 +1,50 @@
-import { Html, Head, Main, NextScript } from "next/document";
+import Document, { Html, Head, Main, NextScript } from "next/document";
+import adminConfig from "../admin.config.json";
 
 /* Content Security Policy.
    GitHub Pages cannot send custom HTTP headers, so the policy is set with a
-   <meta> tag. It only allows scripts, fonts and data from this site itself.
-   It is skipped in development because the dev server needs eval(). */
-const CSP = [
+   <meta> tag. Public pages only allow scripts, fonts and data from this site.
+   The admin page may also talk to GitHub (to save content) and to the sign-in
+   helper. It is skipped in development because the dev server needs eval(). */
+const origin = u => { try { return new URL(u).origin; } catch (e) { return ""; } };
+const csp = admin => [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  "img-src 'self' data: blob:",
-  "connect-src 'self'",
+  "img-src 'self' data: blob:" + (admin ? " https://avatars.githubusercontent.com" : ""),
+  "worker-src 'self'",
+  "manifest-src 'self'",
+  "connect-src 'self'" + (admin ? " https://api.github.com " + origin(adminConfig.authUrl) : ""),
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'none'",
   "upgrade-insecure-requests"
-].join("; ");
+].join("; ").replace(/\s+;/g, ";");
 
-export default function Document() {
-  const prod = process.env.NODE_ENV === "production";
-  return (
-    <Html lang="en">
-      <Head>
-        {prod && <meta httpEquiv="Content-Security-Policy" content={CSP} />}
-        <meta name="referrer" content="strict-origin-when-cross-origin" />
-        <meta name="description" content="Future Tense Reading Dashboard: discover, reflect on and apply big ideas from short Christian books. Simple. Sincere. Sacred." />
-        <meta name="theme-color" content="#4A120B" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-      </Head>
-      <body>
-        <Main />
-        <NextScript />
-      </body>
-    </Html>
-  );
+export default class MyDocument extends Document {
+  render() {
+    const prod = process.env.NODE_ENV === "production";
+    const admin = (this.props.__NEXT_DATA__ && this.props.__NEXT_DATA__.page || "").startsWith("/admin");
+    return (
+      <Html lang="en">
+        <Head>
+          {prod && <meta httpEquiv="Content-Security-Policy" content={csp(admin)} />}
+          <meta name="referrer" content="strict-origin-when-cross-origin" />
+          <meta name="theme-color" content="#4A120B" />
+          <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+          {!admin && <link rel="manifest" href="/manifest.webmanifest" />}
+          <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+          <meta name="apple-mobile-web-app-capable" content="yes" />
+          <meta name="mobile-web-app-capable" content="yes" />
+          <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+          <meta name="apple-mobile-web-app-title" content="Future Tense" />
+        </Head>
+        <body>
+          <Main />
+          <NextScript />
+        </body>
+      </Html>
+    );
+  }
 }

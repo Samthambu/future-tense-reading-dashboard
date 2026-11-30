@@ -1,0 +1,21 @@
+{
+  "siteName": "Future Tense",
+  "publisher": "Future Tense Publishing",
+  "tagline": "Simple. Sincere. Sacred.",
+  "siteUrl": "https://futuretensebangalore.com",
+  "logo": "",
+  "currency": "INR",
+  "whatsappLink": "https://wa.me/c/917892289491",
+  "whatsappMessage": "Hi, I'd like to order \"{title}\".",
+  "categories": [
+    "Faith & Belief",
+    "Faith & Scripture",
+    "Faith & Culture",
+    "Faith & Life"
+  ],
+  "seo": {
+    "title": "Future Tense Reading Dashboard",
+    "description": "Discover, reflect on and apply big ideas from short Christian books. Simple. Sincere. Sacred.",
+    "image": ""
+  }
+}

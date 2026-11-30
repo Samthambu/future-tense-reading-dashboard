@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { PUBLISHER, TAGLINE, SITE_URL, CATEGORIES, BOOKS, ALL_IDEAS, ideaById, bookById, AVAILABLE } from "../data/books";
+import { BookNow } from "./site/BookNow";
+import { href, bookPath } from "../lib/links";
 import { Icon, Brand, BookCover, ProgressBar, Sheet, bookStats, VIEWS } from "./ui";
 
 export function Library({ state, openBook }) {
@@ -56,7 +58,8 @@ export function BookSheet({ book, state, onClose, openIdea }) {
       {book.status === "available"
         ? <button className="btn btn-primary" onClick={() => { onClose(); openIdea(book.id, pos); }}><Icon name="book" />{s.done ? "Continue reading" : "Start reading"}</button>
         : <button className="btn btn-primary" disabled>Coming soon</button>}
-      {book.buyUrl && <a className="btn btn-ghost" href={book.buyUrl} target="_blank" rel="noopener noreferrer"><Icon name="ext" />Get the full book</a>}
+      <BookNow book={book} className="btn btn-dark" />
+      <a className="btn btn-ghost" href={href(bookPath(book.id))}><Icon name="ext" />Book page</a>
     </div>
     {book.status === "available" && <>
       <h3 style={{ fontSize: 17, margin: "24px 0 8px" }}>Ideas in this book</h3>

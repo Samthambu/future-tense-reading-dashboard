@@ -1,0 +1,31 @@
+{
+  "title": "The Forgotten Story",
+  "subtitle": "Coming soon",
+  "headline": "",
+  "author": "",
+  "category": "Faith & Culture",
+  "price": null,
+  "status": "soon",
+  "featured": false,
+  "sample": false,
+  "order": 4,
+  "unitLabel": "",
+  "calendar": null,
+  "cover": "",
+  "coverAlt": "",
+  "palette": {
+    "bg": "#F5A536",
+    "fg": "#4A120B",
+    "sun": "#DA7028",
+    "sun2": "#FBE9C9"
+  },
+  "blurb": "A narrative history of Indian Christianity.",
+  "description": "",
+  "seo": {
+    "title": "",
+    "description": "",
+    "keyword": "",
+    "image": ""
+  },
+  "ideas": []
+}

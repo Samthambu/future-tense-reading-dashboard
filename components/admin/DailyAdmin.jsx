@@ -1,0 +1,99 @@
+import { useState } from "react";
+import { Icon } from "../ui";
+import { Field, Text, Area, Select, Section } from "./fields";
+import { todayKey } from "../../lib/content";
+
+/* Calendar for Today's idea. A scheduled date overrides the automatic choice
+   (a book's dated plan such as Advent, otherwise a daily rotation). */
+export function DailyAdmin({ ctx }) {
+  const { content, toast, save } = ctx;
+  const [month, setMonth] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); });
+  const [sel, setSel] = useState(todayKey());
+  const daily = content.daily || {};
+  const [draft, setDraft] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const books = content.books.filter(b => b.status !== "draft" && b.ideas.length);
+  const ideaTitle = id => { const [b, n] = String(id).split(":"); const bk = content.books.find(x => x.id === b); const i = bk && bk.ideas[Number(n) - 1]; return i ? i.title + " · " + bk.title : "Missing idea"; };
+
+  const entry = draft || daily[sel] || null;
+  const choose = d => { setSel(d); setDraft(null); };
+  const startCustom = () => setDraft({ type: "custom", title: "", text: "", ref: "", question: "" });
+  const startPick = () => setDraft({ type: "idea", ideaId: books[0] ? books[0].id + ":1" : "" });
+  const setD = (k, v) => setDraft(d => ({ ...(d || daily[sel]), [k]: v }));
+
+  const persist = async (next, msg) => {
+    setBusy(true);
+    try { await save([{ path: "content/daily.json", json: next }], msg); setDraft(null); toast(ctx.saveNote); }
+    catch (e) { toast(e.message); }
+    setBusy(false);
+  };
+  const saveDay = () => {
+    const d = entry;
+    if (d.type === "custom" && (!d.title.trim() || !d.text.trim())) { toast("Add a title and the text."); return; }
+    if (d.type === "idea" && !d.ideaId) { toast("Choose an idea."); return; }
+    persist({ ...daily, [sel]: d }, "Today’s idea for " + sel);
+  };
+  const clearDay = () => { const n = { ...daily }; delete n[sel]; persist(n, "Clear Today’s idea for " + sel); };
+
+  const y = month.getFullYear(), m = month.getMonth();
+  const first = (new Date(y, m, 1).getDay() + 6) % 7;
+  const days = new Date(y, m + 1, 0).getDate();
+  const cells = [...Array(first).fill(null), ...Array.from({ length: days }, (_, i) => i + 1)];
+  const key = d => y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+  const plan = content.books.find(b => b.calendar && b.calendar.month === m + 1 && b.status !== "draft");
+
+  return <div>
+    <div className="ahead"><div><h1>Today’s idea</h1><p className="muted">Schedule the idea shown on the reading app’s home page for any date.</p></div></div>
+    <div className="daily-wrap">
+      <div className="cal">
+        <div className="cal-h">
+          <button className="iconbtn sm" onClick={() => setMonth(new Date(y, m - 1, 1))} aria-label="Previous month"><Icon name="left" /></button>
+          <b>{month.toLocaleDateString("en-IN", { month: "long", year: "numeric" })}</b>
+          <button className="iconbtn sm" onClick={() => setMonth(new Date(y, m + 1, 1))} aria-label="Next month"><Icon name="right" /></button>
+        </div>
+        <div className="cal-g">
+          {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => <span key={i} className="cal-dow">{d}</span>)}
+          {cells.map((d, i) => d === null ? <span key={i} /> :
+            <button key={i} className={"cal-d" + (key(d) === sel ? " sel" : "") + (daily[key(d)] ? " has" : "") + (key(d) === todayKey() ? " today" : "")} onClick={() => choose(key(d))}>
+              {d}{daily[key(d)] && <i />}
+            </button>)}
+        </div>
+        <p className="small muted" style={{ margin: "10px 2px 0" }}><span className="cal-dot" /> Scheduled · other days are automatic{plan ? ". " + plan.title + " runs its dated plan this month." : "."}</p>
+      </div>
+
+      <div className="card">
+        <p className="small muted" style={{ marginTop: 0 }}>{new Date(sel + "T00:00:00").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
+        {!entry && <>
+          <h3>Automatic</h3>
+          <p className="muted small">Nothing is scheduled, so the app picks the idea itself.</p>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <button className="abtn" onClick={startPick} disabled={!books.length}><Icon name="book" />Pick from a book</button>
+            <button className="abtn" onClick={startCustom}><Icon name="pen" />Write your own</button>
+          </div>
+        </>}
+        {entry && <>
+          <div className="chips" style={{ marginBottom: 6 }}>
+            <button className={"chip" + (entry.type === "idea" ? " on" : "")} onClick={startPick}>From a book</button>
+            <button className={"chip" + (entry.type === "custom" ? " on" : "")} onClick={() => entry.type !== "custom" && startCustom()}>Write your own</button>
+          </div>
+          {entry.type === "idea" ? <>
+            <Field label="Book"><Select value={(entry.ideaId || "").split(":")[0]} onChange={v => setD("ideaId", v + ":1")} options={books.map(b => [b.id, b.title])} /></Field>
+            <Field label="Idea">{(() => { const b = books.find(x => x.id === (entry.ideaId || "").split(":")[0]); return b
+              ? <Select value={entry.ideaId} onChange={v => setD("ideaId", v)} options={b.ideas.map(i => [i.id, i.n + ". " + i.title])} />
+              : <p className="muted small">{ideaTitle(entry.ideaId)}</p>; })()}</Field>
+          </> : <>
+            <Field label="Title" required><Text value={entry.title} onChange={v => setD("title", v)} /></Field>
+            <Field label="Bible reference"><Text value={entry.ref} onChange={v => setD("ref", v)} /></Field>
+            <Field label="Text" required count={entry.text || ""} hint="The first sentence shows on the home card; the rest opens when readers tap it."><Area value={entry.text} onChange={v => setD("text", v)} rows={6} /></Field>
+            <Field label="Reflection question"><Area value={entry.question} onChange={v => setD("question", v)} rows={2} /></Field>
+          </>}
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
+            <button className="abtn primary" onClick={saveDay} disabled={busy || !draft}>{busy ? "Saving…" : "Save"}</button>
+            {draft && <button className="abtn ghost" onClick={() => setDraft(null)}>Cancel</button>}
+            {daily[sel] && !draft && <button className="abtn ghost" onClick={clearDay} disabled={busy}>Make automatic</button>}
+          </div>
+        </>}
+      </div>
+    </div>
+  </div>;
+}

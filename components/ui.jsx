@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { TAGLINE } from "../data/books";
+import { TAGLINE, SETTINGS, assetUrl } from "../data/books";
 
 const P = {
   home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",
@@ -19,7 +19,18 @@ const P = {
   check: "M5 12l5 5L20 7", x: "M6 6l12 12M18 6 6 18",
   plus: "M12 5v14M5 12h14", trash: "M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14",
   star: "M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 3 1.1-6.2L3 9.7l6.2-.9z",
-  ext: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"
+  ext: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
+  whatsapp: "M20 11.6A8.4 8.4 0 0 1 7.6 19L3 20.5l1.5-4.4A8.4 8.4 0 1 1 20 11.6zM9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-2z",
+  cart: "M3 4h2l2.4 11h10.2L20 7H6.2M9 20h.01M17 20h.01",
+  blog: "M4 5h16M4 10h16M4 15h10M4 20h7",
+  calendar: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",
+  settings: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-2.8-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.2 14H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.8l-.1-.1A2 2 0 1 1 7 4.3l.1.1a1.7 1.7 0 0 0 2.8-1.2V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
+  users: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7.5M22 21v-1a6 6 0 0 0-4-5.6",
+  image: "M4 4h16v16H4zM4 16l5-5 4 4 3-3 4 4M15 8.5h.01",
+  logout: "M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11",
+  up: "M6 15l6-6 6 6", down: "M6 9l6 6 6-6",
+  eye: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"
 };
 export function Icon({ name, fill }) {
   return <svg viewBox="0 0 24 24" fill={fill ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={P[name]} /></svg>;
@@ -37,14 +48,20 @@ export const VIEWS = [
 
 export function Brand() {
   return <div className="brand">
-    <div className="mark"><span>F</span></div>
-    <div className="brand-txt"><b>Future Tense</b><small>{TAGLINE}</small></div>
+    {SETTINGS.logo
+      ? <img className="logo-img" src={assetUrl(SETTINGS.logo)} alt="" />
+      : <div className="mark"><span>{(SETTINGS.siteName || "F").charAt(0)}</span></div>}
+    <div className="brand-txt"><b>{SETTINGS.siteName}</b><small>{TAGLINE}</small></div>
   </div>;
 }
 
 export function BookCover({ book, large, onClick }) {
-  const p = book.palette;
+  const p = book.palette || { bg: "#4A120B", fg: "#F5A536", sun: "#DA7028", sun2: "#FBE9C9" };
   const El = onClick ? "button" : "div";
+  if (book.cover) return <El className={"cover img" + (large ? " lg" : "")} onClick={onClick} aria-label={onClick ? "Open " + book.title : undefined}>
+    <img src={assetUrl(book.cover)} alt={onClick ? "" : (book.coverAlt || book.title + " book cover")} />
+    {book.status === "soon" && <span className="c-soon">Soon</span>}
+  </El>;
   return <El className={"cover" + (large ? " lg" : "")} style={{ background: p.bg, color: p.fg }} onClick={onClick} aria-label={onClick ? "Open " + book.title : undefined}>
     <span className="c-sun" style={{ width: 90, height: 90, background: p.sun, right: -28, top: 34 }} />
     <span className="c-sun" style={{ width: 40, height: 40, background: p.sun2, right: 30, top: 18, opacity: .9 }} />
