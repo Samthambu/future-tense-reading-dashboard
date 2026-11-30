@@ -599,7 +599,7 @@ button.arow:hover{border-color:var(--orange)}
 .arow[disabled]{opacity:.85;cursor:default}
 .ord{display:flex;align-items:center;gap:4px;flex:none}
 .ord-n{width:24px;text-align:center;font-weight:800;color:var(--muted);font-size:13px}
-@media(max-width:560px){.ord{flex-direction:column;gap:2px}.ord-n{display:none}.arow .arow-price{display:none}}
+@media(max-width:560px){.ord-n{display:none}.arow .arow-price{display:none}}
 /* admin: tracking codes */
 .trk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .trk-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -612,3 +612,18 @@ button.arow:hover{border-color:var(--orange)}
 .consent p{margin:0;flex:1;min-width:220px;font-size:14px;line-height:1.5}
 .consent-actions{display:flex;gap:8px}
 @media(min-width:900px){.consent{bottom:24px}}
+
+/* admin: drag-and-drop book order */
+.grip{width:34px;height:52px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);display:grid;place-items:center;cursor:grab;touch-action:none;padding:0}
+.grip svg{width:20px;height:20px;stroke-width:3.2}
+.grip:hover{color:var(--ink);border-color:var(--orange)}
+.grip:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.arow-wrap.can-drag .arow{cursor:grab}
+.arow-wrap{transition:transform .15s}
+.arow-wrap.is-dragging .arow{border-color:var(--orange);box-shadow:0 14px 30px rgba(74,18,11,.18);transform:scale(1.01);background:var(--surface)}
+.arow-wrap.is-dragging .grip{border-color:var(--orange);color:var(--orange)}
+body.dragging-row,body.dragging-row *{cursor:grabbing !important;user-select:none}
+.orderbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:80;display:flex;align-items:center;gap:10px;background:var(--brown);color:var(--on-brown);padding:10px 10px 10px 18px;border-radius:999px;box-shadow:var(--shadow);white-space:nowrap}
+.orderbar .abtn.ghost{color:var(--on-brown);border-color:rgba(251,233,201,.35)}
+.view-site{transition:opacity .2s}
+body:has(.orderbar) .view-site{opacity:0;pointer-events:none}
