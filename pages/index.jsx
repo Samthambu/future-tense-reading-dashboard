@@ -14,7 +14,7 @@ export default function Page() {
   return (
     <>
       <Meta m={siteMeta(SETTINGS, "/")} />
-      <noscript><p style={{ padding: 40 }}>Please turn on JavaScript to use the reading app. You can still browse our <a href="/books/">books</a> and <a href="/blog/">blog</a>.</p></noscript>
+      <noscript><p style={{ padding: 40 }}>Please turn on JavaScript to use the reading app. You can still browse our <a href="/books/">books</a> and <a href="https://mytheologyscrapbook.wordpress.com/">blog</a>.</p></noscript>
       <App />
     </>
   );

@@ -9,7 +9,7 @@ import { Stash } from "./Stash";
 import { Journal, JournalEditor } from "./Journal";
 import { Progress } from "./Progress";
 import { Search } from "./Search";
-import { href } from "../lib/links";
+import { href, BLOG_URL } from "../lib/links";
 import { WhatsAppButton } from "./WhatsAppButton";
 
 export default function App() {
@@ -59,7 +59,7 @@ export default function App() {
     <aside className="side" aria-label="Main navigation">
       <Brand />
       {nav("sidebtn")}
-      <div className="side-links"><a href={href("/books/")}><Icon name="cart" />Books</a><a href={href("/blog/")}><Icon name="blog" />Blog</a>{process.env.FT_PREVIEW && <a href="#admin"><Icon name="settings" />Admin</a>}</div>
+      <div className="side-links"><a href={href("/books/")}><Icon name="cart" />Books</a><a href={BLOG_URL} target="_blank" rel="noopener noreferrer"><Icon name="blog" />Blog</a>{process.env.FT_PREVIEW && <a href="#admin"><Icon name="settings" />Admin</a>}</div>
       <div className="side-foot">{PUBLISHER}<br />{TAGLINE}</div>
     </aside>
 
@@ -81,7 +81,7 @@ export default function App() {
 
       <footer className="foot">
         <span>© {new Date().getFullYear()} {PUBLISHER} | Digital Partner: ValamAI</span>
-        <span><a href={href("/books/")} style={{ color: "var(--orange)", fontWeight: 700, textDecoration: "none" }}>Books</a> · <a href={href("/blog/")} style={{ color: "var(--orange)", fontWeight: 700, textDecoration: "none" }}>Blog</a></span>
+        <span><a href={href("/books/")} style={{ color: "var(--orange)", fontWeight: 700, textDecoration: "none" }}>Books</a> · <a href={BLOG_URL} target="_blank" rel="noopener noreferrer" style={{ color: "var(--orange)", fontWeight: 700, textDecoration: "none" }}>Blog</a></span>
       </footer>
     </main>
 
