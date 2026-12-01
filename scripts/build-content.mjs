@@ -38,7 +38,7 @@ writeFileSync("public/manifest.webmanifest", JSON.stringify({
   short_name: C.settings.siteName,
   description: C.settings.seo.description || C.settings.tagline,
   id: "/", start_url: "/", scope: "/", display: "standalone", orientation: "portrait-primary",
-  background_color: "#FBF3E3", theme_color: "#4A120B", lang: "en", categories: ["books", "education", "lifestyle"],
+  background_color: "#FFFFFF", theme_color: "#4A120B", lang: "en", categories: ["books", "education", "lifestyle"],
   icons: [
     { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
     { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
