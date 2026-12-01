@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { PUBLISHER, TAGLINE, SITE_URL, CATEGORIES, BOOKS, ALL_IDEAS, ideaById, bookById, AVAILABLE } from "../data/books";
 import { DAILY } from "../data/books";
 import { todayKey } from "../lib/content";
+import { InstallCard } from "./Pwa";
 import { Markdown, plainText } from "./site/Markdown";
 
 const firstSentence = t => { const p = plainText(t); return (p.match(/^.*?[.!?](?=\s+[A-Z“"]|$)/) || [p])[0]; };
@@ -44,6 +45,7 @@ export function Home({ state, go, openIdea, openBook }) {
       <BookCover book={book} large />
     </section>
 
+    <InstallCard />
     <div className="grid2" style={{ marginTop: 16 }}>
       <div className="card">
         <h3 style={{ fontSize: 18 }}>Continue reading</h3>

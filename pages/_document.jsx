@@ -20,6 +20,8 @@ const csp = admin => [
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "img-src 'self' data: blob:" + (admin ? " https://avatars.githubusercontent.com" : add(T.img)),
+  "worker-src 'self'",
+  "manifest-src 'self'",
   "connect-src 'self'" + (admin ? " https://api.github.com " + origin(adminConfig.authUrl) : add(T.connect)),
   "object-src 'none'",
   "base-uri 'self'",
@@ -38,7 +40,13 @@ export default class MyDocument extends Document {
           <meta name="referrer" content="strict-origin-when-cross-origin" />
           {activeTrackers(SETTINGS).filter(t => t.meta).map(t => <meta key={t.key} name={t.meta} content={t.id} />)}
           <meta name="theme-color" content="#4A120B" />
-          <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+          <link rel="icon" href="/icons/favicon-64.png" type="image/png" />
+          {!admin && <link rel="manifest" href="/manifest.webmanifest" />}
+          <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+          <meta name="apple-mobile-web-app-capable" content="yes" />
+          <meta name="mobile-web-app-capable" content="yes" />
+          <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+          <meta name="apple-mobile-web-app-title" content="Future Tense" />
         </Head>
         <body>
           <Main />
