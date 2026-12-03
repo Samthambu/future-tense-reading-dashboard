@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { PUBLISHER, TAGLINE, SITE_URL, CATEGORIES, BOOKS, ALL_IDEAS, ideaById, bookById, AVAILABLE } from "../data/books";
 import { BookNow } from "./site/BookNow";
 import { track } from "../lib/track";
+import { BUY_NOW_URL } from "../lib/links";
 import { Icon, Brand, BookCover, ProgressBar, Sheet, bookStats, VIEWS } from "./ui";
 
 export function Explorer({ state, update, bookId, index, setIndex, toast, openJournal }) {
@@ -118,7 +119,8 @@ export function Explorer({ state, update, bookId, index, setIndex, toast, openJo
     {index === total - 1 && <div className="card daily" style={{ marginTop: 18, textAlign: "center" }}>
       <h3>Want to go deeper?</h3>
       <p className="muted" style={{ margin: "6px 0 14px" }}>These cards are a taste. The full book has the whole story.</p>
-      <BookNow book={book} />
+      <a className="btn btn-primary" href={BUY_NOW_URL} target="_blank" rel="noopener noreferrer"
+        onClick={() => track("buy_now_click", { book_title: book.title, book_id: book.id, page_path: location.pathname + location.hash })}><Icon name="whatsapp" />Buy Now</a>
     </div>}
   </div>;
 }
