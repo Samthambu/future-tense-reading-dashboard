@@ -9,7 +9,7 @@
   "featured": false,
   "sample": false,
   "order": 7,
-  "unitLabel": "",
+  "unitLabel": "1. Mathematics is discovered, not invented",
   "calendar": null,
   "cover": "/uploads/covers/image-mx75vmx1.jpg",
   "coverAlt": "",
@@ -27,5 +27,16 @@
     "keyword": "",
     "image": ""
   },
-  "ideas": []
+  "ideas": [
+    {
+      "title": "The Circle Was Already There",
+      "ref": "",
+      "text": "Nobody invented the rules of a circle. We found that out. \n\nMathematics isn't something we push onto the world. It's already there, quietly holding things together. \n\nSo studying it is a kind of listening: you notice first and act after, and you take in what's there before you try to control it. \n\nWe don't give the universe its meaning. We respond to the meaning it already has. \n\n(Chapter 1: A World Written in Numbers)\n",
+      "question": "What changes in how you study once you see yourself as discovering truth rather than producing it?",
+      "prayer": "Creator God, teach me to receive the truth You have woven into the world, not to pretend I made it.",
+      "practice": [
+        "Before your next study session, spend two minutes noticing one pattern around you, like a leaf, a rhythm or a tiled floor, and thank God that it was there before you saw it."
+      ]
+    }
+  ]
 }
