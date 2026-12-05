@@ -120,7 +120,7 @@ export function DailyAdmin({ ctx }) {
             <Field label="Reflection question"><Area value={entry.question} onChange={v => setD("question", v)} rows={2} /></Field>
           </>}
           <Field label="Card image (optional)" hint={entry.type === "idea" ? "Shown on this day’s Today’s idea card. Leave empty to use the book’s cover. Portrait (2:3) works best." : "Shown on this day’s Today’s idea card. Portrait (2:3) works best; without one the card uses the brand colours."}>
-            <ImageField value={entry.image || ""} onChange={v => setD("image", v)} kind="cover" folder="daily" name={"idea-" + sel} uploads={uploads} setUploads={setUploads} toast={toast} aspect="2/3" />
+            <ImageField fallback={entry.type === "idea" ? (content.books.find(x => x.id === (entry.ideaId || "").split(":")[0]) || {}).cover || "" : ""} fallbackLabel="Book cover (used now)" value={entry.image || ""} onChange={v => setD("image", v)} kind="cover" folder="daily" name={"idea-" + sel} uploads={uploads} setUploads={setUploads} toast={toast} aspect="2/3" />
           </Field>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
             <button className="abtn primary" onClick={saveDay} disabled={busy || !draft}>{busy ? "Saving…" : "Save"}</button>

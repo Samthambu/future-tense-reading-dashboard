@@ -682,3 +682,5 @@ body:has(.orderbar) .view-site{opacity:0;pointer-events:none}
   .tcar{display:flex;flex-direction:column;--cw:210px}
   .tcar .tc-stage{flex:1;min-height:calc(var(--cw) * 1.5 + 22px)} }
 @media(min-width:1200px){.tcar{--cw:228px}}
+.aimg-box{position:relative}
+.aimg-box .aimg-tag{display:block;position:absolute;left:8px;bottom:8px;background:rgba(43,16,8,.78);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px}

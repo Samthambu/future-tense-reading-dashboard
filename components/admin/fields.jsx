@@ -32,7 +32,7 @@ export function Lines({ value, onChange, rows = 3, ...p }) {
 }
 
 /* Image upload. `uploads` collects files to save with the next commit. */
-export function ImageField({ value, onChange, kind, folder, name, uploads, setUploads, toast, aspect = "auto", disabled }) {
+export function ImageField({ value, onChange, kind, folder, name, uploads, setUploads, toast, aspect = "auto", disabled, fallback, fallbackLabel }) {
   const input = useRef(null);
   const [busy, setBusy] = useState(false);
   const pick = async e => {
@@ -52,7 +52,7 @@ export function ImageField({ value, onChange, kind, folder, name, uploads, setUp
   };
   return <div className="aimg">
     <div className="aimg-box" style={{ aspectRatio: aspect }}>
-      {value ? <img src={assetUrl(value)} alt="" /> : <span className="muted small"><Icon name="image" />No image</span>}
+      {value ? <img src={assetUrl(value)} alt="" /> : fallback ? <><img src={assetUrl(fallback)} alt="" /><span className="aimg-tag">{fallbackLabel || "Default image"}</span></> : <span className="muted small"><Icon name="image" />No image</span>}
     </div>
     <div className="aimg-actions">
       <button type="button" className="abtn" disabled={busy || disabled} onClick={() => input.current.click()}>{busy ? "Preparing…" : value ? "Replace" : "Upload"}</button>
