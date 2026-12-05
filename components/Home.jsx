@@ -46,8 +46,9 @@ export function Home({ state, go, openIdea, openBook }) {
       <BookCover book={book} large />
     </section>
 
-    <InstallCard />
-    <div className="grid2" style={{ marginTop: 16 }}>
+    <div className="home-grid">
+      <div className="home-left">
+      <InstallCard />
       <div className="card">
         <h3 style={{ fontSize: 18 }}>Continue reading</h3>
         <p className="muted small" style={{ margin: "4px 0 14px" }}>
@@ -63,6 +64,7 @@ export function Home({ state, go, openIdea, openBook }) {
           <div className="stat"><b>{Object.keys(state.saved).length}</b><span>Saved</span></div>
           <div className="stat"><b>{reflections}</b><span>Reflections</span></div>
         </div>
+      </div>
       </div>
       <TodayCarousel state={state} openIdea={openIdea} openCustom={c => setShowDaily(c)} />
     </div>

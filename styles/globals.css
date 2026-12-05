@@ -662,3 +662,16 @@ body:has(.orderbar) .view-site{opacity:0;pointer-events:none}
 .tc-dot:focus-visible,.tc-read:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion: reduce){.tc-card,.tc-dot{transition:none}}
+
+/* Home: desktop puts the install card and Continue reading on the left and
+   the Today's idea carousel, full height, on the right. Phones stack as before. */
+.home-grid{display:grid;gap:16px;margin-top:16px}
+.home-left{display:flex;flex-direction:column;gap:16px}
+.home-left .install{margin-top:0}
+@media(min-width:900px){
+  .home-grid{grid-template-columns:1fr 1fr;align-items:stretch}
+  .home-left > .card:last-child{flex:1}
+  .tcar{display:flex;flex-direction:column;--cw:210px}
+  .tcar .tc-stage{flex:1;min-height:calc(var(--cw) * 1.5 + 22px)}
+}
+@media(min-width:1200px){.tcar{--cw:228px}}

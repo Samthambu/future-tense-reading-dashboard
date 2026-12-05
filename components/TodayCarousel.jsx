@@ -40,8 +40,8 @@ export function TodayCarousel({ state, openIdea, openCustom }) {
         const done = it.kind === "idea" && state.completed[it.idea.id];
         return <div key={it.key + i} className={"tc-card" + (d === 0 ? " on" : "")} aria-hidden={d !== 0 ? "true" : undefined}
           style={{ "--x": s * OFFSET[ad], "--r": -s * Math.min(ad, 3) * 9 + "deg", "--s": SCALE[ad], zIndex: 20 - ad, opacity: Math.abs(d) > 4 ? 0 : 1, background: p.bg }}>
-          {book && book.cover
-            ? <img src={assetUrl(book.cover)} alt="" />
+          {it.image || (book && book.cover)
+            ? <img src={assetUrl(it.image || book.cover)} alt="" />
             : <><span className="tc-sun" style={{ background: p.sun }} /><span className="tc-sun2" style={{ background: p.sun2 }} /></>}
           <span className="tc-shade" />
           <span className="tc-date">{runLabel(it)}</span>
