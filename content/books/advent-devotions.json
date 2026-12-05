@@ -8,7 +8,7 @@
   "status": "available",
   "featured": true,
   "sample": false,
-  "order": 1,
+  "order": 2,
   "unitLabel": "Day",
   "calendar": {
     "month": 12,
