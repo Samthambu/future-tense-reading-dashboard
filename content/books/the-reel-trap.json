@@ -1,0 +1,42 @@
+{
+  "title": "The Reel Trap",
+  "subtitle": "Following Jesus in a world of endless reels.",
+  "headline": "",
+  "author": "Samuel Thambusamy",
+  "category": "Faith & Life",
+  "price": null,
+  "status": "draft",
+  "featured": false,
+  "sample": false,
+  "order": 6,
+  "unitLabel": "",
+  "calendar": null,
+  "cover": "",
+  "coverAlt": "",
+  "palette": {
+    "bg": "#4A120B",
+    "fg": "#F5A536",
+    "sun": "#DA7028",
+    "sun2": "#FBE9C9"
+  },
+  "blurb": "How often do we pick up our phones to watch one reel and end up watching many more? How are our digital habits affecting our faith, relationships and everyday lives? These ten short readings help us explore what it means to follow Jesus in a world of endless scrolling.",
+  "description": "",
+  "seo": {
+    "title": "",
+    "description": "",
+    "keyword": "",
+    "image": ""
+  },
+  "ideas": [
+    {
+      "title": " Just One More Reel!",
+      "ref": "1 Corinthians 6:12",
+      "text": "We often think freedom means doing whatever we want. But freedom also means being able to stop doing something we enjoy. We may enjoy watching reels, but can we put our phones away when we want to? Learning to stop is an important part of Christian freedom.\n\n\n",
+      "question": "Am I in control of my digital habits?",
+      "prayer": "Lord, help me enjoy technology without allowing it to control my life. Amen.",
+      "practice": [
+        "Decide how much time you will spend watching reels today. Stop when the time is up."
+      ]
+    }
+  ]
+}
