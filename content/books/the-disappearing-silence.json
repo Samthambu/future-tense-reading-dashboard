@@ -1,0 +1,42 @@
+{
+  "title": "The Disappearing Silence",
+  "subtitle": "Recovering solitude in a constantly connected world",
+  "headline": "",
+  "author": "Samuel Thambusamy",
+  "category": "Faith & Life",
+  "price": null,
+  "status": "draft",
+  "featured": false,
+  "sample": false,
+  "order": 7,
+  "unitLabel": "",
+  "calendar": null,
+  "cover": "",
+  "coverAlt": "",
+  "palette": {
+    "bg": "#4A120B",
+    "fg": "#F5A536",
+    "sun": "#DA7028",
+    "sun2": "#FBE9C9"
+  },
+  "blurb": "",
+  "description": "",
+  "seo": {
+    "title": "",
+    "description": "",
+    "keyword": "",
+    "image": ""
+  },
+  "ideas": [
+    {
+      "title": "Where Has the Silence Gone?",
+      "ref": "Psalm 62:1–2",
+      "text": "We wake up to notifications, travel with earphones and go to bed watching videos. There is hardly a moment of silence in our day. Yet, silence helps us understand our thoughts, reflect on our lives and become more aware of God's presence. We need to make room for silence.\n\n\n",
+      "question": "Why do I find it difficult to sit in silence?",
+      "prayer": "Lord, help me rediscover the joy of silence. Amen.",
+      "practice": [
+        "Spend ten minutes today without your phone, music or videos."
+      ]
+    }
+  ]
+}
