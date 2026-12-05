@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Icon } from "../ui";
 import { Field, Text, Area, Select, Section, MarkdownEditor, ImageField } from "./fields";
 import { todayKey } from "../../lib/content";
+import { pickForDate } from "../../lib/daily";
+import { assetUrl } from "../../data/books";
 
 /* Calendar for Today's idea. A scheduled date overrides the automatic choice
    (a book's dated plan such as Advent, otherwise a daily rotation). */
@@ -16,10 +18,19 @@ export function DailyAdmin({ ctx }) {
   const books = content.books.filter(b => b.status !== "draft" && b.ideas.length);
   const ideaTitle = id => { const [b, n] = String(id).split(":"); const bk = content.books.find(x => x.id === b); const i = bk && bk.ideas[Number(n) - 1]; return i ? i.title + " · " + bk.title : "Missing idea"; };
 
-  const entry = draft || daily[sel] || null;
+  const entry = draft;
+  const saved = daily[sel] || null;
+  const now = todayKey();
+  const dayOf = k => new Date(k + "T00:00:00");
+  /* Green = already posted (today or earlier). Orange = scheduled for a future date. */
+  const status = k => k <= now ? (dayOf(k) >= new Date(Date.now() - 180 * 864e5) ? "posted" : null) : daily[k] ? "scheduled" : null;
+  const shown = pickForDate(dayOf(sel), books, daily);
+  const shownBook = shown && shown.kind === "idea" ? content.books.find(b => b.id === shown.idea.bookId) : null;
+  const startEdit = () => setDraft(saved ? { ...saved } : shown && shown.kind === "idea" ? { type: "idea", ideaId: shown.idea.id } : { type: "custom", title: "", text: "", ref: "", question: "" });
   const choose = d => { setSel(d); setDraft(null); };
-  const startCustom = () => setDraft({ type: "custom", title: "", text: "", ref: "", question: "" });
-  const startPick = () => setDraft({ type: "idea", ideaId: books[0] ? books[0].id + ":1" : "" });
+  const keepImg = () => (draft && draft.image ? { image: draft.image } : {});
+  const startCustom = () => setDraft({ type: "custom", title: "", text: "", ref: "", question: "", ...keepImg() });
+  const startPick = () => setDraft({ type: "idea", ideaId: books[0] ? books[0].id + ":1" : "", ...keepImg() });
   const setD = (k, v) => setDraft(d => ({ ...(d || daily[sel]), [k]: v }));
 
   const persist = async (next, msg) => {
@@ -60,22 +71,35 @@ export function DailyAdmin({ ctx }) {
         <div className="cal-g">
           {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => <span key={i} className="cal-dow">{d}</span>)}
           {cells.map((d, i) => d === null ? <span key={i} /> :
-            <button key={i} className={"cal-d" + (key(d) === sel ? " sel" : "") + (daily[key(d)] ? " has" : "") + (key(d) === todayKey() ? " today" : "")} onClick={() => choose(key(d))}>
-              {d}{daily[key(d)] && <i />}
-            </button>)}
+            (() => { const k = key(d), st = status(k); return <button key={i} className={"cal-d" + (k === sel ? " sel" : "") + (k === now ? " today" : "")} onClick={() => choose(k)} aria-label={d + (st ? ", " + st : "")}>
+              {d}{st && <i className={st} />}
+            </button>; })())}
         </div>
-        <p className="small muted" style={{ margin: "10px 2px 0" }}><span className="cal-dot" /> Scheduled · on other days a new idea from the books is picked automatically every 2 days{plan ? " (this month " + plan.title + " runs its dated plan instead)" : ""}.</p>
+        <p className="small muted" style={{ margin: "10px 2px 0" }}><span className="cal-dot posted" />Posted <span className="cal-dot scheduled" style={{ marginLeft: 10 }} />Scheduled · click a date to see or edit it. Days without a schedule get a new idea from the books automatically every 2 days{plan ? " (this month " + plan.title + " runs its dated plan instead)" : ""}.</p>
       </div>
 
       <div className="card">
         <p className="small muted" style={{ marginTop: 0 }}>{new Date(sel + "T00:00:00").toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
         {!entry && <>
-          <h3>Automatic</h3>
-          <p className="muted small">Nothing is scheduled, so the app picks the idea itself.</p>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <button className="abtn" onClick={startPick} disabled={!books.length}><Icon name="book" />Pick from a book</button>
-            <button className="abtn" onClick={startCustom}><Icon name="pen" />Write your own</button>
+          {(() => { const st = status(sel); return st ? <span className={"dstat " + st}>{st === "posted" ? (sel === now ? "Posted today" : "Posted") : "Scheduled"}</span> : <span className="dstat">Automatic</span>; })()}
+          {shown && (saved || sel <= now) ? <div className="dview">
+            {(shown.image || (shownBook && shownBook.cover)) && <img src={assetUrl(shown.image || shownBook.cover)} alt="" />}
+            <div>
+              <h3>{shown.idea.title}</h3>
+              <p className="muted small">{shown.kind === "custom" ? "Written by you" + (shown.idea.ref ? " · " + shown.idea.ref : "") : (shownBook ? shownBook.title : "") + " · idea " + shown.idea.n}</p>
+              <p className="muted small">{shown.source === "scheduled" ? "Set in this calendar." : shown.source === "plan" ? "From the book’s dated reading plan." : "Picked automatically."}</p>
+            </div>
+          </div> : <p className="muted small">Nothing is scheduled, so the app will pick the idea itself{shown ? " (currently: " + shown.idea.title + ")" : ""}.</p>}
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
+            {(saved || sel <= now) && shown ? <>
+              <button className="abtn primary" onClick={startEdit}><Icon name="pen" />Edit</button>
+              {saved && <button className="abtn ghost" onClick={clearDay} disabled={busy}>Make automatic</button>}
+            </> : <>
+              <button className="abtn" onClick={startPick} disabled={!books.length}><Icon name="book" />Pick from a book</button>
+              <button className="abtn" onClick={startCustom}><Icon name="pen" />Write your own</button>
+            </>}
           </div>
+          {shown && shown.kind === "idea" && !saved && sel <= now && <p className="small muted" style={{ marginTop: 10 }}>Edit replaces this day’s idea with your choice. To change the idea’s own words, edit it in Books.</p>}
         </>}
         {entry && <>
           <div className="chips" style={{ marginBottom: 6 }}>
@@ -100,8 +124,7 @@ export function DailyAdmin({ ctx }) {
           </Field>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
             <button className="abtn primary" onClick={saveDay} disabled={busy || !draft}>{busy ? "Saving…" : "Save"}</button>
-            {draft && <button className="abtn ghost" onClick={() => setDraft(null)}>Cancel</button>}
-            {daily[sel] && !draft && <button className="abtn ghost" onClick={clearDay} disabled={busy}>Make automatic</button>}
+            <button className="abtn ghost" onClick={() => { setDraft(null); setUploads({}); }}>Cancel</button>
           </div>
         </>}
       </div>
