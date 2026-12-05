@@ -1,0 +1,52 @@
+{
+  "title": "The Comparison Trap ",
+  "subtitle": "Envy, contentment and curated lives",
+  "headline": "",
+  "author": "Samuel Thambusamy",
+  "category": "Faith & Life",
+  "price": 0,
+  "status": "draft",
+  "featured": false,
+  "sample": true,
+  "order": 9,
+  "unitLabel": "",
+  "calendar": null,
+  "cover": "",
+  "coverAlt": "",
+  "palette": {
+    "bg": "#4A120B",
+    "fg": "#F5A536",
+    "sun": "#DA7028",
+    "sun2": "#FBE9C9"
+  },
+  "blurb": "Discover how to overcome unhealthy comparisons, celebrate the blessings of others and find contentment in the life God has given you.",
+  "description": "**The Comparison Trap** explores how social media encourages us to compare our lives, achievements and possessions with those of others. Constant exposure to carefully selected moments from other people's lives can leave us feeling dissatisfied with our own.\n\nThis book is for anyone who struggles with envy, feels pressured to keep up with others or finds it difficult to appreciate what they already have.\n\nThrough ten short readings, biblical insights, reflection questions, practical applications and prayers, readers will learn to overcome unhealthy comparisons, cultivate gratitude, celebrate the success of others and develop healthier digital habits.\n\nThe book will help readers discover the joy of contentment, appreciate the uniqueness of their own journey and remain faithful to what God has called them to do.\n\n10 insights to find contentment in a culture of comparison",
+  "seo": {
+    "title": "",
+    "description": "",
+    "keyword": "",
+    "image": ""
+  },
+  "ideas": [
+    {
+      "title": "Your Life Is Not a Competition",
+      "ref": "2 Corinthians 10:12",
+      "text": "Social media allows us to see what others are doing. We see their holidays, achievements, celebrations and new possessions. Without realising it, we begin to compare our lives with theirs. Paul warns against measuring ourselves by comparing ourselves with others. God has given each of us a life with its own opportunities and possibilities. We need to learn to appreciate it.\n",
+      "question": "Whose life am I constantly comparing with my own?",
+      "practice": [
+        "Identify three things about your life for which you are thankful."
+      ],
+      "prayer": "Lord, help me appreciate the life you have given me. Amen."
+    },
+    {
+      "title": "Every Post Tells Only Part of the Story",
+      "ref": " 1 Samuel 16:7",
+      "text": "People usually share the happiest and most interesting moments of their lives online. We rarely see their struggles, disappointments and everyday responsibilities. It is unfair to compare our entire lives with a few selected moments from someone else's life. There is always more to a person's story than what we see online.\n\n\n",
+      "question": " Do I assume that others are happier than me because of what they post online?",
+      "practice": [
+        "As you browse social media today, remind yourself that you are seeing only part of someone's life."
+      ],
+      "prayer": "Lord, help me look beyond appearances and avoid unfair comparisons. Amen."
+    }
+  ]
+}
