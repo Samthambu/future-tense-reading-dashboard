@@ -1,0 +1,42 @@
+{
+  "title": "Beyond the Screen",
+  "subtitle": "Embodied Spirituality and Faithful Presence in a Digital World",
+  "headline": "",
+  "author": "Samuel Thambusamy",
+  "category": "Faith & Life",
+  "price": null,
+  "status": "draft",
+  "featured": false,
+  "sample": false,
+  "order": 8,
+  "unitLabel": "",
+  "calendar": null,
+  "cover": "/uploads/covers/beyond-the-screen-mx9w9d6q.jpg",
+  "coverAlt": "",
+  "palette": {
+    "bg": "#4A120B",
+    "fg": "#F5A536",
+    "sun": "#DA7028",
+    "sun2": "#FBE9C9"
+  },
+  "blurb": "Learning to live fully, love others and follow Jesus in a world filled with screens.",
+  "description": "We spend much of our everyday lives looking at screens. Technology helps us work, learn and stay connected.\nYet, there is so much more to life beyond the screen. \n\nGod has created a beautiful world for us to experience. There are people to love, relationships to nurture and opportunities to serve. Even ordinary activities can become meaningful expressions of our faith.\n\nThese ten devotional readings invite us to rediscover the joy of everyday living. They encourage us to develop healthy digital habits. They help us recognise God's presence in the ordinary moments of life.\nDiscover what it means to live fully and follow Jesus in a digital world.",
+  "seo": {
+    "title": "",
+    "description": "",
+    "keyword": "",
+    "image": ""
+  },
+  "ideas": [
+    {
+      "title": "The Gift of Being Human",
+      "ref": "Genesis 2:7",
+      "text": "Much of our everyday life now takes place through screens. We work, learn, communicate and entertain ourselves in digital environments. Yet, God created us as embodied human beings. The biblical account of creation describes God forming humanity from the dust of the ground. Our physical existence is an important dimension of who we are and how we experience God's world.",
+      "question": "Has my digital lifestyle diminished my appreciation of embodied human existence?",
+      "practice": [
+        "Spend some time outdoors, consciously appreciating the physical world around you."
+      ],
+      "prayer": "Lord, help me appreciate the gift of being human and the goodness of your creation. Amen."
+    }
+  ]
+}
