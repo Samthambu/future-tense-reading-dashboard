@@ -476,7 +476,17 @@ button.arow:hover{border-color:var(--orange)}
 .cal-d.today{border-color:var(--yellow)}
 .cal-d.sel{background:var(--brown);color:var(--on-brown)}
 .cal-d i,.cal-dot{position:absolute;bottom:5px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--orange)}
-.cal-dot{position:static;display:inline-block;margin:0 4px 0 0}
+.cal-dot{position:static;display:inline-block;margin:0 4px 0 0;vertical-align:middle}
+.cal-d i.posted,.cal-dot.posted{background:#2E9E5B}
+.cal-d i.scheduled,.cal-dot.scheduled{background:var(--orange)}
+.cal-d.sel i{box-shadow:0 0 0 2px var(--brown)}
+.dstat{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--field);color:var(--muted);margin-bottom:10px}
+.dstat.posted{background:#E3F4EA;color:#1F7A44}
+.dstat.scheduled{background:#FCE6D6;color:#B4501C}
+.dview{display:flex;gap:14px;align-items:flex-start}
+.dview img{width:78px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;flex:none}
+.dview h3{margin:0 0 4px}
+.dview p{margin:0 0 4px}
 .daily-wrap .card h3{font-size:20px;margin-bottom:4px}
 .admin-pill{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:12px;background:var(--brown);color:var(--on-brown);font-weight:700;font-size:14px;text-decoration:none;flex:none}
 .admin-pill svg{width:17px;height:17px}
