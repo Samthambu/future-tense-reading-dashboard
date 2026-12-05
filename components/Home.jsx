@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { PUBLISHER, TAGLINE, SITE_URL, CATEGORIES, BOOKS, ALL_IDEAS, ideaById, bookById, AVAILABLE } from "../data/books";
 import { DAILY } from "../data/books";
 import { InstallCard } from "./Pwa";
+import { TodayCarousel } from "./TodayCarousel";
 import { ReadingNow, booksInProgress } from "./ReadingNow";
 import { BookCarousel } from "./Carousel";
 import { todayKey } from "../lib/content";
@@ -45,22 +46,16 @@ export function Home({ state, go, openIdea, openBook }) {
           <div className="stat"><b>{reflections}</b><span>Reflections</span></div>
         </div>
       </div>
-      <div className="card daily">
-        <span className="tag">{dailyTag}</span>
-        <h3>{daily.title}</h3>
-        <p style={{ margin: "0 0 10px", fontFamily: "var(--serif)" }}>{firstSentence(daily.text)}</p>
-        <p className="small muted" style={{ margin: "0 0 14px" }}>{daily.ref}</p>
-        <button className="btn btn-dark" onClick={() => custom ? setShowDaily(true) : openIdea(daily.bookId, daily.n - 1)}>Read today’s idea</button>
-      </div>
+      <TodayCarousel state={state} openIdea={openIdea} openCustom={c => setShowDaily(c)} />
     </div>
 
-    {showDaily && <Sheet onClose={() => setShowDaily(false)} label={custom.title}>
+    {showDaily && <Sheet onClose={() => setShowDaily(false)} label={showDaily.title}>
       <div className="sheet-head">
-        <div><span className="small muted">Today’s idea{custom.ref ? " · " + custom.ref : ""}</span><h2 style={{ fontSize: 26 }}>{custom.title}</h2></div>
+        <div><span className="small muted">Today’s idea{showDaily.ref ? " · " + showDaily.ref : ""}</span><h2 style={{ fontSize: 26 }}>{showDaily.title}</h2></div>
         <button className="iconbtn" onClick={() => setShowDaily(false)} aria-label="Close"><Icon name="x" /></button>
       </div>
-      <Markdown source={custom.text} />
-      {custom.question && <div className="question"><div className="q-l">Reflect</div><p>{custom.question}</p></div>}
+      <Markdown source={showDaily.text} />
+      {showDaily.question && <div className="question"><div className="q-l">Reflect</div><p>{showDaily.question}</p></div>}
     </Sheet>}
 
     <BookCarousel state={state} openIdea={openIdea} openBook={openBook} />
