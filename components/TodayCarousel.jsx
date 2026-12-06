@@ -1,5 +1,5 @@
 import { useState, useRef } from "react";
-import { bookById, assetUrl } from "../data/books";
+import { bookById, assetUrl, SETTINGS } from "../data/books";
 import { recentIdeas, runLabel } from "../lib/daily";
 import { plainText } from "./site/Markdown";
 import { Icon } from "./ui";
@@ -11,8 +11,11 @@ const firstSentence = t => { const p = plainText(t); return (p.match(/^.*?[.!?](
 const OFFSET = [0, 0.64, 1.1, 1.44, 1.7];   // card widths from the centre, by distance
 const SCALE = [1, 0.84, 0.72, 0.62, 0.54];
 
+/* How many cards the carousel shows, set in Admin → Today’s idea (1–10). */
+export const cardCount = s => Math.max(1, Math.min(10, Number(s && s.dailyCards) || 10));
+
 export function TodayCarousel({ state, openIdea, openCustom }) {
-  const items = recentIdeas(10);
+  const items = recentIdeas(cardCount(SETTINGS));
   const [a, setA] = useState(0);
   const touch = useRef(null);
   if (!items.length) return null;
@@ -25,10 +28,10 @@ export function TodayCarousel({ state, openIdea, openCustom }) {
     onKeyDown={e => { if (e.key === "ArrowRight") { e.preventDefault(); go(a + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(a - 1); } }}>
     <div className="tc-head">
       <span className="tag">{a === 0 ? "Today’s idea" : "Earlier idea"}</span>
-      <div className="tc-arrows">
+      {n > 1 && <div className="tc-arrows">
         <button className="iconbtn sm" onClick={() => go(a - 1)} disabled={a === 0} aria-label="Newer idea"><Icon name="left" /></button>
         <button className="iconbtn sm" onClick={() => go(a + 1)} disabled={a === n - 1} aria-label="Older idea"><Icon name="right" /></button>
-      </div>
+      </div>}
     </div>
 
     <div className="tc-stage" onTouchStart={e => { touch.current = e.touches[0].clientX; }}

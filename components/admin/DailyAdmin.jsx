@@ -4,6 +4,7 @@ import { Field, Text, Area, Select, Section, MarkdownEditor, ImageField } from "
 import { todayKey } from "../../lib/content";
 import { pickForDate } from "../../lib/daily";
 import { assetUrl } from "../../data/books";
+import { cardCount } from "../TodayCarousel";
 
 /* Calendar for Today's idea. A scheduled date overrides the automatic choice
    (a book's dated plan such as Advent, otherwise a daily rotation). */
@@ -33,6 +34,19 @@ export function DailyAdmin({ ctx }) {
   const startPick = () => setDraft({ type: "idea", ideaId: books[0] ? books[0].id + ":1" : "", ...keepImg() });
   const setD = (k, v) => setDraft(d => ({ ...(d || daily[sel]), [k]: v }));
 
+  /* Number of cards in the home-page carousel, stored in settings.json. */
+  const savedCount = cardCount({ ...content.settings, ...(ctx.files["content/settings.json"] || {}) });
+  const [count, setCount] = useState(savedCount);
+  const saveCount = async () => {
+    setBusy(true);
+    try {
+      const cur = ctx.files["content/settings.json"] || content.settings;
+      await save([{ path: "content/settings.json", json: { ...cur, dailyCards: count } }], "Today’s idea: show " + count + " card" + (count > 1 ? "s" : ""));
+      toast(ctx.saveNote);
+    } catch (e) { toast(e.message); }
+    setBusy(false);
+  };
+
   const persist = async (next, msg) => {
     setBusy(true);
     try {
@@ -61,6 +75,18 @@ export function DailyAdmin({ ctx }) {
 
   return <div>
     <div className="ahead"><div><h1>Today’s idea</h1><p className="muted">Schedule the idea shown on the reading app’s home page for any date.</p></div></div>
+    <div className="card cardsct">
+      <div><b>Cards in the home-page carousel</b><p className="muted small">Today’s idea plus the most recent earlier ones (1–10).</p></div>
+      <div className="stepper" role="group" aria-label="Number of cards">
+        <button className="abtn" onClick={() => setCount(c => Math.max(1, c - 1))} disabled={count <= 1 || busy} aria-label="Fewer cards">−</button>
+        <output aria-live="polite">{count}</output>
+        <button className="abtn" onClick={() => setCount(c => Math.min(10, c + 1))} disabled={count >= 10 || busy} aria-label="More cards">+</button>
+      </div>
+      {count !== savedCount && <div style={{ display: "flex", gap: 8 }}>
+        <button className="abtn primary" onClick={saveCount} disabled={busy}><Icon name="check" />Save</button>
+        <button className="abtn ghost" onClick={() => setCount(savedCount)} disabled={busy}>Cancel</button>
+      </div>}
+    </div>
     <div className="daily-wrap">
       <div className="cal">
         <div className="cal-h">

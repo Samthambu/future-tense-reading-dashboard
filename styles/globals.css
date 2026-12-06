@@ -684,3 +684,10 @@ body:has(.orderbar) .view-site{opacity:0;pointer-events:none}
 @media(min-width:1200px){.tcar{--cw:228px}}
 .aimg-box{position:relative}
 .aimg-box .aimg-tag{display:block;position:absolute;left:8px;bottom:8px;background:rgba(43,16,8,.78);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:99px}
+
+.cardsct{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.cardsct > div:first-child{flex:1;min-width:200px}
+.cardsct p{margin:2px 0 0}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--field)}
+.stepper .abtn{border:0;border-radius:0;min-width:44px;font-size:20px;font-weight:700;justify-content:center;background:transparent}
+.stepper output{min-width:48px;text-align:center;font-size:18px;font-weight:800;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:8px 0}
