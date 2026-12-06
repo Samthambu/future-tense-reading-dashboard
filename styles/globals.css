@@ -193,7 +193,8 @@ mark{background:var(--yellow);color:#4A120B;border-radius:3px;padding:0 2px}
 .ring{width:150px;height:150px;flex:none}
 .prog-top{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .milestones{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.ms{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--surface);opacity:.55}
+.ms{border:1px dashed var(--line);border-radius:16px;padding:16px;background:var(--surface)}
+.ms:not(.got) .ms-ic{opacity:.5}
 .ms.got{opacity:1;background:var(--cream);border-color:transparent}
 .ms .ms-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--line);margin-bottom:10px}
 .ms.got .ms-ic{background:var(--orange);color:#fff}
@@ -663,12 +664,13 @@ body:has(.orderbar) .view-site{opacity:0;pointer-events:none}
 .tc-title{font-family:var(--serif);font-size:19px;line-height:1.12}
 .tc-ref{font-size:11px;opacity:.8}
 .tc-text{margin:2px 0 6px;font-family:var(--serif);font-size:12.5px;line-height:1.4;opacity:.92;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tc-read{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;border:0;border-radius:99px;background:#FFF6E6;color:var(--ink);font-weight:800;font-size:12px;padding:8px 12px;cursor:pointer;min-height:36px}
+.tc-read{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;border:0;border-radius:99px;background:#FFF6E6;color:#2B1008;font-weight:800;font-size:12px;padding:8px 12px;cursor:pointer;min-height:36px}
 .tc-read svg{width:14px;height:14px}
 .tc-hit{position:absolute;inset:0;background:transparent;border:0;cursor:pointer}
 .tc-dots{display:flex;justify-content:center;gap:6px;margin-top:4px;padding:0 18px}
-.tc-dot{width:16px;height:8px;border-radius:99px;border:1.5px solid rgba(218,112,40,.55);background:transparent;padding:0;cursor:pointer;transition:all .25s}
-.tc-dot.on{width:8px;background:var(--orange);border-color:var(--orange)}
+.tc-dot{width:8px;height:8px;border-radius:99px;border:0;background:var(--orange);opacity:.35;padding:0;cursor:pointer;transition:all .25s;position:relative}
+.tc-dot::after{content:"";position:absolute;inset:-8px -3px}
+.tc-dot.on{width:22px;opacity:1}
 .tc-dot:focus-visible,.tc-read:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion: reduce){.tc-card,.tc-dot{transition:none}}
@@ -703,3 +705,18 @@ body:has(.orderbar) .view-site{opacity:0;pointer-events:none}
 .season-form{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--field);display:flex;flex-direction:column;gap:6px}
 .dm{display:flex;gap:8px}
 .dm select{border:1px solid var(--line);background:var(--bg,#fff);border-radius:10px;padding:9px 10px;font-size:15px}
+
+/* Dark mode readability: white text on the lighter dark-mode orange was too faint,
+   so filled orange buttons use a deeper orange there (WCAG AA 4.9:1). */
+:root[data-theme="dark"] .btn-primary,:root[data-theme="dark"] .abtn.primary{background:#B4561A;border-color:#B4561A;color:#fff}
+:root[data-theme="dark"] .btn-primary:hover,:root[data-theme="dark"] .abtn.primary:hover{background:#9E4813}
+:root[data-theme="dark"] .ms.got .ms-ic{background:#B4561A}
+:root[data-theme="dark"] .af-count.ok{color:#7FD493}
+:root[data-theme="dark"] .af-count.warn{color:#F2A866}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .btn-primary,:root:not([data-theme="light"]) .abtn.primary{background:#B4561A;border-color:#B4561A;color:#fff}
+  :root:not([data-theme="light"]) .btn-primary:hover,:root:not([data-theme="light"]) .abtn.primary:hover{background:#9E4813}
+  :root:not([data-theme="light"]) .ms.got .ms-ic{background:#B4561A}
+  :root:not([data-theme="light"]) .af-count.ok{color:#7FD493}
+  :root:not([data-theme="light"]) .af-count.warn{color:#F2A866}
+}
