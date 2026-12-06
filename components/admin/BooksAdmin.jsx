@@ -5,7 +5,7 @@ import { SeoPanel } from "./SeoPanel";
 import { can } from "../../lib/admin/roles";
 import { slugify, whatsappUrl, formatPrice, STATUSES } from "../../lib/content";
 import { href } from "../../lib/links";
-import { SEASONS, seasonLabel } from "../../lib/seasons";
+import { allSeasons, seasonLabel } from "../../lib/seasons";
 
 const STATUS_LABEL = { available: "Live", soon: "Coming soon", draft: "Hidden draft" };
 const blankBook = order => ({
@@ -106,7 +106,7 @@ export function BooksAdmin({ ctx }) {
         <BookCover book={b} />
         <div className="arow-main">
           <b>{b.title}</b>
-          <span className="small muted">{[b.category, b.author, b.ideas.length + " ideas", ...(b.seasons || []).map(seasonLabel)].filter(Boolean).join(" · ")}</span>
+          <span className="small muted">{[b.category, b.author, b.ideas.length + " ideas", ...(b.seasons || []).map(id => seasonLabel(id, ctx.content.settings.seasons))].filter(Boolean).join(" · ")}</span>
         </div>
         <span className="arow-price">{formatPrice(b.price, ctx.content.settings.currency) || <span className="muted small">No price</span>}</span>
         <StatusBadge s={b.status} />
@@ -199,8 +199,8 @@ function BookEditor({ ctx, id, onDone }) {
         </Field>
       </div>
       <label className="acheck"><input type="checkbox" checked={!!form.sample} onChange={e => set("sample", e.target.checked)} /> Show a “Sample content” label on the reading cards</label>
-      <Field label="Season for Today’s idea" hint="During a ticked season, the automatic Today’s idea is picked only from books ticked for it. Outside its season, a ticked book isn’t auto-posted. Leave both empty for all-year books.">
-        <div className="aseasons">{SEASONS.map(s => <label key={s.id} className="acheck">
+      <Field label="Seasons for Today’s idea" hint="During a ticked season, the automatic Today’s idea is picked only from books ticked for it. Outside its seasons, a ticked book isn’t auto-posted. Leave all empty for all-year books. Add your own seasons in Today’s idea.">
+        <div className="aseasons">{allSeasons(settings.seasons).map(s => <label key={s.id} className="acheck">
           <input type="checkbox" checked={(form.seasons || []).includes(s.id)} onChange={e => set("seasons", e.target.checked ? [...(form.seasons || []), s.id] : (form.seasons || []).filter(x => x !== s.id))} />
           {s.label} <span className="muted small">({s.hint})</span></label>)}</div>
       </Field>
