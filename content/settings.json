@@ -17,5 +17,6 @@
     "title": "Future Tense Reading Dashboard",
     "description": "Discover, reflect on and apply big ideas from short Christian books. Simple. Sincere. Sacred.",
     "image": ""
-  }
+  },
+  "showDaily": false
 }
