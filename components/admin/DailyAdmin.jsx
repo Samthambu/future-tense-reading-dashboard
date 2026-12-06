@@ -3,6 +3,7 @@ import { Icon } from "../ui";
 import { Field, Text, Area, Select, Section, MarkdownEditor, ImageField } from "./fields";
 import { todayKey } from "../../lib/content";
 import { pickForDate } from "../../lib/daily";
+import { seasonFor, seasonLabel } from "../../lib/seasons";
 import { assetUrl } from "../../data/books";
 import { cardCount } from "../TodayCarousel";
 
@@ -72,6 +73,8 @@ export function DailyAdmin({ ctx }) {
   const cells = [...Array(first).fill(null), ...Array.from({ length: days }, (_, i) => i + 1)];
   const key = d => y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
   const plan = content.books.find(b => b.calendar && b.calendar.month === m + 1 && b.status !== "draft");
+  const season = seasonFor(dayOf(sel));
+  const seasonBooks = season ? books.filter(b => (b.seasons || []).includes(season.id)) : [];
 
   return <div>
     <div className="ahead"><div><h1>Today’s idea</h1><p className="muted">Schedule the idea shown on the reading app’s home page for any date.</p></div></div>
@@ -102,6 +105,7 @@ export function DailyAdmin({ ctx }) {
             </button>; })())}
         </div>
         <p className="small muted" style={{ margin: "10px 2px 0" }}><span className="cal-dot posted" />Posted <span className="cal-dot scheduled" style={{ marginLeft: 10 }} />Scheduled · click a date to see or edit it. Days without a schedule get a new idea from the books automatically every 2 days{plan ? " (this month " + plan.title + " runs its dated plan instead)" : ""}.</p>
+        {season && <p className="small seasonnote">{seasonLabel(season.id)} season{sel ? " (" + season.start.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) + " – " + season.end.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) + ")" : ""}: {seasonBooks.length ? "automatic ideas come from " + seasonBooks.map(b => b.title).join(", ") + "." : "no books are marked for this season yet, so all books are used. Tick the season on a book in Books."}</p>}
       </div>
 
       <div className="card">
@@ -113,9 +117,9 @@ export function DailyAdmin({ ctx }) {
             <div>
               <h3>{shown.idea.title}</h3>
               <p className="muted small">{shown.kind === "custom" ? "Written by you" + (shown.idea.ref ? " · " + shown.idea.ref : "") : (shownBook ? shownBook.title : "") + " · idea " + shown.idea.n}</p>
-              <p className="muted small">{shown.source === "scheduled" ? "Set in this calendar." : shown.source === "plan" ? "From the book’s dated reading plan." : "Picked automatically."}</p>
+              <p className="muted small">{shown.source === "scheduled" ? "Set in this calendar." : shown.source === "plan" ? "From the book’s dated reading plan." : shown.source === "season" ? "Picked automatically for the " + seasonLabel(shown.season) + " season." : "Picked automatically."}</p>
             </div>
-          </div> : <p className="muted small">Nothing is scheduled, so the app will pick the idea itself{shown ? " (currently: " + shown.idea.title + ")" : ""}.</p>}
+          </div> : <p className="muted small">Nothing is scheduled, so the app will pick the idea itself{shown ? (shown.source === "season" ? " from the " + seasonLabel(shown.season) + " books" : "") + " (currently: " + shown.idea.title + ")" : ""}.</p>}
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
             {(saved || sel <= now) && shown ? <>
               <button className="abtn primary" onClick={startEdit}><Icon name="pen" />Edit</button>
