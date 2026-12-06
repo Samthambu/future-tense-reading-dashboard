@@ -3,7 +3,8 @@ import { Icon } from "../ui";
 import { Field, Text, Area, Select, Section, MarkdownEditor, ImageField } from "./fields";
 import { todayKey } from "../../lib/content";
 import { pickForDate } from "../../lib/daily";
-import { seasonFor, seasonLabel } from "../../lib/seasons";
+import { seasonsFor, seasonLabel } from "../../lib/seasons";
+import { SeasonsAdmin } from "./SeasonsAdmin";
 import { assetUrl } from "../../data/books";
 import { cardCount } from "../TodayCarousel";
 
@@ -26,7 +27,8 @@ export function DailyAdmin({ ctx }) {
   const dayOf = k => new Date(k + "T00:00:00");
   /* Green = already posted (today or earlier). Orange = scheduled for a future date. */
   const status = k => k <= now ? (dayOf(k) >= new Date(Date.now() - 180 * 864e5) ? "posted" : null) : daily[k] ? "scheduled" : null;
-  const shown = pickForDate(dayOf(sel), books, daily);
+  const customS = content.settings.seasons || [];
+  const shown = pickForDate(dayOf(sel), books, daily, customS);
   const shownBook = shown && shown.kind === "idea" ? content.books.find(b => b.id === shown.idea.bookId) : null;
   const startEdit = () => setDraft(saved ? { ...saved } : shown && shown.kind === "idea" ? { type: "idea", ideaId: shown.idea.id } : { type: "custom", title: "", text: "", ref: "", question: "" });
   const choose = d => { setSel(d); setDraft(null); };
@@ -73,7 +75,8 @@ export function DailyAdmin({ ctx }) {
   const cells = [...Array(first).fill(null), ...Array.from({ length: days }, (_, i) => i + 1)];
   const key = d => y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
   const plan = content.books.find(b => b.calendar && b.calendar.month === m + 1 && b.status !== "draft");
-  const season = seasonFor(dayOf(sel));
+  const inS = seasonsFor(dayOf(sel), customS);
+  const season = inS.find(x => books.some(b => (b.seasons || []).includes(x.id))) || inS[0] || null;
   const seasonBooks = season ? books.filter(b => (b.seasons || []).includes(season.id)) : [];
 
   return <div>
@@ -105,7 +108,7 @@ export function DailyAdmin({ ctx }) {
             </button>; })())}
         </div>
         <p className="small muted" style={{ margin: "10px 2px 0" }}><span className="cal-dot posted" />Posted <span className="cal-dot scheduled" style={{ marginLeft: 10 }} />Scheduled · click a date to see or edit it. Days without a schedule get a new idea from the books automatically every 2 days{plan ? " (this month " + plan.title + " runs its dated plan instead)" : ""}.</p>
-        {season && <p className="small seasonnote">{seasonLabel(season.id)} season{sel ? " (" + season.start.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) + " – " + season.end.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) + ")" : ""}: {seasonBooks.length ? "automatic ideas come from " + seasonBooks.map(b => b.title).join(", ") + "." : "no books are marked for this season yet, so all books are used. Tick the season on a book in Books."}</p>}
+        {season && <p className="small seasonnote">{seasonLabel(season.id, customS)} season{sel ? " (" + season.start.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) + " – " + season.end.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) + ")" : ""}: {seasonBooks.length ? "automatic ideas come from " + seasonBooks.map(b => b.title).join(", ") + "." : "no books are ticked for " + (inS.length > 1 ? "these seasons" : "this season") + " yet, so all-year books are used. Tick seasons on a book in Books."}</p>}
       </div>
 
       <div className="card">
@@ -117,9 +120,9 @@ export function DailyAdmin({ ctx }) {
             <div>
               <h3>{shown.idea.title}</h3>
               <p className="muted small">{shown.kind === "custom" ? "Written by you" + (shown.idea.ref ? " · " + shown.idea.ref : "") : (shownBook ? shownBook.title : "") + " · idea " + shown.idea.n}</p>
-              <p className="muted small">{shown.source === "scheduled" ? "Set in this calendar." : shown.source === "plan" ? "From the book’s dated reading plan." : shown.source === "season" ? "Picked automatically for the " + seasonLabel(shown.season) + " season." : "Picked automatically."}</p>
+              <p className="muted small">{shown.source === "scheduled" ? "Set in this calendar." : shown.source === "plan" ? "From the book’s dated reading plan." : shown.source === "season" ? "Picked automatically for the " + seasonLabel(shown.season, customS) + " season." : "Picked automatically."}</p>
             </div>
-          </div> : <p className="muted small">Nothing is scheduled, so the app will pick the idea itself{shown ? (shown.source === "season" ? " from the " + seasonLabel(shown.season) + " books" : "") + " (currently: " + shown.idea.title + ")" : ""}.</p>}
+          </div> : <p className="muted small">Nothing is scheduled, so the app will pick the idea itself{shown ? (shown.source === "season" ? " from the " + seasonLabel(shown.season, customS) + " books" : "") + " (currently: " + shown.idea.title + ")" : ""}.</p>}
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 12 }}>
             {(saved || sel <= now) && shown ? <>
               <button className="abtn primary" onClick={startEdit}><Icon name="pen" />Edit</button>
@@ -159,5 +162,6 @@ export function DailyAdmin({ ctx }) {
         </>}
       </div>
     </div>
+    <SeasonsAdmin ctx={ctx} books={books} />
   </div>;
 }

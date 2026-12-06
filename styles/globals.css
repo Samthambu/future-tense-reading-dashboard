@@ -694,3 +694,12 @@ body:has(.orderbar) .view-site{opacity:0;pointer-events:none}
 .seasonnote{margin:8px 2px 0;padding:8px 10px;border-radius:10px;background:#FCE6D6;color:#7A3A12}
 .aseasons{display:flex;flex-direction:column;gap:6px}
 .aseasons .acheck{margin:0}
+.seasons-card{margin-top:16px}
+.seasons-wrap{overflow-x:auto}
+.seasons-t{width:100%;border-collapse:collapse;font-size:14px}
+.seasons-t th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+.seasons-t td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.seasons-t tr.on td{background:rgba(46,158,91,.07)}
+.season-form{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--field);display:flex;flex-direction:column;gap:6px}
+.dm{display:flex;gap:8px}
+.dm select{border:1px solid var(--line);background:var(--bg,#fff);border-radius:10px;padding:9px 10px;font-size:15px}
