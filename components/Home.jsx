@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { PUBLISHER, TAGLINE, SITE_URL, CATEGORIES, BOOKS, ALL_IDEAS, ideaById, bookById, AVAILABLE } from "../data/books";
-import { DAILY } from "../data/books";
+import { DAILY, SETTINGS } from "../data/books";
 import { todayKey } from "../lib/content";
 import { InstallCard } from "./Pwa";
 import { TodayCarousel } from "./TodayCarousel";
@@ -30,6 +30,8 @@ export function Home({ state, go, openIdea, openBook }) {
   const totalDone = Object.keys(state.completed).length;
   const reflections = Object.values(state.journal).filter(j => (j.thought || j.response || "").trim()).length;
 
+  /* Admin → Today’s idea → “Show on the home page” (settings.showDaily, default on). */
+  const showCarousel = !SETTINGS || SETTINGS.showDaily !== false;
   return <div className="fade">
     <section className="hero">
       <div>
@@ -46,7 +48,7 @@ export function Home({ state, go, openIdea, openBook }) {
       <BookCover book={book} large />
     </section>
 
-    <div className="home-grid">
+    <div className={"home-grid" + (showCarousel ? "" : " solo")}>
       <div className="home-left">
       <InstallCard />
       <div className="card">
@@ -66,7 +68,7 @@ export function Home({ state, go, openIdea, openBook }) {
         </div>
       </div>
       </div>
-      <TodayCarousel state={state} openIdea={openIdea} openCustom={c => setShowDaily(c)} />
+      {showCarousel && <TodayCarousel state={state} openIdea={openIdea} openCustom={c => setShowDaily(c)} />}
     </div>
 
     {showDaily && <Sheet onClose={() => setShowDaily(false)} label={showDaily.title}>
