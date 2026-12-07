@@ -4,7 +4,7 @@
   "headline": "",
   "author": "Samuel Thambusamy",
   "category": "Faith & Scripture",
-  "price": null,
+  "price": 200,
   "status": "available",
   "featured": true,
   "sample": false,
@@ -14,9 +14,7 @@
     "month": 12,
     "firstDay": 1
   },
-  "seasons": [
-    "christmas"
-  ],
+  "seasons": [],
   "cover": "/uploads/covers/advent-devotions-mx2xr6pf.jpg",
   "coverAlt": "",
   "palette": {
