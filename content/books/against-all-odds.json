@@ -1,0 +1,132 @@
+{
+  "title": "Against ALL Odds",
+  "subtitle": "Living out your Christian faith in difficult workplaces",
+  "headline": "How do I live out my faith when work gets tough?",
+  "author": "Samuel Thambusamy",
+  "category": "Faith & Culture",
+  "price": 0,
+  "status": "draft",
+  "featured": false,
+  "sample": false,
+  "order": 15,
+  "unitLabel": "",
+  "calendar": null,
+  "cover": "",
+  "coverAlt": "",
+  "palette": {
+    "bg": "#4A120B",
+    "fg": "#F5A536",
+    "sun": "#DA7028",
+    "sun2": "#FBE9C9"
+  },
+  "blurb": "Discover how to respond to workplace hostility, unfair treatment and ethical challenges with Christian wisdom, courage and grace.",
+  "description": "How do we remain faithful to Christ when we face hostility, unfair treatment and ethical challenges at work?\n\nDifficult workplace experiences can affect our confidence, emotional well-being and spiritual life. We may struggle to know how to respond when people undermine our work, damage our reputation, misuse their authority or pressure us to compromise our values.\n\nAgainst ALL Odds offers ten biblical insights to help us navigate these challenges with Christian wisdom, courage and grace. It explores contemporary workplace issues such as mobbing, gaslighting, exclusion, toxic leadership, professional betrayal, ethical compromise and burnout.\n\nWritten for Christian professionals, employees, managers, ministry workers and anyone facing difficult workplace situations, this book offers practical guidance for living out our faith in unhealthy work environments.\n\nThrough these ten readings, you will discover how to:\n\n- Recognise unhealthy workplace behaviours.\n- Protect your dignity and maintain your integrity.\n- Establish healthy personal and professional boundaries.\n- Stand up for yourself and others.\n\nEach reading includes a Bible verse, a reflection question, a practical application and a short prayer.\n\nAgainst ALL Odds encourages you to face workplace challenges without losing your faith, peace, integrity or sense of purpose.",
+  "seo": {
+    "title": "",
+    "description": "",
+    "keyword": "Faith at Work",
+    "image": ""
+  },
+  "ideas": [
+    {
+      "title": "Being Kind Does Not Mean Being Silent",
+      "ref": "John 18:23",
+      "text": "Workplace mobbing happens when a group of people deliberately targets an individual at work. They may spread rumours, criticise the person unfairly or make it difficult for them to do their work. As Christians, we may feel that being kind means quietly accepting such treatment. However, Jesus himself questioned those who treated him unjustly. We can speak up, defend ourselves and seek justice without being unkind to others.\n",
+      "question": "Do I remain silent about injustice because I think that is what a Christian should do?",
+      "practice": [
+        "Think of a respectful but firm way to address unfair treatment at work."
+      ],
+      "prayer": "Lord, give me the courage to stand against injustice and the grace to respond with kindness. Amen."
+    },
+    {
+      "title": ".Hold On to the Truth",
+      "ref": "Ephesians 4:25",
+      "text": "Workplace gaslighting happens when people deliberately twist facts, deny what they have said or make others doubt their own judgement. Over time, we may begin to question our own understanding of what has happened. As Christians, we must value truth. We can listen to others and acknowledge our mistakes without accepting false claims. Keeping records and seeking advice from trustworthy people can help us see things clearly.",
+      "question": "Have I allowed someone else's version of events to make me doubt my own judgement?",
+      "practice": [
+        "Keep a clear record of important workplace conversations and decisions."
+      ],
+      "prayer": "ord, help me recognise the truth and give me the confidence to stand by it. Amen."
+    },
+    {
+      "title": "Your Worth Does Not Depend on Others",
+      "ref": "Psalm 27:10",
+      "text": "Workplace ostracism happens when people deliberately exclude someone from conversations, meetings, social gatherings or professional opportunities. Such experiences can leave us feeling unwanted and insignificant. We may even begin to question our abilities. However, our worth does not depend on how others treat us. We are created in God's image and are precious to him. Remembering this helps us face rejection without losing our confidence.\n",
+      "question": "How much does my sense of worth depend on the acceptance of others?",
+      "practice": [
+        "Identify three gifts or abilities God has given you and find ways to use them meaningfully."
+      ],
+      "prayer": " Lord, help me find my worth in you, even when others fail to recognise my value. Amen."
+    },
+    {
+      "title": " Respect Does Not Mean Blind Obedience",
+      "ref": " Acts 5:29",
+      "text": "Toxic leadership occurs when leaders misuse their authority to control, intimidate or humiliate others. They may demand unquestioning loyalty or discourage people from expressing different opinions. As Christians, we are called to respect those in authority. However, this does not mean agreeing with everything they say or do. We can respectfully disagree, question unfair decisions and refuse to participate in wrongdoing.\n\n",
+      "question": "Do I find it difficult to question someone in authority, even when I know something is wrong?",
+      "practice": [
+        "Find appropriate ways to express disagreement respectfully and responsibly."
+      ],
+      "prayer": "Lord, give me the wisdom to respect authority and the courage to challenge its misuse. Amen."
+    },
+    {
+      "title": "Guard Your Character",
+      "ref": "1 Peter 2:23",
+      "text": "Character assassination happens when people deliberately damage someone's reputation through gossip, false accusations or misleading information. When this happens to us, we may feel tempted to speak badly about those responsible. Jesus teaches us a different way. We can correct false information and defend our reputation without resorting to personal attacks. We must be careful about how we respond to those who treat us unfairly.",
+      "question": "How do I respond when someone speaks unfairly about me?",
+      "practice": [
+        "Address false claims calmly and with facts. Resist the temptation to retaliate."
+      ],
+      "prayer": "Lord, help me protect my character even when others try to damage my reputation. Amen."
+    },
+    {
+      "title": "Forgive Wisely",
+      "ref": "Matthew 10:16",
+      "text": "Professional sabotage happens when people deliberately undermine someone's work. They may withhold important information, take credit for another person's achievements or create unnecessary obstacles. It is particularly painful when such behaviour comes from people we trust. Jesus calls us to forgive those who hurt us. However, forgiveness does not mean that we must immediately trust them again. We can forgive people while maintaining healthy boundaries.",
+      "question": " Do I confuse forgiving someone with having to trust them again?\n",
+      "practice": [
+        "Identify a workplace relationship where you need to establish healthy boundaries."
+      ],
+      "prayer": "Lord, help me forgive those who have hurt me and deal with them wisely. Amen."
+    },
+    {
+      "title": "Speak Up for Others",
+      "ref": " Proverbs 31:8",
+      "text": "Organisational silence happens when people recognise wrongdoing within an organisation but choose not to speak about it. We may see a colleague being treated unfairly but remain silent because we fear losing our position or damaging our relationships. However, Christian love calls us to care about what happens to others. Sometimes, offering support, speaking the truth or raising a concern through appropriate channels can make a significant difference.\n",
+      "question": " Have I remained silent when someone at work needed my support?\n",
+      "practice": [
+        "Find a safe and appropriate way to support a colleague who is experiencing unfair treatment."
+      ],
+      "prayer": "Lord, give me the courage to stand with those who are treated unfairly. Amen."
+    },
+    {
+      "title": " Integrity Matters More Than Success",
+      "ref": "Mark 8:36",
+      "text": "Ethical compromise happens when we give up our moral values for personal or professional advantage. At work, we may be pressured to hide the truth, manipulate information or support decisions we know are wrong. Refusing to do so may cost us opportunities or even our jobs. As Christians, we must remember that professional success is not the most important thing in life. Our commitment to God should guide our decisions at work.",
+      "question": " What am I tempted to compromise for the sake of professional success?\n",
+      "practice": [
+        "Identify the values you are unwilling to compromise, even under pressure."
+      ],
+      "prayer": "Lord, help me remain faithful to you when doing the right thing comes at a cost. Amen."
+    },
+    {
+      "title": "Make Time to Recover",
+      "ref": " Mark 6:31",
+      "text": "Workplace burnout is a condition that can develop when prolonged workplace stress leaves us exhausted, discouraged and increasingly disconnected from our work. An unhealthy workplace can make this experience worse. We may feel guilty about taking time to rest or seeking help. However, God understands our limitations. Caring for our physical, emotional and spiritual well-being is part of our Christian responsibility.",
+      "question": "Am I ignoring my physical and emotional needs because of my work?",
+      "practice": [
+        "Make time for rest and meaningful relationships. Seek professional help if you are struggling to cope."
+      ],
+      "prayer": "Lord, help me recognise my limitations and make time for rest and recovery. Amen."
+    },
+    {
+      "title": " It Is Sometimes Right to Leave",
+      "ref": " Proverbs 22:3",
+      "text": "Knowing when to leave an unhealthy workplace can be a difficult decision. As Christians, we value perseverance and commitment. We may feel that leaving a difficult workplace is a sign of weakness or a lack of faith. However, there are situations where staying can seriously affect our health, family and spiritual well-being. We need to pray, seek wise counsel and carefully consider our options. God's purpose for our lives is not limited to a particular job or organisation.",
+      "question": "Am I staying in an unhealthy workplace out of faith, fear or a misplaced sense of obligation?",
+      "practice": [
+        "Prayerfully review your workplace situation. Discuss your options with someone you trust before making an important decision."
+      ],
+      "prayer": "Lord, give me the wisdom to know when to stay, the courage to leave when necessary and the faith to begin again. Amen."
+    }
+  ]
+}
