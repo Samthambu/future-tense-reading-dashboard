@@ -59,6 +59,8 @@ export function SettingsAdmin({ ctx }) {
     </Section>
 
     <Section title="Book now (WhatsApp)">
+      <label className="acheck" style={{ marginBottom: 12 }}><input type="checkbox" checked={form.showBuyButtons !== false} onChange={e => set("showBuyButtons", e.target.checked)} /> <b>Show Book now / Buy Now buttons on the website</b></label>
+      {form.showBuyButtons === false && <div className="anote" style={{ marginBottom: 12 }}>Hidden everywhere: book pages (button and “Order” card), the Books page, the Library book sheet, and the “Want to go deeper?” card after a book’s last idea. Tick the box and save to bring them all back.</div>}
       <div className="agrid">
         <Field label="WhatsApp link" hint={<>Your WhatsApp catalogue (<code>https://wa.me/c/91…</code>) or a chat link (<code>https://wa.me/91…</code>, country code + number). Each book can also link to its own catalogue item.</>}>
           <Text value={form.whatsappLink} onChange={v => set("whatsappLink", v.trim())} placeholder="https://wa.me/91XXXXXXXXXX" />
