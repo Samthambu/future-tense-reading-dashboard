@@ -1,7 +1,7 @@
 import { BOOKS, SETTINGS } from "../../data/books";
 import { href, bookPath, readPath } from "../../lib/links";
 import { BookCover, Icon } from "../ui";
-import { BookNow } from "./BookNow";
+import { BookNow, BUY_BUTTONS_ON } from "./BookNow";
 import { Markdown } from "./Markdown";
 import { SiteLayout } from "./SiteLayout";
 
@@ -30,10 +30,10 @@ export function BookPage({ book }) {
         <h2>Inside: {book.ideas.length} {(book.unitLabel || "idea").toLowerCase()}{book.ideas.length === 1 ? "" : "s"}</h2>
         <ol className="idea-list">{book.ideas.map(i => <li key={i.id}><b>{i.title}</b>{i.greek && <span className="muted"> · {i.greek}</span>}<span className="small muted"> — {i.ref}</span></li>)}</ol>
       </section>}
-      <div className="card daily bp-cta">
+      {BUY_BUTTONS_ON && <div className="card daily bp-cta">
         <div><h3>Order {book.title}</h3><p className="muted small">Message us on WhatsApp and we’ll help you get your copy.</p></div>
         <BookNow book={book} />
-      </div>
+      </div>}
     </article>
     {more.length > 0 && <section><h2 className="h-sec">More from {SETTINGS.siteName}</h2>
       <div className="shelf">{more.map(b => <a key={b.id} className="bookitem" href={href(bookPath(b.id))}><BookCover book={b} /><div className="meta"><b>{b.title}</b><span className="muted">{b.category}</span></div></a>)}</div>
