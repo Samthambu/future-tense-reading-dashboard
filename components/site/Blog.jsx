@@ -27,10 +27,11 @@ export function BlogPost({ post }) {
   const books = BOOKS.slice(0, 4);
   return <SiteLayout active="blog">
     <nav className="crumbs small" aria-label="Breadcrumb"><a href={href("/blog/")}>Blog</a></nav>
+    {/* With a cover image, the post opens with it as a full-width banner. */}
+    {post.cover && <div className="post-hero"><img src={assetUrl(post.cover)} alt={post.coverAlt || ""} /></div>}
     <article className="post">
       <h1>{post.title}</h1>
       <p className="muted small">{fmtDate(post.date)}{post.author ? " · " + post.author : ""} · {readMins(post.body)} min read</p>
-      {post.cover && <img className="post-cover" src={assetUrl(post.cover)} alt={post.coverAlt || ""} />}
       <Markdown source={post.body} />
       {post.tags && post.tags.length > 0 && <p className="tags">{post.tags.map(t => <span key={t} className="chip">{t}</span>)}</p>}
     </article>
