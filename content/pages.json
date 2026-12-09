@@ -1,0 +1,56 @@
+{
+  "home": {
+    "eyebrow": "Future Tense · Everyday Theology",
+    "title": "Big ideas. Bite-sized reads.",
+    "text": "Ten minutes a day.",
+    "button": "Start reading"
+  },
+  "donate": {
+    "title": "Help Us Get the WORD Around",
+    "lead": "We believe everyone should have access to resources that help them understand their faith, think theologically and follow Jesus in everyday life.",
+    "text": "Through the Future Tense reading app, we are making everyday theology accessible, engaging and relevant.\n\nYour generosity can help us create more meaningful content and make it available to more readers, especially those who cannot afford such resources.",
+    "giftTitle": "Your Gift Makes a Difference",
+    "giftLead": "Your contribution helps us:",
+    "gifts": [
+      "Create new books and bite-sized readings.",
+      "Make theological resources accessible to more people.",
+      "Support pastors, young leaders and Christian communities.",
+      "Develop and sustain the Future Tense reading app."
+    ],
+    "closingTag": "Give. Inspire. Transform.",
+    "closingText": "Every gift, no matter the size, helps us reach more readers and nurture thoughtful Christian living.",
+    "closingQuestion": "Will you help us get the WORD around?",
+    "button": "Donate Now",
+    "url": "https://wa.me/917892289491?text=Hi%2C%20I%27d%20like%20to%20support%20Future%20Tense."
+  },
+  "about": {
+    "name": "Samuel Thambusamy",
+    "photo": "",
+    "lead": "I live in Bengaluru, India — a vibrant intersection of faith, technology, and culture.",
+    "text": "My interests include theology, philosophy, fiction, art, film, music, and spirituality. I’m fascinated by how faith interacts with culture and politics.",
+    "interests": [
+      "Theology",
+      "Philosophy",
+      "Fiction",
+      "Art",
+      "Film",
+      "Music",
+      "Spirituality"
+    ],
+    "convictionLabel": "My Conviction",
+    "conviction": "Theology isn’t reserved for the academy; it’s for the ordinary believer, living faithfully in the everyday.",
+    "beliefsTitle": "I believe in",
+    "beliefsLead": "Five convictions behind everything I write.",
+    "beliefs": [
+      "The scholarship of every believer",
+      "Faith seeking application",
+      "The Hermeneutics of Trust",
+      "Collaborative learning",
+      "Believing is Living"
+    ],
+    "moreTitle": "Know more about what I do",
+    "moreText": "Read my convictions in full on My Theology Scrapbook.",
+    "moreButton": "Read more",
+    "moreUrl": "https://mytheologyscrapbook.wordpress.com/about/my-conviction/"
+  }
+}

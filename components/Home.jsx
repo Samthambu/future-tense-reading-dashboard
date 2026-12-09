@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { PUBLISHER, TAGLINE, SITE_URL, CATEGORIES, BOOKS, ALL_IDEAS, ideaById, bookById, AVAILABLE } from "../data/books";
-import { DAILY, SETTINGS } from "../data/books";
+import { DAILY, SETTINGS, PAGES, NEWEST, assetUrl } from "../data/books";
+import { href } from "../lib/links";
 import { todayKey } from "../lib/content";
 import { InstallCard } from "./Pwa";
 import { TodayCarousel } from "./TodayCarousel";
@@ -30,22 +31,27 @@ export function Home({ state, go, openIdea, openBook }) {
   const totalDone = Object.keys(state.completed).length;
   const reflections = Object.values(state.journal).filter(j => (j.thought || j.response || "").trim()).length;
 
+  const H = PAGES.home || {};
+  /* "What are you thinking about?": book questions (headlines ending in "?"),
+     4 picked at random on each visit. The first render is fixed so the static
+     page and the app agree; the shuffle happens straight after. */
+  const asked = BOOKS.filter(b => b.status !== "draft" && /\?\s*$/.test(String(b.headline || "").trim()));
+  const [qs, setQs] = useState(asked.slice(0, 4));
+  useEffect(() => { setQs([...asked].sort(() => Math.random() - .5).slice(0, 4)); }, []);
+
   /* Admin → Today’s idea → “Show on the home page” (settings.showDaily, default on). */
   const showCarousel = !SETTINGS || SETTINGS.showDaily !== false;
   return <div className="fade">
-    <section className="hero">
+    <section className="hero brandhero">
       <div>
-        <p className="greet">{greet}, reader</p>
-        <h1>{book.title}</h1>
-        <p>{book.blurb}</p>
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <button className="btn btn-primary" onClick={() => openIdea(book.id, pos)}>
-            <Icon name="book" />{s.done ? "Continue reading" : "Start reading"}
-          </button>
-          <button className="btn btn-ghost" style={{ color: "#FBE9C9", borderColor: "rgba(251,233,201,.35)" }} onClick={() => openBook(book)}>About this book</button>
-        </div>
+        <p className="greet">{H.eyebrow || "Future Tense · Everyday Theology"}</p>
+        <h1>{H.title || "Big ideas. Bite-sized reads."}</h1>
+        <p>{H.text || "Ten minutes a day."}</p>
+        <a className="btn btn-light" href={href("/books/")}>{H.button || "Start reading"}<Icon name="arrow" /></a>
       </div>
-      <BookCover book={book} large />
+      <div className="hero-fan" aria-hidden="true">
+        {NEWEST.slice(0, 3).map((b, i) => <div key={b.id} className={"fan f" + i}>{b.cover ? <img src={assetUrl(b.cover)} alt="" /> : <BookCover book={b} />}</div>)}
+      </div>
     </section>
 
     <div className={"home-grid" + (showCarousel ? "" : " solo")}>
@@ -80,13 +86,38 @@ export function Home({ state, go, openIdea, openBook }) {
       {showDaily.question && <div className="question"><div className="q-l">Reflect</div><p>{showDaily.question}</p></div>}
     </Sheet>}
 
-    <h2 className="h-sec">From the library</h2>
+    <section className="hsec">
+      <div className="hsec-h"><div><h2>Discover your next read</h2><p className="muted">Our newest books.</p></div><a className="morelink" href={href("/books/")}>All books<Icon name="arrow" /></a></div>
+      <div className="newest">{NEWEST.slice(0, 3).map(b => <button key={b.id} className="nb" onClick={() => openBook(b)}>
+        <span className="nb-cover">{b.cover ? <img src={assetUrl(b.cover)} alt="" /> : <BookCover book={b} />}</span>
+        <span className="nb-body"><span className="newtag">New</span><b>{b.title}</b>{b.headline && <span className="muted small">{b.headline}</span>}<span className="nb-go">Read free ideas<Icon name="arrow" /></span></span>
+      </button>)}</div>
+    </section>
+
+    {qs.length > 0 && <section className="hsec">
+      <h2>What are you thinking about?</h2><p className="muted">Pick a question. Each one opens a short book.</p>
+      <div className="qgrid">{qs.map(b => <button key={b.id} className="qcard" onClick={() => openBook(b)}>
+        <span className="qi"><Icon name="question" /></span>
+        <span className="qt"><b>{b.headline.trim()}</b><span className="muted small">{b.title}</span></span>
+        <span className="qa"><Icon name="arrow" /></span>
+      </button>)}</div>
+    </section>}
+
+    <section className="hsec">
+      <h2>How it works</h2><p className="muted">Every idea follows the same four steps.</p>
+      <div className="howgrid">{[["book", "Read", "One short idea, about ten minutes."], ["idea", "Reflect", "A question to think it through."], ["feet", "Apply", "One small step for today."], ["heart", "Pray", "A short prayer to close."]].map(([i, t, d]) =>
+        <div key={t} className="how"><span className="how-i"><Icon name={i} /></span><b>{t}</b><span className="muted small">{d}</span></div>)}</div>
+    </section>
+
+    <section className="hsec">
+    <div className="hsec-h"><div><h2>From the library</h2><p className="muted">{CATEGORIES.join(" · ")}</p></div><a className="morelink" href={href("/books/")}>Browse all<Icon name="arrow" /></a></div>
     <div className="shelf">
       {BOOKS.map(b => <div key={b.id} className="bookitem">
         <BookCover book={b} onClick={() => openBook(b)} />
         <div className="meta"><b>{b.title}</b><span className="muted">{b.category}</span></div>
       </div>)}
     </div>
+    </section>
   </div>;
 }
 

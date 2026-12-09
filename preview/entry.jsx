@@ -13,6 +13,7 @@ import App from "../components/App";
 import AdminApp from "../components/admin/AdminApp";
 import { BookPage, BooksIndex } from "../components/site/BookPage";
 import { BlogIndex, BlogPost } from "../components/site/Blog";
+import { DonatePage, AboutPage } from "../components/site/Pages";
 import { bookById, postBySlug, SETTINGS } from "../data/books";
 
 const route = () => (location.hash || "").replace("#", "");
@@ -35,6 +36,8 @@ function Root() {
   let page = null, title = SETTINGS.seo.title || SETTINGS.siteName;
   if (r === "admin") { page = <AdminApp />; title = "Admin · " + SETTINGS.siteName; }
   else if (r === "books") { page = <BooksIndex />; title = "Books | " + SETTINGS.siteName; }
+  else if (r === "donate") { page = <DonatePage />; title = "Donate | " + SETTINGS.siteName; }
+  else if (r === "about") { page = <AboutPage />; title = "About | " + SETTINGS.siteName; }
   else if (r === "blog") { page = <BlogIndex />; title = "Blog | " + SETTINGS.siteName; }
   else if (r.startsWith("book-") && bookById(r.slice(5))) { const b = bookById(r.slice(5)); page = <BookPage book={b} />; title = (b.seo.title || b.title + " | " + SETTINGS.siteName); }
   else if (r.startsWith("post-") && postBySlug(r.slice(5))) { const p = postBySlug(r.slice(5)); page = <BlogPost post={p} />; title = (p.seo.title || p.title + " | " + SETTINGS.siteName); }

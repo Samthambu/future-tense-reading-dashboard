@@ -68,7 +68,7 @@ export function Journal({ state, openJournal }) {
           {j && (j.thought || j.response) ? <>
             <p className="small muted" style={{ margin: "2px 0 8px" }}>{fmt(j.at)}</p>
             {j.thought && <p style={{ margin: "0 0 6px", fontFamily: "var(--serif)" }}>{j.thought}</p>}
-            {j.response && <p style={{ margin: 0 }} className="small"><b style={{ color: "var(--orange)" }}>I will: </b>{j.response}</p>}
+            {j.response && <p style={{ margin: 0 }} className="small"><b style={{ color: "var(--accent)" }}>I will: </b>{j.response}</p>}
           </> : <p className="small muted" style={{ margin: "4px 0 0", fontStyle: "italic" }}>{i.question}</p>}
           <div className="row-actions">
             <button className="btn btn-ghost" style={{ padding: "7px 14px", fontSize: 14 }} onClick={() => openJournal(i.id)}><Icon name="pen" />{j ? "Edit" : "Write"}</button>

@@ -34,7 +34,7 @@ export function Stash({ state, update, openIdea, toast }) {
     <p className="sub">Ideas you’ve saved to come back to.</p>
     <div className="chips" style={{ marginTop: 18 }}>
       {["All", ...state.collections].map(c => <button key={c} className={"chip" + (filter === c ? " on" : "")} onClick={() => setFilter(c)}>
-        {c} <span style={{ opacity: .7 }}>{c === "All" ? Object.keys(state.saved).length : Object.values(state.saved).filter(v => v.collection === c).length}</span>
+        {c} <span style={{ opacity: .85 }}>{c === "All" ? Object.keys(state.saved).length : Object.values(state.saved).filter(v => v.collection === c).length}</span>
       </button>)}
     </div>
     <div style={{ display: "flex", gap: 8, margin: "12px 0 20px" }}>

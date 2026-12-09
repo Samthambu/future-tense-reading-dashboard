@@ -64,7 +64,7 @@ export function BookSheet({ book, state, onClose, openIdea }) {
     {book.status === "available" && <>
       <h3 style={{ fontSize: 17, margin: "24px 0 8px" }}>Ideas in this book</h3>
       {book.ideas.map((i, k) => <button key={i.id} className="result" onClick={() => { onClose(); openIdea(book.id, k); }}>
-        <b>{i.n}. {i.title}</b> {state.completed[i.id] && <span className="small" style={{ color: "var(--orange)" }}>· read</span>}
+        <b>{i.n}. {i.title}</b> {state.completed[i.id] && <span className="small" style={{ color: "var(--accent)" }}>· read</span>}
         <div className="small muted">{i.ref}</div>
       </button>)}
     </>}

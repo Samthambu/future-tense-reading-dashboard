@@ -21,7 +21,7 @@ writeFileSync("data/content.generated.json", JSON.stringify({ files }));
 const C = assemble(files);
 const base = C.settings.siteUrl.replace(/\/+$/, "");
 const urls = [
-  ["/", null], ["/books/", null], ["/blog/", null],
+  ["/", null], ["/books/", null], ["/blog/", null], ["/about/", null], ["/donate/", null],
   ...C.books.filter(b => b.status !== "draft").map(b => ["/books/" + b.id + "/", null]),
   ...C.posts.filter(p => p.status === "published").map(p => ["/blog/" + p.slug + "/", p.updated || p.date])
 ];

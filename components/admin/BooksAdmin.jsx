@@ -3,7 +3,7 @@ import { Icon, BookCover } from "../ui";
 import { Field, Text, Area, Select, Lines, ImageField, MarkdownEditor, Section } from "./fields";
 import { SeoPanel } from "./SeoPanel";
 import { can } from "../../lib/admin/roles";
-import { slugify, whatsappUrl, formatPrice, STATUSES } from "../../lib/content";
+import { slugify, whatsappUrl, formatPrice, STATUSES, todayKey } from "../../lib/content";
 import { href } from "../../lib/links";
 import { allSeasons, seasonLabel } from "../../lib/seasons";
 
@@ -12,7 +12,8 @@ const blankBook = order => ({
   title: "", subtitle: "", headline: "", author: "", category: "", price: null, status: "draft",
   featured: false, sample: false, order, unitLabel: "", calendar: null, cover: "", coverAlt: "",
   palette: { bg: "#4A120B", fg: "#F5A536", sun: "#DA7028", sun2: "#FBE9C9" },
-  blurb: "", description: "", seo: { title: "", description: "", keyword: "", image: "" }, ideas: []
+  blurb: "", description: "", seo: { title: "", description: "", keyword: "", image: "" }, ideas: [],
+  added: todayKey()   /* used for "Discover your next read" (newest books) on the home page */
 });
 const blankIdea = () => ({ title: "", ref: "", text: "", question: "" });
 

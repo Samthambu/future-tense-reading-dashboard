@@ -24,6 +24,9 @@ export const CATEGORIES = SETTINGS.categories;
 export const BOOKS = C.books.filter(b => b.status !== "draft");
 export const POSTS = C.posts.filter(p => p.status === "published");
 export const DAILY = C.daily;
+export const PAGES = C.pages;
+/* Newest first, by the date a book was added (Admin sets it when a book is created). */
+export const NEWEST = [...C.books.filter(b => b.status !== "draft")].sort((a, b) => String(b.added || "").localeCompare(String(a.added || "")) || (b.order ?? 0) - (a.order ?? 0));
 export const ALL_IDEAS = BOOKS.flatMap(b => b.ideas);
 export const ideaById = id => ALL_IDEAS.find(i => i.id === id);
 export const bookById = id => BOOKS.find(b => b.id === id);

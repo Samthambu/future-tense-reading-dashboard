@@ -11,6 +11,7 @@ import { BooksAdmin, StatusBadge } from "./BooksAdmin";
 import { BlogAdmin } from "./BlogAdmin";
 import { DailyAdmin } from "./DailyAdmin";
 import { SettingsAdmin } from "./SettingsAdmin";
+import { PagesAdmin } from "./PagesAdmin";
 import { UsersAdmin } from "./UsersAdmin";
 import { AnalyticsAdmin } from "./AnalyticsAdmin";
 
@@ -22,6 +23,7 @@ const NAV = [
   ["books", "Books", "library", "books"],
   ["blog", "Blog", "blog", "blog"],
   ["daily", "Today’s idea", "calendar", "daily"],
+  ["pages", "Pages", "journal", "settings"],
   ["analytics", "Analytics", "progress", "settings"],
   ["settings", "Settings", "settings", "settings"],
   ["users", "Users", "users", "users"]
@@ -154,6 +156,7 @@ function AdminShell({ session, setSession, signOut, toast }) {
       {view === "blog" && can(role, "blog") && <BlogAdmin ctx={ctx} />}
       {view === "daily" && can(role, "daily") && <DailyAdmin ctx={ctx} />}
       {view === "analytics" && can(role, "settings") && <AnalyticsAdmin ctx={ctx} />}
+      {view === "pages" && can(role, "settings") && <PagesAdmin ctx={ctx} />}
       {view === "settings" && can(role, "settings") && <SettingsAdmin ctx={ctx} />}
       {view === "users" && can(role, "users") && <UsersAdmin ctx={ctx} />}
     </div>
