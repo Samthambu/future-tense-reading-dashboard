@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { PUBLISHER, TAGLINE, SITE_URL, CATEGORIES, BOOKS, ALL_IDEAS, ideaById, bookById, AVAILABLE } from "../data/books";
-import { DAILY, SETTINGS, PAGES, NEWEST, assetUrl } from "../data/books";
+import { DAILY, SETTINGS, PAGES, NEWEST, POSTS, assetUrl } from "../data/books";
+import { fmtDate, readMins } from "./site/Blog";
+import { postPath } from "../lib/links";
 import { href } from "../lib/links";
 import { todayKey } from "../lib/content";
 import { InstallCard } from "./Pwa";
@@ -122,6 +124,19 @@ export function Home({ state, go, openIdea, openBook }) {
       </div>)}
     </div>
     </section>
+
+    {POSTS.length > 0 && <section className="hsec">
+      <div className="hsec-h lib-h"><h2>From the blog</h2><a className="morelink" href={href("/blog/")}>All posts<Icon name="arrow" /></a></div>
+      <div className="homeposts">{POSTS.slice(0, 3).map(p => <a key={p.slug} className="hpost" href={href(postPath(p.slug))}>
+        {p.cover && <img src={assetUrl(p.cover)} alt="" loading="lazy" />}
+        <span className="hpost-body">
+          <span className="small muted">{fmtDate(p.date)} · {readMins(p.body)} min read</span>
+          <b>{p.title}</b>
+          {p.excerpt && <span className="muted small">{p.excerpt}</span>}
+          <span className="nb-go">Read post<Icon name="arrow" /></span>
+        </span>
+      </a>)}</div>
+    </section>}
   </div>;
 }
 

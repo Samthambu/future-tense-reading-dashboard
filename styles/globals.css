@@ -841,3 +841,11 @@ body:has(.orderbar) .view-site{opacity:0;pointer-events:none}
 .verse-more svg{width:15px;height:15px}
 .bible-version{margin:20px 0 0;padding-top:12px;border-top:1px solid var(--line);text-align:right;font-size:12px;color:var(--muted)}
 .lib-h{align-items:center;margin-bottom:14px}.lib-h .morelink{margin-bottom:0}
+/* Home: From the blog */
+.homeposts{display:grid;gap:14px}
+@media(min-width:760px){.homeposts{grid-template-columns:repeat(3,1fr)}}
+.hpost{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.hpost:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.hpost img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.hpost-body{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px}
+.hpost-body b{font-family:var(--serif);font-size:19px;line-height:1.25}
