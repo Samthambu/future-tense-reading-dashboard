@@ -114,11 +114,11 @@ export function Home({ state, go, openIdea, openBook }) {
     </section>
 
     <section className="hsec">
-    <div className="hsec-h"><div><h2>From the library</h2><p className="muted">{CATEGORIES.join(" · ")}</p></div><a className="morelink" href={href("/books/")}>Browse all<Icon name="arrow" /></a></div>
+    <div className="hsec-h lib-h"><h2>From the library</h2><a className="morelink" href={href("/books/")}>Browse all<Icon name="arrow" /></a></div>
     <div className="shelf">
       {BOOKS.map(b => <div key={b.id} className="bookitem">
         <BookCover book={b} onClick={() => openBook(b)} />
-        <div className="meta"><b>{b.title}</b><span className="muted">{b.category}</span></div>
+        <div className="meta"><b>{b.title}</b></div>
       </div>)}
     </div>
     </section>
