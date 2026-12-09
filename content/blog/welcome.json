@@ -4,7 +4,7 @@
   "author": "Future Tense Publishing",
   "status": "published",
   "excerpt": "Short books, big ideas: what this blog is for and what to expect.",
-  "cover": "",
+  "cover": "/uploads/blog/welcome-mxg0tczq.webp",
   "coverAlt": "",
   "tags": [
     "news"
@@ -15,5 +15,6 @@
     "description": "",
     "keyword": "future tense blog",
     "image": ""
-  }
+  },
+  "updated": "2026-12-09"
 }
