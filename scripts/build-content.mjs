@@ -3,6 +3,8 @@
 import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { assemble } from "../lib/content.js";
+import { parseRef, refKey } from "../lib/scripture.js";
+import { createRequire } from "node:module";
 
 const files = {};
 function walk(dir) {
@@ -17,6 +19,31 @@ function walk(dir) {
 }
 walk("content");
 writeFileSync("data/content.generated.json", JSON.stringify({ files }));
+
+/* Verse text for the scripture pop-up: every reference used in the books and
+   Today's idea, looked up in the King James Version (public domain). */
+{
+  let kjv = null;
+  try { kjv = createRequire(import.meta.url)("kjv/json/verses-1769.json"); } catch (e) { console.warn("Bible text not installed (npm i): verse pop-ups will link online only."); }
+  const refs = new Set();
+  for (const [p, d] of Object.entries(files)) {
+    if (/^content\/books\//.test(p)) for (const i of d.ideas || []) if (i.ref) refs.add(refKey(i.ref));
+    if (p === "content/daily.json") for (const e of Object.values(d || {})) if (e && e.ref) refs.add(refKey(e.ref));
+  }
+  const clean = t => String(t).replace(/#\s*/g, "").replace(/\s+/g, " ").trim();
+  const verses = {};
+  let missing = 0;
+  for (const r of refs) {
+    const passages = parseRef(r).map(ps => {
+      const list = [];
+      for (let v = ps.from; v <= ps.to; v++) { const t = kjv && kjv[ps.book + " " + ps.chapter + ":" + v]; if (t) list.push([v, clean(t)]); }
+      return { ...ps, verses: list };
+    }).filter(ps => ps.verses.length);
+    if (passages.length) verses[r] = passages; else missing++;
+  }
+  writeFileSync("data/verses.generated.json", JSON.stringify(verses));
+  console.log("Verses: " + Object.keys(verses).length + " references" + (missing ? ", " + missing + " not understood" : ""));
+}
 
 const C = assemble(files);
 const base = C.settings.siteUrl.replace(/\/+$/, "");

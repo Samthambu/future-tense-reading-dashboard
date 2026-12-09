@@ -4,8 +4,10 @@ import { BookNow, BUY_BUTTONS_ON } from "./site/BookNow";
 import { track } from "../lib/track";
 import { BUY_NOW_URL } from "../lib/links";
 import { Icon, Brand, BookCover, ProgressBar, Sheet, bookStats, VIEWS } from "./ui";
+import { ScriptureRef, VersePopup } from "./VersePopup";
 
 export function Explorer({ state, update, bookId, index, setIndex, toast, openJournal }) {
+  const [verse, setVerse] = useState(null);
   const book = bookById(bookId) || AVAILABLE[0];
   const idea = book.ideas[index];
   const saved = !!state.saved[idea.id];
@@ -51,7 +53,7 @@ export function Explorer({ state, update, bookId, index, setIndex, toast, openJo
 
   useEffect(() => {
     const k = e => {
-      if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName) || document.querySelector(".overlay")) return;
       if (e.key === "ArrowRight") next();
       if (e.key === "ArrowLeft") prev();
     };
@@ -85,7 +87,8 @@ export function Explorer({ state, update, bookId, index, setIndex, toast, openJo
       </div>
       <div className="body">
         <p className="text">{idea.text}</p>
-        <div className="ref"><Icon name="book" />{idea.ref}</div>
+        <ScriptureRef refText={idea.ref} onOpen={r => { setVerse(r); track("verse_open", { ref: r, book_id: book.id }); }} />
+        {verse && <VersePopup refText={verse} onClose={() => setVerse(null)} />}
         <div className="question">
           <div className="q-l">Reflect</div>
           <p>{idea.question}</p>

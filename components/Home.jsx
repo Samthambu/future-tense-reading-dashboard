@@ -6,6 +6,7 @@ import { todayKey } from "../lib/content";
 import { InstallCard } from "./Pwa";
 import { TodayCarousel } from "./TodayCarousel";
 import { Markdown, plainText } from "./site/Markdown";
+import { ScriptureRef, VersePopup } from "./VersePopup";
 
 const firstSentence = t => { const p = plainText(t); return (p.match(/^.*?[.!?](?=\s+[A-Z“"]|$)/) || [p])[0]; };
 import { Icon, Brand, BookCover, ProgressBar, Sheet, bookStats, VIEWS } from "./ui";
@@ -28,6 +29,7 @@ export function Home({ state, go, openIdea, openBook }) {
   const daily = custom || picked || (plan ? plan.ideas[now.getDate() - plan.calendar.firstDay] : ALL_IDEAS[Math.floor(day / 2) % ALL_IDEAS.length]);
   const dailyTag = custom || picked ? "Today’s idea" : plan ? (plan.unitLabel || "Idea") + " " + daily.n + " of " + plan.title : "Today’s idea";
   const [showDaily, setShowDaily] = useState(false);
+  const [verse, setVerse] = useState(null);
   const totalDone = Object.keys(state.completed).length;
   const reflections = Object.values(state.journal).filter(j => (j.thought || j.response || "").trim()).length;
 
@@ -83,8 +85,10 @@ export function Home({ state, go, openIdea, openBook }) {
         <button className="iconbtn" onClick={() => setShowDaily(false)} aria-label="Close"><Icon name="x" /></button>
       </div>
       <Markdown source={showDaily.text} />
+      <ScriptureRef refText={showDaily.ref} onOpen={setVerse} />
       {showDaily.question && <div className="question"><div className="q-l">Reflect</div><p>{showDaily.question}</p></div>}
     </Sheet>}
+    {verse && <VersePopup refText={verse} onClose={() => setVerse(null)} />}
 
     <section className="hsec">
       <div className="hsec-h"><div><h2>Discover your next read</h2><p className="muted">Our newest books.</p></div><a className="morelink" href={href("/books/")}>All books<Icon name="arrow" /></a></div>
