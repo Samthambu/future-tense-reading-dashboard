@@ -128,7 +128,6 @@ export function Home({ state, go, openIdea, openBook }) {
     {POSTS.length > 0 && <section className="hsec">
       <div className="hsec-h lib-h"><h2>From the blog</h2><a className="morelink" href={href("/blog/")}>All posts<Icon name="arrow" /></a></div>
       <div className="homeposts">{POSTS.slice(0, 3).map(p => <a key={p.slug} className="hpost" href={href(postPath(p.slug))}>
-        {p.cover && <img src={assetUrl(p.cover)} alt="" loading="lazy" />}
         <span className="hpost-body">
           <span className="small muted">{fmtDate(p.date)} · {readMins(p.body)} min read</span>
           <b>{p.title}</b>
