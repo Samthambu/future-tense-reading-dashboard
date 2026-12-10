@@ -3,8 +3,11 @@ import adminConfig from "../admin.config.json";
 import { SETTINGS } from "../data/books";
 import { cspSources, activeTrackers } from "../lib/tracking";
 import { createHash } from "node:crypto";
+import { THEME_JS } from "../lib/theme";
 
 const T = cspSources(SETTINGS);
+const sha = js => "'sha256-" + createHash("sha256").update(js, "utf8").digest("base64") + "'";
+const themeHash = sha(THEME_JS);
 const hashes = T.inline.map(js => "'sha256-" + createHash("sha256").update(js, "utf8").digest("base64") + "'").join(" ");
 const add = s => (s ? " " + s : "");
 
@@ -16,7 +19,7 @@ const add = s => (s ? " " + s : "");
 const origin = u => { try { return new URL(u).origin; } catch (e) { return ""; } };
 const csp = admin => [
   "default-src 'self'",
-  "script-src 'self'" + (admin ? "" : add(T.script) + add(hashes)),
+  "script-src 'self' " + themeHash + (admin ? "" : add(T.script) + add(hashes)),
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "img-src 'self' data: blob:" + (admin ? " https://avatars.githubusercontent.com" : add(T.img)),
@@ -37,6 +40,8 @@ export default class MyDocument extends Document {
       <Html lang="en">
         <Head>
           {prod && <meta httpEquiv="Content-Security-Policy" content={csp(admin)} />}
+          {/* Light/dark mode chosen in the app, applied before the page draws. */}
+          <script dangerouslySetInnerHTML={{ __html: THEME_JS }} />
           <meta name="referrer" content="strict-origin-when-cross-origin" />
           {activeTrackers(SETTINGS).filter(t => t.meta).map(t => <meta key={t.key} name={t.meta} content={t.id} />)}
           <meta name="theme-color" content="#4A120B" />

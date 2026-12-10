@@ -15,6 +15,8 @@ import { BookPage, BooksIndex } from "../components/site/BookPage";
 import { BlogIndex, BlogPost } from "../components/site/Blog";
 import { DonatePage, AboutPage, BuyPage } from "../components/site/Pages";
 import { bookById, postBySlug, SETTINGS } from "../data/books";
+import { readTheme, applyTheme } from "../lib/theme";
+applyTheme(readTheme());
 
 const route = () => (location.hash || "").replace("#", "");
 
