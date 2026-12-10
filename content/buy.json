@@ -1,0 +1,91 @@
+{
+  "eyebrow": "Buy",
+  "title": "Take a Future Tense book home",
+  "text": "Twelve short books on faith for everyday life by Samuel Thambusamy. Browse the covers, then order on WhatsApp.",
+  "button": "Place Your Order",
+  "url": "https://wa.me/c/917892289491",
+  "hero": [
+    "reading-as-spirituality",
+    "christian-faith-in-the-age-of-ai",
+    "lifelong-learning"
+  ],
+  "collectionTitle": "All books",
+  "collectionLead": "The 2026 collection.",
+  "stepsTitle": "How to order",
+  "steps": [
+    {
+      "title": "Tap Place Your Order",
+      "text": "Opens our WhatsApp catalogue."
+    },
+    {
+      "title": "Pick your books",
+      "text": "Add them to your cart in WhatsApp."
+    },
+    {
+      "title": "Send the order",
+      "text": "We confirm price and delivery with you."
+    }
+  ],
+  "books": [
+    {
+      "id": "gods-upside-down-logic",
+      "title": "God’s Upside-Down Logic",
+      "cover": "/uploads/buy/gods-upside-down-logic.jpg"
+    },
+    {
+      "id": "whole-hearted",
+      "title": "Whole-Hearted",
+      "cover": "/uploads/buy/whole-hearted.jpg"
+    },
+    {
+      "id": "strange-prayers",
+      "title": "Strange Prayers",
+      "cover": "/uploads/buy/strange-prayers.jpg"
+    },
+    {
+      "id": "the-cross-in-a-world-at-war",
+      "title": "The Cross in a World at War",
+      "cover": "/uploads/buy/the-cross-in-a-world-at-war.jpg"
+    },
+    {
+      "id": "when-numbers-lead-to-wonder",
+      "title": "When Numbers Lead to Wonder",
+      "cover": "/uploads/buy/when-numbers-lead-to-wonder.jpg"
+    },
+    {
+      "id": "the-inheritance",
+      "title": "The Inheritance",
+      "cover": "/uploads/buy/the-inheritance.jpg"
+    },
+    {
+      "id": "lifelong-learning",
+      "title": "Lifelong Learning",
+      "cover": "/uploads/buy/lifelong-learning.jpg"
+    },
+    {
+      "id": "spiritual-friendship",
+      "title": "Spiritual Friendship",
+      "cover": "/uploads/buy/spiritual-friendship.jpg"
+    },
+    {
+      "id": "christian-faith-in-the-age-of-ai",
+      "title": "Christian Faith in the Age of AI",
+      "cover": "/uploads/buy/christian-faith-in-the-age-of-ai.jpg"
+    },
+    {
+      "id": "the-soul-of-enterprise",
+      "title": "The Soul of Enterprise",
+      "cover": "/uploads/buy/the-soul-of-enterprise.jpg"
+    },
+    {
+      "id": "the-god-of-all-grace",
+      "title": "The God of All Grace",
+      "cover": "/uploads/buy/the-god-of-all-grace.jpg"
+    },
+    {
+      "id": "reading-as-spirituality",
+      "title": "Reading as Spirituality",
+      "cover": "/uploads/buy/reading-as-spirituality.jpg"
+    }
+  ]
+}

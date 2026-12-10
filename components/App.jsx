@@ -60,7 +60,7 @@ export default function App() {
     <aside className="side" aria-label="Main navigation">
       <Brand />
       {nav("sidebtn")}
-      <div className="side-links"><a href={href("/books/")}><Icon name="cart" />Books</a><a href={BLOG_URL} target="_blank" rel="noopener noreferrer"><Icon name="blog" />Blog</a><a href={href("/about/")}><Icon name="user" />About Me</a><a href={href("/donate/")}><Icon name="heart" />Donate</a>{process.env.FT_PREVIEW && <a href="#admin"><Icon name="settings" />Admin</a>}</div>
+      <div className="side-links"><a href={href("/books/")}><Icon name="book" />Books</a><a href={BLOG_URL} target="_blank" rel="noopener noreferrer"><Icon name="blog" />Blog</a><a href={href("/about/")}><Icon name="user" />About Me</a><a href={href("/donate/")}><Icon name="heart" />Donate</a><a href={href("/buy/")}><Icon name="cart" />Buy</a>{process.env.FT_PREVIEW && <a href="#admin"><Icon name="settings" />Admin</a>}</div>
       <div className="side-foot">{PUBLISHER}<br />{TAGLINE}</div>
     </aside>
 

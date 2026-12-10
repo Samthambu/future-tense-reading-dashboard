@@ -1,4 +1,4 @@
-import { PAGES, SETTINGS, assetUrl } from "../../data/books";
+import { PAGES, SETTINGS, BUY, assetUrl } from "../../data/books";
 import { SiteLayout } from "./SiteLayout";
 import { Icon } from "../ui";
 import { track } from "../../lib/track";
@@ -69,5 +69,38 @@ export function AboutPage() {
       <div><b>{a.moreTitle}</b>{a.moreText && <span className="muted">{a.moreText}</span>}</div>
       <a className="btn btn-primary" href={a.moreUrl} {...ext(a.moreUrl)}>{a.moreButton || "Read more"}<Icon name="ext" /></a>
     </section>}
+  </SiteLayout>;
+}
+
+/* Buy page: hero with three covers, the book covers in order, and how to order.
+   Everything comes from content/buy.json (Admin → Buy page). */
+export function BuyPage() {
+  const b = BUY || {};
+  const books = b.books || [];
+  const byId = id => books.find(x => x.id === id);
+  const hero = (b.hero || []).map(byId).filter(Boolean).slice(0, 3);
+  const url = (b.url || "").trim();
+  const btn = cls => url ? <a className={"btn " + cls} href={url} {...ext(url)} onClick={() => track("buy_click", { page_path: location.pathname })}><Icon name="whatsapp" />{b.button || "Place Your Order"}</a> : null;
+  return <SiteLayout active="buy">
+    <section className="phero buyhero">
+      <div>
+        <p className="eyebrow">{b.eyebrow || "Buy"}</p>
+        <h1>{b.title}</h1>
+        {b.text && <p className="phero-lead">{b.text}</p>}
+        {btn("btn-light")}
+      </div>
+      {hero.length > 0 && <div className={"bstack n" + hero.length} aria-hidden="true">
+        {hero.map((x, i) => <img key={x.id} className={"s" + i} src={assetUrl(x.cover)} alt="" />)}
+      </div>}
+    </section>
+    {books.length > 0 && <section className="hsec">
+      <h2>{b.collectionTitle || "All books"}</h2>{b.collectionLead && <p className="muted">{b.collectionLead}</p>}
+      <div className="bgrid">{books.map(x => <figure key={x.id} className="bcover"><img src={assetUrl(x.cover)} alt={x.title} loading="lazy" /></figure>)}</div>
+    </section>}
+    <section className="bhow">
+      <h2>{b.stepsTitle || "How to order"}</h2>
+      <div className="steps">{(b.steps || []).filter(s => s.title || s.text).map((s, i) => <div key={i}><i>{i + 1}</i><b>{s.title}</b><span className="muted small">{s.text}</span></div>)}</div>
+      {btn("btn-primary")}
+    </section>
   </SiteLayout>;
 }

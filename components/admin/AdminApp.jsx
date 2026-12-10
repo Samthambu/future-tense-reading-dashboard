@@ -12,6 +12,7 @@ import { BlogAdmin } from "./BlogAdmin";
 import { DailyAdmin } from "./DailyAdmin";
 import { SettingsAdmin } from "./SettingsAdmin";
 import { PagesAdmin } from "./PagesAdmin";
+import { BuyAdmin } from "./BuyAdmin";
 import { UsersAdmin } from "./UsersAdmin";
 import { AnalyticsAdmin } from "./AnalyticsAdmin";
 
@@ -24,6 +25,7 @@ const NAV = [
   ["blog", "Blog", "blog", "blog"],
   ["daily", "Today’s idea", "calendar", "daily"],
   ["pages", "Pages", "journal", "settings"],
+  ["buy", "Buy page", "cart", "settings"],
   ["analytics", "Analytics", "progress", "settings"],
   ["settings", "Settings", "settings", "settings"],
   ["users", "Users", "users", "users"]
@@ -157,6 +159,7 @@ function AdminShell({ session, setSession, signOut, toast }) {
       {view === "daily" && can(role, "daily") && <DailyAdmin ctx={ctx} />}
       {view === "analytics" && can(role, "settings") && <AnalyticsAdmin ctx={ctx} />}
       {view === "pages" && can(role, "settings") && <PagesAdmin ctx={ctx} />}
+      {view === "buy" && can(role, "settings") && <BuyAdmin ctx={ctx} />}
       {view === "settings" && can(role, "settings") && <SettingsAdmin ctx={ctx} />}
       {view === "users" && can(role, "users") && <UsersAdmin ctx={ctx} />}
     </div>
