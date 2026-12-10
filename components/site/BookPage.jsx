@@ -21,7 +21,7 @@ export function BookPage({ book }) {
           <p className="bp-blurb">{book.blurb}</p>
           <div className="bp-actions">
             <BookNow book={book} />
-            {canRead && <a className="btn btn-ghost" href={href(readPath(book.id))}><Icon name="book" />Read free ideas</a>}
+            {canRead && <a className="btn btn-ghost" href={href(readPath(book.id))}><Icon name="book" />Start Reading</a>}
           </div>
         </div>
       </div>

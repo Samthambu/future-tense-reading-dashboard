@@ -46,7 +46,7 @@ export function PagesAdmin({ ctx }) {
     </Section>
 
     <Section title="Donate page" aside={view("/donate/")}>
-      <Field label="Donate Now link" hint="Where both Donate Now buttons go: a payment page, UPI link or WhatsApp chat. Must start with https://">
+      <Field label="Donate button link" hint="Where both donate buttons go: a payment page, UPI link or WhatsApp chat. For WhatsApp, add ?text=… to start the chat with a message. Must start with https://">
         <Text value={D.url || ""} onChange={v => set("donate", "url", v.trim())} placeholder="https://…" />
       </Field>
       {!urlOk(D.url) && <div className="anote warn">This link must start with https://</div>}

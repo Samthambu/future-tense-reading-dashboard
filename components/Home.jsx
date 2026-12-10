@@ -108,7 +108,7 @@ export function Home({ state, go, openIdea, openBook }) {
       <div className="hsec-h"><div><h2>Discover your next read</h2><p className="muted">Our newest books.</p></div><a className="morelink" href={href("/books/")}>All books<Icon name="arrow" /></a></div>
       <div className="newest">{NEWEST.slice(0, 3).map(b => <button key={b.id} className="nb" onClick={() => openBook(b)}>
         <span className="nb-cover">{b.cover ? <img src={assetUrl(b.cover)} alt="" /> : <BookCover book={b} />}</span>
-        <span className="nb-body"><span className="newtag">New</span><b>{b.title}</b>{b.headline && <span className="muted small">{b.headline}</span>}<span className="nb-go">Read free ideas<Icon name="arrow" /></span></span>
+        <span className="nb-body"><span className="newtag">New</span><b>{b.title}</b>{b.headline && <span className="muted small">{b.headline}</span>}<span className="nb-go">Start Reading<Icon name="arrow" /></span></span>
       </button>)}</div>
     </section>
 

@@ -5,7 +5,7 @@ import { track } from "../../lib/track";
 /* Buy buttons on/off: Admin → Settings → "Show Book now / Buy Now buttons"
    (settings.showBuyButtons, default on). Turned off on 8 Dec 2026.
    Every place a buy button appears, all switched by this one setting:
-     1. Book page (/books/<id>): "Book now" next to "Read free ideas"   components/site/BookPage.jsx
+     1. Book page (/books/<id>): "Book now" next to "Start Reading"   components/site/BookPage.jsx
      2. Book page: the "Order <title>" card at the bottom                 components/site/BookPage.jsx
      3. Books page (/books): "Book now" on each book card                 components/site/BookPage.jsx (BooksIndex)
      4. Reading app → Library → a book's sheet: "Book now"                components/Library.jsx
