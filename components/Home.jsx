@@ -13,6 +13,9 @@ import { ScriptureRef, VersePopup } from "./VersePopup";
 const firstSentence = t => { const p = plainText(t); return (p.match(/^.*?[.!?](?=\s+[A-Z“"]|$)/) || [p])[0]; };
 import { Icon, Brand, BookCover, ProgressBar, Sheet, bookStats, VIEWS } from "./ui";
 
+/* "From the blog" (posts from Admin → Blog). Off while Blog links to WordPress. */
+const SHOW_HOME_BLOG = false;
+
 export function Home({ state, go, openIdea, openBook }) {
   const book = bookById(state.lastBook) || AVAILABLE[0];
   const s = bookStats(book, state);
@@ -92,14 +95,6 @@ export function Home({ state, go, openIdea, openBook }) {
     </Sheet>}
     {verse && <VersePopup refText={verse} onClose={() => setVerse(null)} />}
 
-    <section className="hsec">
-      <div className="hsec-h"><div><h2>Discover your next read</h2><p className="muted">Our newest books.</p></div><a className="morelink" href={href("/books/")}>All books<Icon name="arrow" /></a></div>
-      <div className="newest">{NEWEST.slice(0, 3).map(b => <button key={b.id} className="nb" onClick={() => openBook(b)}>
-        <span className="nb-cover">{b.cover ? <img src={assetUrl(b.cover)} alt="" /> : <BookCover book={b} />}</span>
-        <span className="nb-body"><span className="newtag">New</span><b>{b.title}</b>{b.headline && <span className="muted small">{b.headline}</span>}<span className="nb-go">Read free ideas<Icon name="arrow" /></span></span>
-      </button>)}</div>
-    </section>
-
     {qs.length > 0 && <section className="hsec">
       <h2>What are you thinking about?</h2><p className="muted">Pick a question. Each one opens a short book.</p>
       <div className="qgrid">{qs.map(b => <button key={b.id} className="qcard" onClick={() => openBook(b)}>
@@ -108,6 +103,15 @@ export function Home({ state, go, openIdea, openBook }) {
         <span className="qa"><Icon name="arrow" /></span>
       </button>)}</div>
     </section>}
+
+    <section className="hsec">
+      <div className="hsec-h"><div><h2>Discover your next read</h2><p className="muted">Our newest books.</p></div><a className="morelink" href={href("/books/")}>All books<Icon name="arrow" /></a></div>
+      <div className="newest">{NEWEST.slice(0, 3).map(b => <button key={b.id} className="nb" onClick={() => openBook(b)}>
+        <span className="nb-cover">{b.cover ? <img src={assetUrl(b.cover)} alt="" /> : <BookCover book={b} />}</span>
+        <span className="nb-body"><span className="newtag">New</span><b>{b.title}</b>{b.headline && <span className="muted small">{b.headline}</span>}<span className="nb-go">Read free ideas<Icon name="arrow" /></span></span>
+      </button>)}</div>
+    </section>
+
 
     <section className="hsec">
       <h2>How it works</h2><p className="muted">Every idea follows the same four steps.</p>
@@ -125,7 +129,7 @@ export function Home({ state, go, openIdea, openBook }) {
     </div>
     </section>
 
-    {POSTS.length > 0 && <section className="hsec">
+    {SHOW_HOME_BLOG && POSTS.length > 0 && <section className="hsec">
       <div className="hsec-h lib-h"><h2>From the blog</h2><a className="morelink" href={href("/blog/")}>All posts<Icon name="arrow" /></a></div>
       <div className="homeposts">{POSTS.slice(0, 3).map(p => <a key={p.slug} className="hpost" href={href(postPath(p.slug))}>
         <span className="hpost-body">
