@@ -114,7 +114,7 @@ export function Home({ state, go, openIdea, openBook }) {
 
 
     <section className="hsec">
-      <h2>How it works</h2><p className="muted">Every idea follows the same four steps.</p>
+      <h2>Your Reading Journey</h2><p className="muted">Explore each idea in four easy steps.</p>
       <div className="howgrid">{[["book", "Read", "One short idea, about ten minutes."], ["idea", "Reflect", "A question to think it through."], ["feet", "Apply", "One small step for today."], ["heart", "Pray", "A short prayer to close."]].map(([i, t, d]) =>
         <div key={t} className="how"><span className="how-i"><Icon name={i} /></span><b>{t}</b><span className="muted small">{d}</span></div>)}</div>
     </section>
