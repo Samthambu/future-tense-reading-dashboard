@@ -23,6 +23,7 @@ export default function App() {
   const [bookSheet, setBookSheet] = useState(null);
   const [journalId, setJournalId] = useState(null);
   const [searching, setSearching] = useState(false);
+  const [menu, setMenu] = useState(false);
   const [msg, setMsg] = useState(null);
   const tTimer = useRef(null);
 
@@ -52,6 +53,14 @@ export default function App() {
   const openIdea = (bookId, idx) => { setExBook(bookId); setExIndex(idx); go("explore"); };
   const openBook = b => setBookSheet(b);
 
+  /* Website pages: in the sidebar on desktop, and in the ☰ menu on phones. */
+  const siteLinks = <>
+    <a href={href("/books/")}><Icon name="book" />Books</a>
+    <a href={BLOG_URL} target="_blank" rel="noopener noreferrer"><Icon name="blog" />Blog</a>
+    <a href={href("/about/")}><Icon name="user" />About Me</a>
+    <a href={href("/donate/")}><Icon name="heart" />Donate</a>
+    <a href={href("/buy/")}><Icon name="cart" />Buy</a>
+  </>;
   const nav = (cls) => VIEWS.map(v => <button key={v.id} className={cls + (view === v.id ? " on" : "")} onClick={() => go(v.id)} aria-current={view === v.id ? "page" : undefined}>
     <Icon name={v.icon} /><span>{cls === "sidebtn" ? (v.full || v.label) : v.label}</span>
   </button>);
@@ -60,7 +69,7 @@ export default function App() {
     <aside className="side" aria-label="Main navigation">
       <Brand />
       {nav("sidebtn")}
-      <div className="side-links"><a href={href("/books/")}><Icon name="book" />Books</a><a href={BLOG_URL} target="_blank" rel="noopener noreferrer"><Icon name="blog" />Blog</a><a href={href("/about/")}><Icon name="user" />About Me</a><a href={href("/donate/")}><Icon name="heart" />Donate</a><a href={href("/buy/")}><Icon name="cart" />Buy</a>{process.env.FT_PREVIEW && <a href="#admin"><Icon name="settings" />Admin</a>}</div>
+      <div className="side-links">{siteLinks}{process.env.FT_PREVIEW && <a href="#admin"><Icon name="settings" />Admin</a>}</div>
       <div className="side-foot">{PUBLISHER}<br />{TAGLINE}</div>
     </aside>
 
@@ -71,6 +80,7 @@ export default function App() {
         {process.env.FT_PREVIEW && <a className="admin-pill" href="#admin"><Icon name="settings" />Admin</a>}
         <button className="iconbtn" onClick={() => setSearching(true)} aria-label="Search"><Icon name="search" /></button>
         <button className="iconbtn" onClick={toggleTheme} aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}><Icon name={isDark ? "sun" : "moon"} /></button>
+        <button className="iconbtn menu-btn" onClick={() => setMenu(true)} aria-label="Menu" aria-haspopup="dialog"><Icon name="menu" /></button>
       </header>
 
       {view === "home" && <Home state={state} go={go} openIdea={openIdea} openBook={openBook} />}
@@ -92,6 +102,10 @@ export default function App() {
     {bookSheet && <BookSheet book={bookSheet} state={state} onClose={() => setBookSheet(null)} openIdea={openIdea} />}
     {journalId && <JournalEditor ideaId={journalId} state={state} update={update} onClose={() => setJournalId(null)} toast={toast} />}
     {searching && <Search onClose={() => setSearching(false)} openIdea={openIdea} openBook={openBook} />}
+    {menu && <Sheet onClose={() => setMenu(false)} label="Menu">
+      <div className="sheet-head"><h2 style={{ fontSize: 22 }}>Menu</h2><button className="iconbtn" onClick={() => setMenu(false)} aria-label="Close"><Icon name="x" /></button></div>
+      <nav className="menu-links" aria-label="Site">{siteLinks}</nav>
+    </Sheet>}
     {msg && <div className="toast" role="status">{msg}</div>}
   </div>;
 }
