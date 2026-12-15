@@ -39,8 +39,8 @@
     ],
     "convictionLabel": "My Conviction",
     "conviction": "Theology isn’t reserved for the academy; it’s for the ordinary believer, living faithfully in the everyday.",
-    "beliefsTitle": "I believe in",
-    "beliefsLead": "Five convictions behind everything I write.",
+    "beliefsTitle": "Here are the five convictions behind everything I write.",
+    "beliefsLead": " I believe in",
     "beliefs": [
       "The scholarship of every believer",
       "Faith seeking application",
@@ -51,6 +51,6 @@
     "moreTitle": "Know more about what I do",
     "moreText": "Read my convictions in full on My Theology Scrapbook.",
     "moreButton": "Read more",
-    "moreUrl": "https://mytheologyscrapbook.wordpress.com/about/my-conviction/"
+    "moreUrl": "https://mytheologyscrapbook.wordpress.com/project/future-tense/"
   }
 }
