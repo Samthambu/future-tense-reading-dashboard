@@ -1,0 +1,32 @@
+{
+  "title": "Breaking the Spell",
+  "subtitle": "Waking Up from Fairy-Tale Spirituality",
+  "headline": "What shapes the way you think about God?",
+  "author": "Samuel Thambusamy",
+  "category": "Faith & Belief",
+  "price": 0,
+  "status": "draft",
+  "featured": false,
+  "sample": false,
+  "order": 24,
+  "unitLabel": "",
+  "calendar": null,
+  "cover": "",
+  "coverAlt": "",
+  "palette": {
+    "bg": "#4A120B",
+    "fg": "#F5A536",
+    "sun": "#DA7028",
+    "sun2": "#FBE9C9"
+  },
+  "blurb": "",
+  "description": "",
+  "seo": {
+    "title": "",
+    "description": "",
+    "keyword": "",
+    "image": ""
+  },
+  "ideas": [],
+  "added": "2026-12-21"
+}
