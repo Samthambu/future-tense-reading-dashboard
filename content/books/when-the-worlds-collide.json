@@ -20,13 +20,44 @@
     "sun2": "#FBE9C9"
   },
   "blurb": "Read to discover what Avengers: Doomsday can teach us about faith, friendship and standing together when life falls apart.",
-  "description": "What does it take to stand together when life falls apart?\n\nIn Avengers: Doomsday, heroes from different worlds face a threat they can’t handle alone.\n\nWhen Worlds Collide brings that question into our friendships, families and churches.\n\nThrough ten short Christian reflections, you’ll explore what it means to follow Jesus when people disagree or feel left out.\n\n- Think about how you use the power you have and what it takes to let someone else lead.\n\n- Consider who feels welcome at your table and who might be waiting for an invitation.\n\n- Explore what it means to receive God’s grace and take the first step towards peace.\n\nEach reading includes a Bible verse, a reflection question, a simple action and a short prayer.\n\nRead it on your own or use it to start a conversation with friends.\n\nStart reading When Worlds Collide and take one small step towards standing together.",
+  "description": "What does it take to stand together when life falls apart?\n\nIn Avengers: Doomsday, heroes from different worlds face a threat they can’t handle alone.\n\nWhen Worlds Collide brings that question into our friendships, families and churches.\n\nThrough ten short Christian reflections, you’ll explore what it means to follow Jesus when people disagree or feel left out.\n\n- Think about how you use the power you have and what it takes to let someone else lead.\n\n- Consider who feels welcome at your table and who might be waiting for an invitation.\n\n- Explore what it means to receive God’s grace and take the first step towards peace.\n\nEach reading includes a Bible verse, a reflection question, a simple action and a short prayer. Read it on your own or use it to start a conversation with friends.\n\nStart reading When Worlds Collide and take one small step towards standing together.",
   "seo": {
     "title": "",
     "description": "",
     "keyword": "",
     "image": ""
   },
-  "ideas": [],
+  "ideas": [
+    {
+      "title": "Use Your Power to Help",
+      "ref": "Mark 10:43",
+      "text": "Doctor Doom wants everyone to do things his way. We can be like that too. When things go wrong at home, at work or at church, we want to take over. Jesus shows us another way. If you’re in charge, ask how you can make things better for the people who depend on you.\n\n",
+      "question": "When do you find it hard to let someone else have a say?",
+      "practice": [
+        "Before your next group decision, ask someone who rarely speaks what they think."
+      ],
+      "prayer": "Jesus, help me use my power to help others."
+    },
+    {
+      "title": "Make Room for Others",
+      "ref": "Ephesians 2:19",
+      "text": "The Avengers, the Fantastic Four and the X-Men are used to working with their own teams. We do much the same thing. At church, we often sit with the same people and talk to the same friends. Paul reminds us that in Christ we belong to one family. Who could you help feel at home?",
+      "question": "Who might still feel left out at your church?",
+      "practice": [
+        "Ask someone you rarely speak to at church to join you for tea."
+      ],
+      "prayer": "Jesus, help me welcome others as you have welcomed me."
+    },
+    {
+      "title": "Give Everyone a Good Seat",
+      "ref": "James 2:1",
+      "text": "People often judge the X-Men before they get to know them. James tells a story we might recognise. A rich man walks into a gathering and gets a good seat. A poor man is told to stand or sit on the floor. Think about the last time someone new walked into church. How did you greet them?\n",
+      "question": "Who do you tend to overlook?",
+      "practice": [
+        "At your next gathering, stop and talk to someone you usually pass by."
+      ],
+      "prayer": "Lord, help me give each person the same care and attention."
+    }
+  ],
   "added": "2026-12-27"
 }
