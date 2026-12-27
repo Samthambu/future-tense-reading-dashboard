@@ -1,0 +1,134 @@
+{
+  "title": "The Danger Within",
+  "subtitle": "Ten structural problems that weaken the church from within",
+  "headline": "What can go wrong in our churches?",
+  "author": "Samuel Thambusamy",
+  "category": "Faith & Belief",
+  "price": 0,
+  "status": "draft",
+  "featured": false,
+  "sample": false,
+  "order": 31,
+  "unitLabel": "",
+  "calendar": null,
+  "cover": "/uploads/covers/the-danger-within-my5lxr3v.jpg",
+  "coverAlt": "",
+  "palette": {
+    "bg": "#4A120B",
+    "fg": "#F5A536",
+    "sun": "#DA7028",
+    "sun2": "#FBE9C9"
+  },
+  "blurb": "Read ten insights on how the way we lead, spend and make decisions can weaken our churches, and what we can do about it.",
+  "description": "Have you ever sat through a church meeting and heard the same problem discussed again? Everyone agrees something should be done. Then the meeting ends. A month later, there it is on the agenda.\n\nIt is worth asking what keeps the problem in place. Perhaps three committees have a say, and nobody has the authority to act. Perhaps the people most affected have never been asked what they need. Perhaps we keep putting money into the things we know how to count.\n\nThese are structural problems. They grow out of ordinary arrangements about who decides, where the money goes and how people raise concerns. We can inherit those arrangements, work within them for years and rarely stop to ask whom they serve.\n\nThese ten readings are for pastors, church councils, ministry teams and congregation members. Read one on your own or bring it to a meeting. Start with a situation you know. What happens? Who is affected? What could we change?",
+  "seo": {
+    "title": "",
+    "description": "",
+    "keyword": "",
+    "image": "/uploads/social/the-danger-within-my5ly325.jpg"
+  },
+  "ideas": [
+    {
+      "title": "Myopic Vision",
+      "ref": "2 Timothy 2:2",
+      "text": " What are we building beyond next Sunday?\n\nThe church calendar is full. Every meeting deals with the next service, event or deadline. Meanwhile, the same two people have been teaching Sunday school for years, and nobody has thought about who might join them. Paul asks Timothy to pass on what he has learnt to people who can teach others. That kind of preparation needs time on the calendar too.\n",
+      "question": "What important work keeps getting pushed to another meeting?",
+      "practice": [
+        "Put one need your church is likely to face in three years on the next meeting agenda. Agree on one step you can take this term."
+      ],
+      "prayer": "Lord, help us make time for the people who will carry this work tomorrow."
+    },
+    {
+      "title": "Institutional Vanity",
+      "ref": "Philippians 2:3–4",
+      "text": "How much are we spending to look impressive?\n\nEveryone can hear the sermon, and the livestream works. Yet the church wants new cameras and better stage lighting because another congregation looks more polished online. Meanwhile, the Sunday school team is paying for supplies out of its own pockets. Good equipment can help people participate. When comparison starts driving the budget, we need to ask whether the next upgrade is worth what it will cost other ministries.\n\n \n",
+      "question": "Which expense are we considering because we want to keep up appearances?",
+      "practice": [
+        "Before approving an upgrade, ask what problem it solves. Compare its cost with one ministry need the church has put off.",
+        "Prayer · Lord, help us spend wisely on what serves the people you have entrusted to us."
+      ],
+      "prayer": "Lord, help us spend wisely on what serves the people you have entrusted to us."
+    },
+    {
+      "title": "Perverse Incentives",
+      "ref": "1 Corinthians 12:22–26",
+      "text": "What earns praise around here?\n\nAt the annual meeting, we thank the team that drew a big crowd. Who remembers the volunteer who visited the same housebound member every week? What we record, fund and celebrate tells people where to put their time. If visible results are what earn recognition, quiet pastoral work becomes harder to sustain. Paul reminds the Corinthians that every part of the body matters.\n",
+      "question": "What valuable work rarely makes it into our reports?",
+      "practice": [
+        "Ask the people doing one overlooked ministry what support would help them keep going. Bring their answer to the next budget discussion"
+      ],
+      "prayer": "Lord, help us see and support the work that often goes unnoticed."
+    },
+    {
+      "title": "Concentrated Authority",
+      "ref": " Acts 6:1–6",
+      "text": "Who can question the people in charge?\n\nImagine raising a concern about a leader and discovering that the same leader decides whether it will be heard. It is hard to judge a matter fairly when we have a stake in the outcome. In Acts, a complaint about neglected widows led the apostles to share responsibility with others. How a church distributes authority affects whether concerns are heard and acted on.\n",
+      "question": "Where can someone turn when their concern involves the person in charge?",
+      "practice": [
+        "Identify a person or body with the independence and authority to receive and review concerns about senior leaders. Make that route known to the congregation."
+      ],
+      "prayer": "Lord, help our leaders share responsibility and welcome correction."
+    },
+    {
+      "title": "Financial Dependence",
+      "ref": "James 2:1–7",
+      "text": "How much influence comes with a large gift?\n\nA major gift can keep a ministry going. It can also make a committee hesitate to end a project or question a proposal. Sometimes a donor never asks for special treatment. People anticipate what the donor might think and adjust their decisions anyway. James warns against giving the wealthy preferential treatment. That warning belongs in budget discussions as much as it does in the Sunday service.\n",
+      "question": "Which decision might we make differently if we were less worried about losing funding?",
+      "practice": [
+        "Before accepting a major gift, agree in writing on any conditions and who will make decisions about the work it funds."
+      ],
+      "prayer": "Lord, help us receive gifts gratefully and make decisions fairly."
+    },
+    {
+      "title": "Blurred Accountability",
+      "ref": " 2 Corinthians 8:18–21",
+      "text": "Who is supposed to put this right?\n\nA concern goes from the pastor to the elders and then to a committee. Each group assumes someone else will respond. Weeks later, the person who raised it is still waiting. Paul takes care to explain who will handle the collection and how they will do it honourably. In our churches, people should be able to find out who is responsible and when they can expect an answer.\n",
+      "question": "Which issue in our church keeps passing from one person to another?",
+      "practice": [
+        "Choose one recurring issue. Agree who can act, who needs to be consulted and when the person affected will hear back."
+      ],
+      "prayer": "Lord, help us take responsibility for the work entrusted to us."
+    },
+    {
+      "title": "Suppressed Feedback",
+      "ref": "Proverbs 15:22",
+      "text": "What happens to people who speak up?\n\nA leader asks for honest feedback. Someone raises an awkward concern and gets called difficult. Everyone in the room learns from that exchange. Soon the meetings are quieter, and leaders assume things are going well. Proverbs says plans benefit from good counsel. How much useful counsel do we miss because people have learnt to keep their concerns to themselves?\n\n",
+      "question": "What have people learnt from the way we respond to criticism?",
+      "practice": [
+        "Revisit one concern that went quiet. If the person who raised it is willing to talk, ask how they experienced the church’s response."
+      ],
+      "prayer": "Lord, help us listen when what we hear makes us uncomfortable."
+    },
+    {
+      "title": "Institutional Silos",
+      "ref": " 1 Corinthians 12:24–27",
+      "text": "Who falls through the gaps between our ministries?\n\nA young person ages out of the youth group. The youth team assumes the small-group leaders will invite them. The small-group leaders barely know them. Both teams may be doing good work, and still the young person is left on their own. Paul’s picture of the church as a body asks each part to care about what happens to the others.\n",
+      "question": "Where do people lose support when they move from one ministry to another?",
+      "practice": [
+        "Bring two ministry teams together. Agree who will make the introduction and who will follow up when someone moves between their groups."
+      ],
+      "prayer": "Lord, help us notice the people we miss when we focus only on our own work."
+    },
+    {
+      "title": "Policy Paralysis",
+      "ref": "· Luke 10:33–35",
+      "text": "How long does it take to say yes?\n\nA family needs help this week. The committee meets next month. By then the family has stopped asking. Good procedures help a church use its resources carefully. They should also give someone room to act when a need is urgent. In Jesus’ story, the Samaritan gives the injured man immediate help and makes arrangements for his care to continue.\n\n",
+      "question": "Which routine decision takes longer than the people affected can reasonably wait?",
+      "practice": [
+        "Review one slow approval process. Agree what a named person can authorise promptly and how they will report the decision."
+      ],
+      "prayer": "· Lord, give us the wisdom to act carefully and in time."
+    },
+    {
+      "title": "Succession Failure",
+      "ref": " Numbers 27:18–23",
+      "text": "Who is learning to do what only you do?\n\nA long-serving leader steps down, and the church discovers that nobody else knows how to do the work. Others were willing to learn, but they were rarely given real decisions to make. Moses commissions Joshua publicly and entrusts him with authority. Preparing someone to lead takes time. They need opportunities to ask questions, use their judgement and learn while someone experienced is still there to help.",
+      "question": "What would stall if one of our key leaders stepped down tomorrow?",
+      "practice": [
+        "Give an emerging leader responsibility for one real decision this month. Agree on what they can decide and talk through the outcome together."
+      ],
+      "prayer": "Lord, teach us to hand on responsibility with patience and trust."
+    }
+  ],
+  "added": "2026-12-27"
+}
