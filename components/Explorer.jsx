@@ -90,15 +90,12 @@ export function Explorer({ state, update, bookId, index, setIndex, toast, openJo
         <Rich source={idea.text} className="text" />
         <ScriptureRef refText={idea.ref} onOpen={r => { setVerse(r); track("verse_open", { ref: r, book_id: book.id }); }} />
         {verse && <VersePopup refText={verse} onClose={() => setVerse(null)} />}
-        <div className="question">
-          <div className="q-l">Reflect</div>
-          <Rich source={idea.question} />
-        </div>
-        {idea.practice && idea.practice.length > 0 && <div className="apply">
-          <div className="q-l">Apply</div>
-          <ul>{idea.practice.map((p, k) => <li key={k}>{p}</li>)}</ul>
-        </div>}
-        {idea.prayer && <details className="fold"><summary>Pray</summary><Rich source={idea.prayer} className="prayer-text" /></details>}
+        {/* Reflect, Apply and Pray open when tapped (closed again on each new idea). */}
+        {idea.question && <details className="fold" key={"r" + idea.id}><summary>Reflect</summary><Rich source={idea.question} className="fold-body" /></details>}
+        {idea.practice && idea.practice.length > 0 && <details className="fold" key={"a" + idea.id}><summary>Apply</summary>
+          <ul className="fold-body">{idea.practice.map((p, k) => <li key={k}>{p}</li>)}</ul>
+        </details>}
+        {idea.prayer && <details className="fold" key={"p" + idea.id}><summary>Pray</summary><Rich source={idea.prayer} className="prayer-text" /></details>}
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16, alignItems: "center" }}>
           <button className="btn btn-ghost" onClick={() => openJournal(idea.id)}><Icon name="pen" />{hasNote ? "Edit my reflection" : "Write a reflection"}</button>
           <button className={"btn btn-ghost" + (done ? " saved-on" : "")} onClick={() => { markDone(!done); toast(done ? "Marked as unread" : "Marked as read"); }} aria-pressed={done}>

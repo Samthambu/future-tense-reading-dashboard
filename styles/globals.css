@@ -934,3 +934,5 @@ body:has(.orderbar) .view-site{opacity:0;pointer-events:none}
 .share-opt{display:flex;align-items:center;justify-content:center;padding:14px 10px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
 .share-opt:hover{border-color:var(--orange)}
 .pintro .rt ul,.pintro .rt ol,.pclose .rt ul,.pclose .rt ol,.phero.center .rt ul,.phero.center .rt ol{display:inline-block;text-align:left}
+.fold .fold-body{margin:10px 0 2px}
+.fold ul.fold-body{padding-left:20px}
