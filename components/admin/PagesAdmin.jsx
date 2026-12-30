@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { Icon } from "../ui";
-import { Field, Text, Area, Lines, ImageField, Section } from "./fields";
+import { Field, Text, Area, Lines, ImageField, Section, RichText } from "./fields";
 import { href } from "../../lib/links";
 
 /* Admin → Pages: the home page hero, Donate and About Me (content/pages.json). */
@@ -54,8 +54,8 @@ export function PagesAdmin({ ctx }) {
         <Field label="Headline" hint="Words in CAPITALS (like WORD) are shown in gold."><Text value={D.title || ""} onChange={v => set("donate", "title", v)} /></Field>
         <Field label="Button text"><Text value={D.button || ""} onChange={v => set("donate", "button", v)} /></Field>
       </div>
-      <Field label="Opening sentence"><Area rows={2} value={D.lead || ""} onChange={v => set("donate", "lead", v)} /></Field>
-      <Field label="Paragraphs" hint="Leave an empty line between paragraphs."><Area rows={5} value={D.text || ""} onChange={v => set("donate", "text", v)} /></Field>
+      <Field label="Opening sentence"><RichText rows={2} value={D.lead || ""} onChange={v => set("donate", "lead", v)} /></Field>
+      <Field label="Paragraphs"><RichText rows={5} value={D.text || ""} onChange={v => set("donate", "text", v)} /></Field>
       <div className="agrid">
         <Field label="List heading"><Text value={D.giftTitle || ""} onChange={v => set("donate", "giftTitle", v)} /></Field>
         <Field label="Line under the heading"><Text value={D.giftLead || ""} onChange={v => set("donate", "giftLead", v)} /></Field>
@@ -65,7 +65,7 @@ export function PagesAdmin({ ctx }) {
         <Field label="Closing tagline"><Text value={D.closingTag || ""} onChange={v => set("donate", "closingTag", v)} /></Field>
         <Field label="Closing question"><Text value={D.closingQuestion || ""} onChange={v => set("donate", "closingQuestion", v)} /></Field>
       </div>
-      <Field label="Closing sentence"><Area rows={2} value={D.closingText || ""} onChange={v => set("donate", "closingText", v)} /></Field>
+      <Field label="Closing sentence"><RichText rows={2} value={D.closingText || ""} onChange={v => set("donate", "closingText", v)} /></Field>
     </Section>
 
     <Section title="About Me page" aside={view("/about/")}>
@@ -75,16 +75,16 @@ export function PagesAdmin({ ctx }) {
         </Field>
         <div>
           <Field label="Name"><Text value={A.name || ""} onChange={v => set("about", "name", v)} /></Field>
-          <Field label="Opening line"><Area rows={2} value={A.lead || ""} onChange={v => set("about", "lead", v)} /></Field>
+          <Field label="Opening line"><RichText rows={2} value={A.lead || ""} onChange={v => set("about", "lead", v)} /></Field>
         </div>
       </div>
-      <Field label="About text" hint="Leave an empty line between paragraphs."><Area rows={3} value={A.text || ""} onChange={v => set("about", "text", v)} /></Field>
+      <Field label="About text"><RichText rows={3} value={A.text || ""} onChange={v => set("about", "text", v)} /></Field>
       <Field label="Interests" hint="One per line. Shown as small tags."><Lines rows={4} value={A.interests || []} onChange={v => set("about", "interests", v)} /></Field>
       <div className="agrid">
         <Field label="Quote label"><Text value={A.convictionLabel || ""} onChange={v => set("about", "convictionLabel", v)} /></Field>
         <Field label="Beliefs heading"><Text value={A.beliefsTitle || ""} onChange={v => set("about", "beliefsTitle", v)} /></Field>
       </div>
-      <Field label="Quote"><Area rows={2} value={A.conviction || ""} onChange={v => set("about", "conviction", v)} /></Field>
+      <Field label="Quote"><RichText rows={2} value={A.conviction || ""} onChange={v => set("about", "conviction", v)} /></Field>
       <Field label="Line under the beliefs heading" hint="Optional."><Text value={A.beliefsLead || ""} onChange={v => set("about", "beliefsLead", v)} /></Field>
       <Field label="Beliefs" hint="One per line. Shown as cards."><Lines rows={5} value={A.beliefs || []} onChange={v => set("about", "beliefs", v)} /></Field>
       <div className="agrid">

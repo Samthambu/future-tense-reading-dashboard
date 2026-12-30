@@ -5,6 +5,7 @@ import { track } from "../lib/track";
 import { BUY_NOW_URL } from "../lib/links";
 import { Icon, Brand, BookCover, ProgressBar, Sheet, bookStats, VIEWS } from "./ui";
 import { ScriptureRef, VersePopup } from "./VersePopup";
+import { Rich, plainText } from "./site/Markdown";
 
 export function Explorer({ state, update, bookId, index, setIndex, toast, openJournal }) {
   const [verse, setVerse] = useState(null);
@@ -40,7 +41,7 @@ export function Explorer({ state, update, bookId, index, setIndex, toast, openJo
     toast(saved ? "Removed from your stash" : "Saved to your stash");
   };
   const share = async () => {
-    const text = `${idea.title}${idea.greek ? " — " + idea.greek : ""} (${idea.ref})\n\n${idea.text}\n\nFrom “${book.title}”, ${PUBLISHER}`;
+    const text = `${idea.title}${idea.greek ? " — " + idea.greek : ""} (${idea.ref})\n\n${plainText(idea.text)}\n\nFrom “${book.title}”, ${PUBLISHER}`;
     try {
       if (navigator.share) { await navigator.share({ title: idea.title, text }); return; }
       await navigator.clipboard.writeText(text);
@@ -86,18 +87,18 @@ export function Explorer({ state, update, bookId, index, setIndex, toast, openJo
         {idea.greek && <p className="greek">{idea.greek}</p>}
       </div>
       <div className="body">
-        <p className="text">{idea.text}</p>
+        <Rich source={idea.text} className="text" />
         <ScriptureRef refText={idea.ref} onOpen={r => { setVerse(r); track("verse_open", { ref: r, book_id: book.id }); }} />
         {verse && <VersePopup refText={verse} onClose={() => setVerse(null)} />}
         <div className="question">
           <div className="q-l">Reflect</div>
-          <p>{idea.question}</p>
+          <Rich source={idea.question} />
         </div>
         {idea.practice && idea.practice.length > 0 && <div className="apply">
           <div className="q-l">Apply</div>
           <ul>{idea.practice.map((p, k) => <li key={k}>{p}</li>)}</ul>
         </div>}
-        {idea.prayer && <details className="fold"><summary>Pray</summary><p className="prayer-text">{idea.prayer}</p></details>}
+        {idea.prayer && <details className="fold"><summary>Pray</summary><Rich source={idea.prayer} className="prayer-text" /></details>}
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 16, alignItems: "center" }}>
           <button className="btn btn-ghost" onClick={() => openJournal(idea.id)}><Icon name="pen" />{hasNote ? "Edit my reflection" : "Write a reflection"}</button>
           <button className={"btn btn-ghost" + (done ? " saved-on" : "")} onClick={() => { markDone(!done); toast(done ? "Marked as unread" : "Marked as read"); }} aria-pressed={done}>

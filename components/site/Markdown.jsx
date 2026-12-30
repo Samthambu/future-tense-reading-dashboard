@@ -76,6 +76,12 @@ export function Markdown({ source, className = "prose" }) {
   })}</div>;
 }
 
+/* Text written in an admin rich text box: formatted, sized by its container. */
+export function Rich({ source, className = "" }) {
+  if (!String(source || "").trim()) return null;
+  return <Markdown source={source} className={("rt " + className).trim()} />;
+}
+
 /* Plain text version, for word counts, excerpts and SEO checks. */
 export function plainText(src) {
   return String(src || "")

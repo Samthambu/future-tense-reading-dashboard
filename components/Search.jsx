@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { PUBLISHER, TAGLINE, SITE_URL, CATEGORIES, BOOKS, ALL_IDEAS, ideaById, bookById, AVAILABLE } from "../data/books";
 import { Icon, Brand, BookCover, ProgressBar, Sheet, bookStats, VIEWS } from "./ui";
+import { plainText } from "./site/Markdown";
+
 
 function Highlight({ text, q }) {
   if (!q) return text;
@@ -16,10 +18,11 @@ export function Search({ onClose, openIdea, openBook }) {
   const ideas = t ? ALL_IDEAS.filter(i => (i.title + " " + i.text + " " + i.ref + " " + i.question + " " + (i.greek || "") + " " + (i.part || "")).toLowerCase().includes(t)) : [];
   const books = t ? BOOKS.filter(b => (b.title + " " + b.category + " " + b.blurb).toLowerCase().includes(t)) : [];
   const snippet = i => {
-    const k = i.text.toLowerCase().indexOf(t);
-    if (k < 0) return i.text.slice(0, 90) + "…";
+    const tx = plainText(i.text);
+    const k = tx.toLowerCase().indexOf(t);
+    if (k < 0) return tx.slice(0, 90) + "…";
     const s = Math.max(0, k - 40);
-    return (s ? "…" : "") + i.text.slice(s, k + 70) + "…";
+    return (s ? "…" : "") + tx.slice(s, k + 70) + "…";
   };
   return <Sheet onClose={onClose} label="Search">
     <div className="sheet-head" style={{ alignItems: "center" }}>

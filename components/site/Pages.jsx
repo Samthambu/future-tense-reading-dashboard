@@ -1,5 +1,6 @@
 import { PAGES, SETTINGS, BUY, assetUrl } from "../../data/books";
 import { SiteLayout } from "./SiteLayout";
+import { Rich } from "./Markdown";
 import { Icon } from "../ui";
 import { track } from "../../lib/track";
 
@@ -25,17 +26,17 @@ export function DonatePage() {
     <section className="phero center">
       <p className="eyebrow">Donate</p>
       <h1><Accent text={d.title} /></h1>
-      {d.lead && <p className="phero-lead">{d.lead}</p>}
+      <Rich source={d.lead} className="phero-lead" />
       {btn("btn-light")}
     </section>
-    {d.text && <section className="pintro">{paras(d.text).map((p, i) => <p key={i}>{p}</p>)}</section>}
+    {d.text && <section className="pintro"><Rich source={d.text} /></section>}
     {(d.gifts || []).length > 0 && <section className="hsec">
       <h2>{d.giftTitle}</h2>{d.giftLead && <p className="muted">{d.giftLead}</p>}
       <div className="howgrid gifts">{d.gifts.map((g, i) => <div key={i} className="how"><span className="how-i"><Icon name={GIFT_ICONS[i % GIFT_ICONS.length]} /></span><span className="gift-t">{g}</span></div>)}</div>
     </section>}
     <section className="pclose">
       {d.closingTag && <p className="eyebrow accent">{d.closingTag}</p>}
-      {d.closingText && <p className="muted">{d.closingText}</p>}
+      <Rich source={d.closingText} className="muted pclose-text" />
       {d.closingQuestion && <h2><Accent text={d.closingQuestion} /></h2>}
       {btn("btn-primary")}
       <div className="psign"><b>{SETTINGS.siteName}</b><span className="muted small">{SETTINGS.tagline}</span></div>
@@ -52,14 +53,14 @@ export function AboutPage() {
       <div>
         <p className="eyebrow">About Me</p>
         <h1>{a.name}</h1>
-        {a.lead && <p className="phero-lead">{a.lead}</p>}
-        {paras(a.text).map((p, i) => <p key={i} className="phero-text">{p}</p>)}
+        <Rich source={a.lead} className="phero-lead" />
+        <Rich source={a.text} className="phero-text" />
         {(a.interests || []).length > 0 && <div className="chips">{a.interests.map(t => <span key={t}>{t}</span>)}</div>}
       </div>
     </section>
     {a.conviction && <section className="pquote">
       <p className="eyebrow accent">{a.convictionLabel || "My Conviction"}</p>
-      <blockquote>{a.conviction}</blockquote>
+      <blockquote><Rich source={a.conviction} /></blockquote>
     </section>}
     {(a.beliefs || []).length > 0 && <section className="hsec">
       <h2>{a.beliefsTitle}</h2>{a.beliefsLead && <p className="muted">{a.beliefsLead}</p>}
@@ -86,7 +87,7 @@ export function BuyPage() {
       <div>
         <p className="eyebrow">{b.eyebrow || "Buy"}</p>
         <h1>{b.title}</h1>
-        {b.text && <p className="phero-lead">{b.text}</p>}
+        <Rich source={b.text} className="phero-lead" />
         {btn("btn-light")}
       </div>
       {hero.length > 0 && <div className={"bstack n" + hero.length} aria-hidden="true">

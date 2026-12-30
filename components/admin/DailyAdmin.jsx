@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Icon } from "../ui";
-import { Field, Text, Area, Select, Section, MarkdownEditor, ImageField } from "./fields";
+import { Field, Text, Area, Select, Section, MarkdownEditor, ImageField, RichText } from "./fields";
 import { todayKey } from "../../lib/content";
 import { pickForDate } from "../../lib/daily";
 import { seasonsFor, seasonLabel } from "../../lib/seasons";
@@ -154,10 +154,10 @@ export function DailyAdmin({ ctx }) {
             <Field label="Text" required hint="The first sentence shows on the home card; the full text opens when readers tap it.">
               <MarkdownEditor value={entry.text || ""} onChange={v => setD("text", v)} rows={9} uploads={uploads} setUploads={setUploads} toast={toast} folder="daily" name={"idea-" + sel} placeholder={"Start with one clear sentence. It shows on the home card.\n\nThen go deeper. Use **bold**, lists, quotes or a ## subheading."} />
             </Field>
-            <Field label="Reflection question"><Area value={entry.question} onChange={v => setD("question", v)} rows={2} /></Field>
+            <Field label="Reflection question"><RichText value={entry.question} onChange={v => setD("question", v)} rows={2} /></Field>
           </>}
-          <Field label="Card image (optional)" hint={entry.type === "idea" ? "Shown on this day’s Today’s idea card. Leave empty to use the book’s cover. Portrait (2:3) works best." : "Shown on this day’s Today’s idea card. Portrait (2:3) works best; without one the card uses the brand colours."}>
-            <ImageField fallback={entry.type === "idea" ? (content.books.find(x => x.id === (entry.ideaId || "").split(":")[0]) || {}).cover || "" : ""} fallbackLabel="Book cover (used now)" value={entry.image || ""} onChange={v => setD("image", v)} kind="cover" folder="daily" name={"idea-" + sel} uploads={uploads} setUploads={setUploads} toast={toast} aspect="2/3" />
+          <Field label="Card image (optional)" hint={entry.type === "idea" ? "Shown on this day’s Today’s idea card. Leave empty to use the book’s cover. Landscape (16:9) works best, e.g. 1600 × 900." : "Shown on this day’s Today’s idea card. Landscape (16:9) works best, e.g. 1600 × 900; without one the card uses the brand colours."}>
+            <ImageField fallback={entry.type === "idea" ? (content.books.find(x => x.id === (entry.ideaId || "").split(":")[0]) || {}).cover || "" : ""} fallbackLabel="Book cover (used now)" value={entry.image || ""} onChange={v => setD("image", v)} kind="cover" folder="daily" name={"idea-" + sel} uploads={uploads} setUploads={setUploads} toast={toast} aspect="16/9" />
           </Field>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 14 }}>
             <button className="abtn primary" onClick={saveDay} disabled={busy || !draft}>{busy ? "Saving…" : "Save"}</button>

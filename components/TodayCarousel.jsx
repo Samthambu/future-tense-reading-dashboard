@@ -1,8 +1,10 @@
 import { useState, useRef } from "react";
-import { bookById, assetUrl, SETTINGS } from "../data/books";
+import { bookById, assetUrl, SETTINGS, SITE_URL } from "../data/books";
+import { ShareSheet, share } from "./ShareSheet";
 import { recentIdeas, runLabel } from "../lib/daily";
 import { plainText } from "./site/Markdown";
 import { Icon } from "./ui";
+
 
 /* Today's idea as a 3D card carousel: today's idea in front, the last ideas
    posted (up to 10) fanned out behind it. Swipe, use the arrows, tap a side
@@ -17,12 +19,21 @@ export const cardCount = s => Math.max(1, Math.min(10, Number(s && s.dailyCards)
 export function TodayCarousel({ state, openIdea, openCustom }) {
   const items = recentIdeas(cardCount(SETTINGS));
   const [a, setA] = useState(0);
+  const [sharing, setSharing] = useState(null);
   const touch = useRef(null);
   if (!items.length) return null;
   const n = items.length;
   const go = i => setA(Math.max(0, Math.min(n - 1, i)));
   const open = it => it.kind === "custom" ? openCustom(it.idea) : openIdea(it.idea.bookId, it.idea.n - 1);
   const cur = items[a];
+  /* What a share sends: the idea's title, reference and first sentence, and a
+     link that opens this idea in the app (or the home page for your own posts). */
+  const shareData = it => {
+    const base = (SITE_URL || location.origin).replace(/\/$/, "");
+    const url = it.kind === "idea" ? base + "/#read-" + it.idea.bookId + "/" + it.idea.n : base + "/";
+    const line = firstSentence(it.idea.text || "");
+    return { title: it.idea.title, url, text: it.idea.title + (it.idea.ref ? " (" + it.idea.ref + ")" : "") + (line ? " — " + line : "") };
+  };
 
   return <section className="card daily tcar" aria-roledescription="carousel" aria-label="Today’s idea and recent ideas"
     onKeyDown={e => { if (e.key === "ArrowRight") { e.preventDefault(); go(a + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(a - 1); } }}>
@@ -43,17 +54,19 @@ export function TodayCarousel({ state, openIdea, openCustom }) {
         const done = it.kind === "idea" && state.completed[it.idea.id];
         return <div key={it.key + i} className={"tc-card" + (d === 0 ? " on" : "")} aria-hidden={d !== 0 ? "true" : undefined}
           style={{ "--x": s * OFFSET[ad], "--r": -s * Math.min(ad, 3) * 9 + "deg", "--s": SCALE[ad], zIndex: 20 - ad, opacity: Math.abs(d) > 4 ? 0 : 1, background: p.bg }}>
-          {it.image || (book && book.cover)
-            ? <img src={assetUrl(it.image || book.cover)} alt="" />
-            : <><span className="tc-sun" style={{ background: p.sun }} /><span className="tc-sun2" style={{ background: p.sun2 }} /></>}
-          <span className="tc-shade" />
-          <span className="tc-date">{runLabel(it)}</span>
-          {done && <span className="tc-done" title="Read"><Icon name="check" /></span>}
+          <div className={"tc-media" + (!it.image && book && book.cover ? " is-cover" : "")}>
+            {it.image ? <img src={assetUrl(it.image)} alt="" />
+              : book && book.cover ? <><img className="tc-blur" src={assetUrl(book.cover)} alt="" /><img className="tc-cov" src={assetUrl(book.cover)} alt="" /></>
+              : <><span className="tc-sun" style={{ background: p.sun }} /><span className="tc-sun2" style={{ background: p.sun2 }} /></>}
+            <span className="tc-date">{runLabel(it)}</span>
+            {done && <span className="tc-done" title="Read"><Icon name="check" /></span>}
+            {d === 0 && <button className="tc-share" onClick={() => { const sd = shareData(it); share(sd, () => setSharing(sd)); }} aria-label={"Share " + it.idea.title}><Icon name="share" /></button>}
+          </div>
           <div className="tc-body">
             <span className="tc-book">{it.plan ? (it.plan.unitLabel || "Idea") + " " + it.idea.n + " · " + it.plan.title : book ? book.title : "Future Tense"}</span>
             <b className="tc-title">{it.idea.title}</b>
             {it.idea.ref && <span className="tc-ref">{it.idea.ref}</span>}
-            <p className="tc-text">{firstSentence(it.idea.text || "")}</p>
+            <p className="tc-text">{firstSentence(plainText(it.idea.text || ""))}</p>
             {d === 0 && <button className="tc-read" onClick={() => open(it)}>{done ? "Read again" : a === 0 ? "Read today’s idea" : "Read this idea"}<Icon name="right" /></button>}
           </div>
           {d !== 0 && Math.abs(d) <= 4 && <button className="tc-hit" tabIndex={-1} onClick={() => go(i)} aria-label={"Show " + it.idea.title} />}
@@ -66,5 +79,6 @@ export function TodayCarousel({ state, openIdea, openCustom }) {
         onClick={() => go(i)} aria-label={runLabel(it) + ": " + it.idea.title} />)}
     </div>
     <span className="sr-only" aria-live="polite">{runLabel(cur)}: {cur.idea.title}</span>
+    {sharing && <ShareSheet {...sharing} onClose={() => setSharing(null)} />}
   </section>;
 }

@@ -3,6 +3,8 @@ import { PUBLISHER, TAGLINE, SITE_URL, CATEGORIES, BOOKS, ALL_IDEAS, ideaById, b
 import { BookNow } from "./site/BookNow";
 import { href, bookPath } from "../lib/links";
 import { Icon, Brand, BookCover, ProgressBar, Sheet, bookStats, VIEWS } from "./ui";
+import { Rich } from "./site/Markdown";
+
 
 export function Library({ state, openBook }) {
   const [cat, setCat] = useState("All");
@@ -47,7 +49,7 @@ export function BookSheet({ book, state, onClose, openIdea }) {
         <h2 style={{ fontSize: 26 }}>{book.title}</h2>
         <p className="muted" style={{ margin: "4px 0 10px" }}>{book.subtitle}{book.author ? " by " + book.author : ""}</p>
         {book.sample && <span className="sample">Sample content</span>}
-        <p style={{ fontFamily: "var(--serif)" }}>{book.blurb}</p>
+        <div style={{ fontFamily: "var(--serif)", margin: "0 0 1em" }}><Rich source={book.blurb} /></div>
         {book.status === "available" && <>
           <ProgressBar value={s.pct} />
           <p className="small muted">{s.done} of {s.total} ideas complete</p>

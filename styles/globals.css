@@ -898,3 +898,39 @@ body:has(.orderbar) .view-site{opacity:0;pointer-events:none}
 .menu-links a:hover,.menu-links a:focus-visible{background:var(--field)}
 .menu-links svg{width:22px;height:22px;color:var(--accent)}
 @media (min-width:900px){.menu-btn{display:none}}
+
+/* Rich text from the admin (idea text, questions, prayers, page text) */
+.rt > :first-child{margin-top:0}
+.rt > :last-child{margin-bottom:0}
+.rt p{margin:0 0 .7em}
+.rt ul,.rt ol{margin:.2em 0 .7em;padding-left:1.3em}
+.rt li{margin:.15em 0}
+.rt blockquote{margin:.4em 0 .8em;padding-left:14px;border-left:3px solid var(--orange);font-style:italic}
+.rt a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.phero .rt a,.pquote blockquote .rt a{color:inherit}
+.md-compact .md-ta{min-height:0;font-family:inherit;font-size:15px}
+
+/* Today's idea cards: 16:9 picture on top, text below, share button on the picture */
+.tcar{--cw:250px;--ch:calc(var(--cw) * .5625 + 172px)}
+@media(min-width:700px){.tcar{--cw:280px}}
+@media(min-width:900px){.tcar{--cw:270px}}
+@media(min-width:1200px){.tcar{--cw:300px}}
+.tc-stage{height:calc(var(--ch) + 22px)}
+@media(min-width:900px){.tcar .tc-stage{min-height:calc(var(--ch) + 22px)}}
+.tc-card{aspect-ratio:auto;height:var(--ch);margin-top:calc(var(--ch) / -2);display:flex;flex-direction:column}
+.tc-media{position:relative;aspect-ratio:16/9;flex:none;overflow:hidden;background:inherit}
+.tc-card .tc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tc-media.is-cover .tc-blur{filter:blur(14px) brightness(.55);transform:scale(1.25)}
+.tc-media.is-cover .tc-cov{object-fit:contain;padding:8px 0;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+.tc-card .tc-body{position:relative;left:auto;right:auto;bottom:auto;flex:1;padding:12px 14px 14px;min-height:0}
+.tc-card .tc-text{-webkit-line-clamp:2}
+.tc-share{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(20,6,3,.62);color:#FFF6E6;display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;backdrop-filter:blur(4px)}
+.tc-share svg{width:18px;height:18px}
+.tc-card.on:hover .tc-share,.tc-share:focus-visible{opacity:1;transform:none}
+.tc-share:hover{background:#B4561A}
+.tc-share:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+@media (hover:none){.tc-share{opacity:1;transform:none}}
+.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.share-opt{display:flex;align-items:center;justify-content:center;padding:14px 10px;border-radius:14px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.share-opt:hover{border-color:var(--orange)}
+.pintro .rt ul,.pintro .rt ol,.pclose .rt ul,.pclose .rt ol,.phero.center .rt ul,.phero.center .rt ol{display:inline-block;text-align:left}

@@ -63,7 +63,7 @@ export function ImageField({ value, onChange, kind, folder, name, uploads, setUp
 }
 
 /* Markdown writing space with a formatting toolbar and live preview. */
-export function MarkdownEditor({ value, onChange, rows = 16, uploads, setUploads, toast, folder = "blog", name, placeholder }) {
+export function MarkdownEditor({ value, onChange, rows = 16, uploads, setUploads, toast, folder = "blog", name, placeholder, compact, disabled }) {
   const ta = useRef(null);
   const file = useRef(null);
   const [tab, setTab] = useState("write");
@@ -103,14 +103,18 @@ export function MarkdownEditor({ value, onChange, rows = 16, uploads, setUploads
       toast && toast("Image added. Replace “Describe this image” with alt text for SEO.");
     } catch (err) { toast && toast(err.message); }
   };
+  value = value || "";
   const words = plainText(value).split(" ").filter(Boolean).length;
-  const tools = [
+  const tools = compact ? [
+    ["B", "Bold", () => wrap("**")], ["I", "Italic", () => wrap("*")], ["🔗", "Link", link],
+    ["•", "Bulleted list", () => line("- ")], ["1.", "Numbered list", () => line("1. ")], ["❝", "Quote", () => line("> ")]
+  ] : [
     ["H2", "Heading", () => line("## ")], ["H3", "Subheading", () => line("### ")],
     ["B", "Bold", () => wrap("**")], ["I", "Italic", () => wrap("*")],
     ["🔗", "Link", link], ["•", "Bulleted list", () => line("- ")], ["1.", "Numbered list", () => line("1. ")],
     ["❝", "Quote", () => line("> ")], ["—", "Divider", () => insert("\n\n---\n\n")]
   ];
-  return <div className="md">
+  return <div className={"md" + (compact ? " md-compact" : "")}>
     <div className="md-bar">
       <div className="md-tabs">
         <button type="button" className={tab === "write" ? "on" : ""} onClick={() => setTab("write")}>Write</button>
@@ -124,9 +128,16 @@ export function MarkdownEditor({ value, onChange, rows = 16, uploads, setUploads
       <span className="md-count">{words} words</span>
     </div>
     {tab === "write"
-      ? <textarea ref={ta} className="ai md-ta" rows={rows} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} />
+      ? <textarea ref={ta} className="ai md-ta" rows={rows} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} disabled={disabled} />
       : <div className="md-preview">{value.trim() ? <Markdown source={value} /> : <p className="muted">Nothing to preview yet.</p>}</div>}
   </div>;
+}
+
+/* Rich text box for shorter writing (idea text, questions, prayers, page text):
+   bold, italic, links, lists and quotes, with a preview. Saved as Markdown and
+   shown formatted on the site. Names, titles and references stay plain fields. */
+export function RichText({ value, onChange, rows = 3, placeholder, disabled }) {
+  return <MarkdownEditor value={value} onChange={onChange} rows={rows} placeholder={placeholder} compact disabled={disabled} />;
 }
 
 export function Section({ title, children, aside }) {

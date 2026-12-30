@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef } from "react";
 import { Icon, BookCover } from "../ui";
-import { Field, Text, Area, Select, Lines, ImageField, MarkdownEditor, Section } from "./fields";
+import { Field, Text, Area, Select, Lines, ImageField, MarkdownEditor, Section, RichText } from "./fields";
 import { SeoPanel } from "./SeoPanel";
 import { can } from "../../lib/admin/roles";
 import { slugify, whatsappUrl, formatPrice, STATUSES, todayKey } from "../../lib/content";
@@ -225,7 +225,7 @@ function BookEditor({ ctx, id, onDone }) {
 
     <Section title="Description">
       <Field label="Short description" count={form.blurb} max={220} hint="One or two sentences for book cards and the library.">
-        <Area value={form.blurb} onChange={v => set("blurb", v)} rows={3} />
+        <RichText value={form.blurb} onChange={v => set("blurb", v)} rows={3} />
       </Field>
       <Field label="Full description" hint="Shown on the book page under “About this book”. Aim for 150+ words for SEO.">
         <MarkdownEditor value={form.description || ""} onChange={v => set("description", v)} rows={10} uploads={uploads} setUploads={setUploads} toast={toast} folder="books" name={slug}
@@ -264,10 +264,10 @@ function BookEditor({ ctx, id, onDone }) {
             <Field label="Greek word (optional)"><Text value={x.greek} onChange={v => setIdea(i, "greek", v)} /></Field>
             <Field label="Section name (optional)"><Text value={x.part} onChange={v => setIdea(i, "part", v)} /></Field>
           </div>
-          <Field label="Text" required count={x.text || ""} hint={(x.text || "").trim().split(/\s+/).filter(Boolean).length + " words · aim for 50–80"}><Area value={x.text} onChange={v => setIdea(i, "text", v)} rows={5} /></Field>
-          <Field label="Reflection question"><Area value={x.question} onChange={v => setIdea(i, "question", v)} rows={2} /></Field>
+          <Field label="Text" required count={x.text || ""} hint={(x.text || "").trim().split(/\s+/).filter(Boolean).length + " words · aim for 50–80"}><RichText value={x.text} onChange={v => setIdea(i, "text", v)} rows={5} /></Field>
+          <Field label="Reflection question"><RichText value={x.question} onChange={v => setIdea(i, "question", v)} rows={2} /></Field>
           <Field label="Apply (optional)" hint="One action per line."><Lines key={"p" + i} value={x.practice} onChange={v => setIdea(i, "practice", v)} /></Field>
-          <Field label="Prayer (optional)"><Area value={x.prayer} onChange={v => setIdea(i, "prayer", v)} rows={3} /></Field>
+          <Field label="Prayer (optional)"><RichText value={x.prayer} onChange={v => setIdea(i, "prayer", v)} rows={3} /></Field>
           <Field label="Extra journaling prompts (optional)" hint="One per line."><Lines key={"j" + i} value={x.prompts} onChange={v => setIdea(i, "prompts", v)} /></Field>
         </div>}
       </div>)}</div>

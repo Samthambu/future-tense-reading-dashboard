@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { PUBLISHER, TAGLINE, SITE_URL, CATEGORIES, BOOKS, ALL_IDEAS, ideaById, bookById, AVAILABLE } from "../data/books";
 import { Icon, Brand, BookCover, ProgressBar, Sheet, bookStats, VIEWS } from "./ui";
+import { plainText } from "./site/Markdown";
+
 
 export function Stash({ state, update, openIdea, toast }) {
   const [filter, setFilter] = useState("All");
@@ -52,7 +54,7 @@ export function Stash({ state, update, openIdea, toast }) {
       <div className="grow">
         <h3>{idea.title}</h3>
         <p className="small muted" style={{ margin: "2px 0 6px" }}>{bookById(idea.bookId).title} · {idea.ref}</p>
-        <p style={{ margin: 0, fontFamily: "var(--serif)", fontSize: 15 }}>{idea.text.slice(0, 120)}…</p>
+        <p style={{ margin: 0, fontFamily: "var(--serif)", fontSize: 15 }}>{plainText(idea.text).slice(0, 120)}…</p>
         <div className="row-actions">
           <button className="btn btn-ghost" style={{ padding: "7px 14px", fontSize: 14 }} onClick={() => openIdea(idea.bookId, idea.n - 1)}>Open</button>
           <select className="sel" value={meta.collection} onChange={e => move(idea.id, e.target.value)} aria-label="Move to collection">

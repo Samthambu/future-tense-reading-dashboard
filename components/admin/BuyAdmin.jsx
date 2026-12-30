@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef } from "react";
 import { Icon } from "../ui";
-import { Field, Text, Area, ImageField, Section } from "./fields";
+import { Field, Text, Area, ImageField, Section, RichText } from "./fields";
 import { href } from "../../lib/links";
 import { slugify } from "../../lib/content";
 import { assetUrl } from "../../data/books";
@@ -127,7 +127,7 @@ export function BuyAdmin({ ctx }) {
         <Field label="Headline"><Text value={form.title || ""} onChange={v => set("title", v)} /></Field>
         <Field label="Button text" hint="Used for both buttons on the page."><Text value={form.button || ""} onChange={v => set("button", v)} /></Field>
       </div>
-      <Field label="Text under the headline"><Area rows={2} value={form.text || ""} onChange={v => set("text", v)} /></Field>
+      <Field label="Text under the headline"><RichText rows={2} value={form.text || ""} onChange={v => set("text", v)} /></Field>
       <Field label="Order link" hint="Where the buttons go, e.g. your WhatsApp catalogue. Must start with https://">
         <Text value={form.url || ""} onChange={v => set("url", v.trim())} placeholder="https://wa.me/c/…" />
       </Field>

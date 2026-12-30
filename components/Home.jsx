@@ -7,7 +7,7 @@ import { href } from "../lib/links";
 import { todayKey } from "../lib/content";
 import { InstallCard } from "./Pwa";
 import { TodayCarousel } from "./TodayCarousel";
-import { Markdown, plainText } from "./site/Markdown";
+import { Markdown, Rich, plainText } from "./site/Markdown";
 import { ScriptureRef, VersePopup } from "./VersePopup";
 
 const firstSentence = t => { const p = plainText(t); return (p.match(/^.*?[.!?](?=\s+[A-Z“"]|$)/) || [p])[0]; };
@@ -91,7 +91,7 @@ export function Home({ state, go, openIdea, openBook }) {
       </div>
       <Markdown source={showDaily.text} />
       <ScriptureRef refText={showDaily.ref} onOpen={setVerse} />
-      {showDaily.question && <div className="question"><div className="q-l">Reflect</div><p>{showDaily.question}</p></div>}
+      {showDaily.question && <div className="question"><div className="q-l">Reflect</div><Rich source={showDaily.question} /></div>}
     </Sheet>}
     {verse && <VersePopup refText={verse} onClose={() => setVerse(null)} />}
 

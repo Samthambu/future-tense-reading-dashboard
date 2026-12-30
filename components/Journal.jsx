@@ -2,6 +2,8 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { PUBLISHER, TAGLINE, SITE_URL, CATEGORIES, BOOKS, ALL_IDEAS, ideaById, bookById, AVAILABLE } from "../data/books";
 import { Icon, Brand, BookCover, ProgressBar, Sheet, bookStats, VIEWS } from "./ui";
 import { LIMITS } from "../lib/storage";
+import { Rich, plainText } from "./site/Markdown";
+
 
 export function JournalEditor({ ideaId, state, update, onClose, toast }) {
   const idea = ideaById(ideaId);
@@ -24,7 +26,7 @@ export function JournalEditor({ ideaId, state, update, onClose, toast }) {
       </div>
       <button className="iconbtn" onClick={onClose} aria-label="Close"><Icon name="x" /></button>
     </div>
-    <div className="question"><div className="q-l">Reflect</div><p>{idea.question}</p></div>
+    <div className="question"><div className="q-l">Reflect</div><Rich source={idea.question} /></div>
     {idea.prompts && idea.prompts.length > 0 && <details className="fold"><summary>More journaling prompts</summary><ul>{idea.prompts.map((p, k) => <li key={k}>{p}</li>)}</ul></details>}
     <label className="fl" htmlFor="j-t">My thoughts</label>
     <textarea id="j-t" rows="4" maxLength={LIMITS.text} value={thought} onChange={e => setThought(e.target.value)} placeholder="What stood out to you? What did you notice in yourself?" />
@@ -69,7 +71,7 @@ export function Journal({ state, openJournal }) {
             <p className="small muted" style={{ margin: "2px 0 8px" }}>{fmt(j.at)}</p>
             {j.thought && <p style={{ margin: "0 0 6px", fontFamily: "var(--serif)" }}>{j.thought}</p>}
             {j.response && <p style={{ margin: 0 }} className="small"><b style={{ color: "var(--accent)" }}>I will: </b>{j.response}</p>}
-          </> : <p className="small muted" style={{ margin: "4px 0 0", fontStyle: "italic" }}>{i.question}</p>}
+          </> : <p className="small muted" style={{ margin: "4px 0 0", fontStyle: "italic" }}>{plainText(i.question)}</p>}
           <div className="row-actions">
             <button className="btn btn-ghost" style={{ padding: "7px 14px", fontSize: 14 }} onClick={() => openJournal(i.id)}><Icon name="pen" />{j ? "Edit" : "Write"}</button>
           </div>

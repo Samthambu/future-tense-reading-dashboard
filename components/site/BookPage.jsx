@@ -2,8 +2,9 @@ import { BOOKS, SETTINGS } from "../../data/books";
 import { href, bookPath, readPath } from "../../lib/links";
 import { BookCover, Icon } from "../ui";
 import { BookNow, BUY_BUTTONS_ON } from "./BookNow";
-import { Markdown } from "./Markdown";
 import { SiteLayout } from "./SiteLayout";
+import { Markdown, Rich, plainText } from "./Markdown";
+
 
 export function BookPage({ book }) {
   const more = BOOKS.filter(b => b.id !== book.id).slice(0, 6);
@@ -18,7 +19,7 @@ export function BookPage({ book }) {
           <h1>{book.title}</h1>
           {book.headline && <p className="bp-headline">{book.headline}</p>}
           <p className="muted">{[book.subtitle, book.author && "by " + book.author].filter(Boolean).join(" · ")}</p>
-          <p className="bp-blurb">{book.blurb}</p>
+          <Rich source={book.blurb} className="bp-blurb" />
           <div className="bp-actions">
             <BookNow book={book} />
             {canRead && <a className="btn btn-ghost" href={href(readPath(book.id))}><Icon name="book" />Start Reading</a>}
@@ -52,7 +53,7 @@ export function BooksIndex() {
         <a href={href(bookPath(b.id))} aria-label={b.title}><BookCover book={b} /></a>
         <div className="bc-body">
           <h3><a href={href(bookPath(b.id))}>{b.title}</a></h3>
-          {b.headline ? <p className="small">{b.headline}</p> : <p className="small muted">{b.blurb}</p>}
+          {b.headline ? <p className="small">{b.headline}</p> : <p className="small muted">{plainText(b.blurb)}</p>}
           <BookNow book={b} className="btn btn-primary btn-sm" />
         </div>
       </div>)}</div>

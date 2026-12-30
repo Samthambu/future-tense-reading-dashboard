@@ -16,10 +16,13 @@ import { FootLinks } from "./site/SiteLayout";
 export default function App() {
   const [state, update] = useReaderState();
   const initial = (location.hash || "").replace("#", "");
-  const readId = initial.startsWith("read-") && bookById(initial.slice(5)) && bookById(initial.slice(5)).ideas.length ? initial.slice(5) : null;
+  /* "#read-<book>" opens a book; "#read-<book>/<n>" opens its idea n (used by shared links). */
+  const [rBook, rN] = initial.startsWith("read-") ? initial.slice(5).split("/") : [];
+  const readId = rBook && bookById(rBook) && bookById(rBook).ideas.length ? rBook : null;
+  const readIdx = readId && rN ? Math.max(0, Math.min(bookById(readId).ideas.length - 1, (parseInt(rN, 10) || 1) - 1)) : null;
   const [view, setView] = useState(readId ? "explore" : VIEWS.some(v => v.id === initial) ? initial : "home");
   const [exBook, setExBook] = useState(readId || state.lastBook || AVAILABLE[0].id);
-  const [exIndex, setExIndex] = useState(state.position[readId || state.lastBook] || 0);
+  const [exIndex, setExIndex] = useState(readIdx ?? state.position[readId || state.lastBook] ?? 0);
   const [bookSheet, setBookSheet] = useState(null);
   const [journalId, setJournalId] = useState(null);
   const [searching, setSearching] = useState(false);
@@ -32,8 +35,9 @@ export default function App() {
   useEffect(() => {
     const h = () => {
       const v = location.hash.replace("#", "");
-      const b = v.startsWith("read-") && bookById(v.slice(5));
-      if (b && b.ideas.length) { setExBook(b.id); setExIndex(0); setView("explore"); }
+      const [bid, num] = v.startsWith("read-") ? v.slice(5).split("/") : [];
+      const b = bid && bookById(bid);
+      if (b && b.ideas.length) { setExBook(b.id); setExIndex(num ? Math.max(0, Math.min(b.ideas.length - 1, (parseInt(num, 10) || 1) - 1)) : 0); setView("explore"); }
       else if (VIEWS.some(x => x.id === v)) setView(v); else if (!v) setView("home");
     };
     window.addEventListener("hashchange", h);
