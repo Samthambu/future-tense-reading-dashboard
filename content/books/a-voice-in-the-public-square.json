@@ -20,7 +20,7 @@
     "sun2": "#FBE9C9"
   },
   "blurb": "Are you simply following public conversations, or are you contributing to them?\n\nDiscover ten practical ideas on how to use digital media to bring Christian perspectives into public life, contribute to the formation of public opinion and serve the common good.\n\nTake your faith where the conversations are happening.\n\nStart your reading journey today.\n\n\n",
-  "description": "Are you simply following public conversations, or are you contributing to them?\n\nThe digital world has become a public square where ideas are exchanged, narratives are constructed and opinions are formed. As Christians, we have something meaningful to contribute to these conversations.\n\nThese ten readings explore how we can use blogs, podcasts, social media and other digital platforms to bring Christian perspectives into public life. Discover how to communicate your faith in ways that are relevant, thoughtful and accessible to wider society.\n\nWho is this for?\n\nThis reading journey is for Christians who want to engage with contemporary issues, as well as students, professionals, Christian leaders, bloggers and content creators who wish to use digital media as an avenue for Christian witness.\n\nThree key takeaways\n\nUnderstand how public opinion is formed and recognise the power of narratives \n\nCommunicate Christian perspectives effectively through thoughtful, informed and creative digital content.\n\nEngage responsibly in public conversations, respecting differing viewpoints and contributing to the common good.\n\nTake your faith where the conversations are happening!",
+  "description": "Are you simply following public conversations, or are you contributing to them?\n\nThe digital world has become a public square where ideas are exchanged, narratives are constructed and opinions are formed. As Christians, we have something meaningful to contribute to these conversations.\n\nThese ten readings explore how we can use blogs, podcasts, social media and other digital platforms to bring Christian perspectives into public life. Discover how to communicate your faith in ways that are relevant, thoughtful and accessible to wider society.\n\n### Who is this for?\n\nThis reading journey is for Christians who want to engage with contemporary issues, as well as students, professionals, Christian leaders, bloggers and content creators who wish to use digital media as an avenue for Christian witness.\n\n### Three key takeaways\n\nUnderstand how public opinion is formed and recognise the power of narratives \n\nCommunicate Christian perspectives effectively through thoughtful, informed and creative digital content.\n\nEngage responsibly in public conversations, respecting differing viewpoints and contributing to the common good.\n\nTake your faith where the conversations are happening!",
   "seo": {
     "title": "",
     "description": "",
@@ -129,5 +129,15 @@
       "prayer": "Lord, help me use my voice in the service of others."
     }
   ],
-  "added": "2026-12-15"
+  "added": "2026-12-15",
+  "ads": [
+    {
+      "image": "/uploads/ads/a-voice-in-the-public-square-ad-1-my9w8ntk.jpg",
+      "url": ""
+    },
+    {
+      "image": "/uploads/ads/a-voice-in-the-public-square-ad-2-my9w8z1j.jpg",
+      "url": ""
+    }
+  ]
 }
