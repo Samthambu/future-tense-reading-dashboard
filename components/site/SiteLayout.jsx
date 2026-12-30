@@ -7,7 +7,7 @@ import { WhatsAppButton } from "../WhatsAppButton";
 
 /* Footer links, shared with the reading app's footer. */
 export function FootLinks() {
-  return <span className="footlinks"><a href={href("/books/")}>Books</a> · <a href={BLOG_URL} target="_blank" rel="noopener noreferrer">Blog</a> · <a href={href("/donate/")}>Donate</a> · <a href={href("/buy/")}>Buy</a></span>;
+  return <span className="footlinks"><a href={href("/books/")}>Library</a> · <a href={BLOG_URL} target="_blank" rel="noopener noreferrer">Blog</a> · <a href={href("/donate/")}>Donate</a> · <a href={href("/buy/")}>Buy</a></span>;
 }
 
 /* Same light/dark switch as the reading app, saved to the same place. */

@@ -55,7 +55,7 @@ export default function App() {
 
   /* Website pages: in the sidebar on desktop, and in the ☰ menu on phones. */
   const siteLinks = <>
-    <a href={href("/books/")}><Icon name="book" />Books</a>
+    <a href={href("/books/")}><Icon name="book" />Library</a>
     <a href={BLOG_URL} target="_blank" rel="noopener noreferrer"><Icon name="blog" />Blog</a>
     <a href={href("/about/")}><Icon name="user" />About Me</a>
     <a href={href("/donate/")}><Icon name="heart" />Donate</a>
