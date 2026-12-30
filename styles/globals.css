@@ -936,3 +936,19 @@ body:has(.orderbar) .view-site{opacity:0;pointer-events:none}
 .pintro .rt ul,.pintro .rt ol,.pclose .rt ul,.pclose .rt ol,.phero.center .rt ul,.phero.center .rt ol{display:inline-block;text-align:left}
 .fold .fold-body{margin:10px 0 2px}
 .fold ul.fold-body{padding-left:20px}
+
+/* Admin → Books → Ads */
+.adsadmin{margin-top:22px;padding-top:16px;border-top:1px dashed var(--line)}
+.adsadmin h3{margin:0 0 4px;font-size:17px}
+.adrow{display:flex;gap:14px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:14px;margin-top:10px;background:var(--field)}
+.adrow-img{width:180px;flex:none}
+.adrow-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+@media(max-width:620px){.adrow{flex-wrap:wrap}.adrow-img{width:100%}}
+
+/* Reader: ad between ideas */
+.adcard{text-align:center;padding:18px}
+.ad-label{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.ad-media{position:relative;border-radius:16px;overflow:hidden;background:var(--field)}
+.ad-media img{display:block;width:100%;max-height:70vh;object-fit:contain}
+.ad-media .ad-share{opacity:1;transform:none}
+.ad-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}

@@ -79,3 +79,50 @@ writeFileSync("public/manifest.webmanifest", JSON.stringify({
 }, null, 2));
 writeFileSync("public/sw.js", readFileSync("scripts/sw.template.js", "utf8").replace("__VERSION__", Date.now().toString(36)));
 console.log("content: " + C.books.length + " books, " + C.posts.length + " posts");
+
+/* Share pages: small pages that social apps read for the link preview
+   (title, text and picture), which then send the visitor on into the app.
+   /share/<book>/<n>/   an idea      (picture: idea image, else book cover)
+   /share/day/<date>/   a Today's idea day (day image, else idea image, else cover)
+   /share/ad/<book>/<i>/ an ad in a book (its image; goes to its link)       */
+import { mkdirSync, rmSync } from "node:fs";
+{
+  rmSync("public/share", { recursive: true, force: true });
+  const H = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const abs = p => !p ? "" : /^https?:/i.test(p) ? p : base + encodeURI(p);
+  const plainText = src => String(src || "").replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[#>*_`]/g, "").replace(/^\s*[-\d.)]+\s+/gm, "").replace(/\s+/g, " ").trim();
+  const first = t => { const p = plainText(t); return (p.match(/^.*?[.!?](?=\s|$)/) || [p])[0].slice(0, 200); };
+  const site = C.settings.siteName || "Future Tense";
+  const fallbackImg = (C.settings.seo && C.settings.seo.image) || "/icons/icon-512.png";
+  let n = 0;
+  const page = (path, { title, text, image, to }) => {
+    const url = base + path, img = abs(image || fallbackImg), dest = /^https?:/i.test(to) ? to : base + to;
+    mkdirSync("public" + path, { recursive: true });
+    writeFileSync("public" + path + "index.html", `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>${H(title)} | ${H(site)}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="${H(text)}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="${H(site)}">
+<meta property="og:title" content="${H(title)}"><meta property="og:description" content="${H(text)}">
+<meta property="og:url" content="${H(url)}"><meta property="og:image" content="${H(img)}"><meta property="og:image:alt" content="${H(title)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${H(title)}"><meta name="twitter:description" content="${H(text)}"><meta name="twitter:image" content="${H(img)}">
+<meta name="robots" content="noindex,follow"><link rel="canonical" href="${H(dest)}">
+<meta http-equiv="refresh" content="0;url=${H(dest)}">
+</head><body style="font-family:system-ui,sans-serif;padding:40px;text-align:center"><p><a href="${H(dest)}">Open ${H(title)} on ${H(site)}</a></p></body></html>`);
+    n++;
+  };
+  const books = C.books.filter(b => b.status !== "draft");
+  for (const b of books) {
+    b.ideas.forEach(i => page(`/share/${b.id}/${i.n}/`, { title: i.title, text: first(i.text) || b.title, image: i.image || b.cover, to: `/#read-${b.id}/${i.n}` }));
+    (b.ads || []).forEach((a, k) => a && a.image && page(`/share/ad/${b.id}/${k + 1}/`, { title: a.title || b.title, text: C.settings.tagline || site, image: a.image, to: a.url || `/#read-${b.id}` }));
+  }
+  for (const [date, e] of Object.entries(C.daily || {})) {
+    if (!e) continue;
+    if (e.type === "custom" && e.title) page(`/share/day/${date}/`, { title: e.title, text: first(e.text), image: e.image, to: "/" });
+    else if (e.type === "idea") {
+      const [bid, num] = String(e.ideaId || "").split(":"); const b = books.find(x => x.id === bid); const i = b && b.ideas[+num - 1];
+      if (i) page(`/share/day/${date}/`, { title: i.title, text: first(i.text) || b.title, image: e.image || i.image || b.cover, to: `/#read-${b.id}/${i.n}` });
+    }
+  }
+  console.log("Share pages: " + n);
+}

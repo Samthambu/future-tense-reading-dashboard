@@ -11,3 +11,4 @@ public/robots.txt
 public/sw.js
 public/manifest.webmanifest
 data/verses.generated.json
+public/share/

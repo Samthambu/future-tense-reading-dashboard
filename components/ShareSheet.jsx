@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Icon, Sheet } from "./ui";
 import { track } from "../lib/track";
+import { SITE_URL } from "../data/books";
 
 /* Share something on any app. Phones (and some browsers) open the device's own
    share menu, which lists every installed app; elsewhere a sheet offers the
@@ -14,6 +15,9 @@ const TARGETS = [
   ["Telegram", (t, u) => "https://t.me/share/url?url=" + enc(u) + "&text=" + enc(t)],
   ["Email", (t, u, title) => "mailto:?subject=" + enc(title) + "&body=" + enc(t + "\n\n" + u)],
 ];
+
+/* Full address of a share page (falls back to this site's address). */
+export const shareUrl = path => (SITE_URL || location.origin).replace(/\/$/, "") + path;
 
 export async function share({ title, text, url }, openSheet) {
   track("share", { content: title });

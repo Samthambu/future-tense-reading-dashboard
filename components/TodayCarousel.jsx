@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import { bookById, assetUrl, SETTINGS, SITE_URL } from "../data/books";
 import { ShareSheet, share } from "./ShareSheet";
 import { recentIdeas, runLabel } from "../lib/daily";
+import { todayKey } from "../lib/content";
 import { plainText } from "./site/Markdown";
 import { Icon } from "./ui";
 
@@ -30,7 +31,9 @@ export function TodayCarousel({ state, openIdea, openCustom }) {
      link that opens this idea in the app (or the home page for your own posts). */
   const shareData = it => {
     const base = (SITE_URL || location.origin).replace(/\/$/, "");
-    const url = it.kind === "idea" ? base + "/#read-" + it.idea.bookId + "/" + it.idea.n : base + "/";
+    /* Share pages carry the preview picture: the day's own page when that day was
+       set in Today's idea, otherwise the idea's page. */
+    const url = it.source === "scheduled" ? base + "/share/day/" + todayKey(it.end) + "/" : it.kind === "idea" ? base + "/share/" + it.idea.bookId + "/" + it.idea.n + "/" : base + "/";
     const line = firstSentence(it.idea.text || "");
     return { title: it.idea.title, url, text: it.idea.title + (it.idea.ref ? " (" + it.idea.ref + ")" : "") + (line ? " — " + line : "") };
   };

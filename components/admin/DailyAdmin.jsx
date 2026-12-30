@@ -150,14 +150,14 @@ export function DailyAdmin({ ctx }) {
               : <p className="muted small">{ideaTitle(entry.ideaId)}</p>; })()}</Field>
             <Field label="Idea image (optional)" hint={entry.type === "idea" ? "A 16:9 creative for this idea, e.g. 1600 × 900. Shown on the Today’s idea card. Without one, the idea’s own image from Books is used, or else the book cover." : "A 16:9 creative for this idea, e.g. 1600 × 900. Shown on the Today’s idea card; without one the card uses the brand colours."}>
               <ImageField fallback={entry.type === "idea" ? (() => { const b = content.books.find(x => x.id === (entry.ideaId || "").split(":")[0]) || {}; const it = (b.ideas || []).find(x => x.id === entry.ideaId) || {}; return it.image || b.cover || ""; })() : ""}
-                fallbackLabel={entry.type === "idea" ? "Used now" : ""} value={entry.image || ""} onChange={v => setD("image", v)} kind="cover" folder="daily" name={"idea-" + sel} uploads={uploads} setUploads={setUploads} toast={toast} aspect="16/9" />
+                fallbackLabel={entry.type === "idea" ? "Used now" : ""} value={entry.image || ""} onChange={v => setD("image", v)} kind="share" folder="daily" name={"idea-" + sel} uploads={uploads} setUploads={setUploads} toast={toast} aspect="16/9" />
             </Field>
           </> : <>
             <Field label="Title" required><Text value={entry.title} onChange={v => setD("title", v)} /></Field>
             <Field label="Bible reference"><Text value={entry.ref} onChange={v => setD("ref", v)} /></Field>
             <Field label="Idea image (optional)" hint={entry.type === "idea" ? "A 16:9 creative for this idea, e.g. 1600 × 900. Shown on the Today’s idea card. Without one, the idea’s own image from Books is used, or else the book cover." : "A 16:9 creative for this idea, e.g. 1600 × 900. Shown on the Today’s idea card; without one the card uses the brand colours."}>
               <ImageField fallback={entry.type === "idea" ? (() => { const b = content.books.find(x => x.id === (entry.ideaId || "").split(":")[0]) || {}; const it = (b.ideas || []).find(x => x.id === entry.ideaId) || {}; return it.image || b.cover || ""; })() : ""}
-                fallbackLabel={entry.type === "idea" ? "Used now" : ""} value={entry.image || ""} onChange={v => setD("image", v)} kind="cover" folder="daily" name={"idea-" + sel} uploads={uploads} setUploads={setUploads} toast={toast} aspect="16/9" />
+                fallbackLabel={entry.type === "idea" ? "Used now" : ""} value={entry.image || ""} onChange={v => setD("image", v)} kind="share" folder="daily" name={"idea-" + sel} uploads={uploads} setUploads={setUploads} toast={toast} aspect="16/9" />
             </Field>
             <Field label="Text" required hint="The first sentence shows on the home card; the full text opens when readers tap it.">
               <MarkdownEditor value={entry.text || ""} onChange={v => setD("text", v)} rows={9} uploads={uploads} setUploads={setUploads} toast={toast} folder="daily" name={"idea-" + sel} placeholder={"Start with one clear sentence. It shows on the home card.\n\nThen go deeper. Use **bold**, lists, quotes or a ## subheading."} />

@@ -141,6 +141,10 @@ function BookEditor({ ctx, id, onDone }) {
 
   const problems = [];
   if (!form.title.trim()) problems.push("Add a title.");
+  (form.ads || []).forEach((ad, k) => {
+    if (!ad.image) problems.push("Ad " + (k + 1) + " needs an image (or remove it).");
+    if (ad.url && !/^https:\/\//i.test(ad.url)) problems.push("Ad " + (k + 1) + "’s link must start with https://");
+  });
   if (!id && !/^[a-z0-9][a-z0-9-]*$/.test(slug)) problems.push("Add a page address using lowercase letters, numbers and hyphens.");
   if (!id && content.books.some(b => b.id === slug)) problems.push("Another book already uses the address /books/" + slug + "/.");
   if (!form.category) problems.push("Choose a category.");
@@ -241,7 +245,7 @@ function BookEditor({ ctx, id, onDone }) {
       <div className="anote">{wa ? <><b>Book now opens:</b> <a href={wa} target="_blank" rel="noopener noreferrer" className="wrap">{wa}</a></> : "Add a WhatsApp link in Settings to show the Book now button."}</div>
     </Section>
 
-    <Section title={"Reading ideas (" + ideas.length + ")"} aside={<button className="abtn" onClick={() => { set("ideas", [...ideas, blankIdea()]); setOpen(ideas.length); }}><Icon name="plus" />Add idea</button>}>
+    <Section title={"Reading ideas (" + ideas.length + ")"} aside={<div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><button className="abtn" onClick={() => set("ads", [...(form.ads || []), { image: "", url: "" }])}><Icon name="plus" />Add Ad</button><button className="abtn" onClick={() => { set("ideas", [...ideas, blankIdea()]); setOpen(ideas.length); }}><Icon name="plus" />Add idea</button></div>}>
       <Field label="Name for each reading" hint="e.g. “Day” for a daily plan. Leave empty for “Idea”.">
         <Text value={form.unitLabel} onChange={v => set("unitLabel", v)} placeholder="Idea" style={{ maxWidth: 220 }} />
       </Field>
@@ -265,7 +269,7 @@ function BookEditor({ ctx, id, onDone }) {
             <Field label="Section name (optional)"><Text value={x.part} onChange={v => setIdea(i, "part", v)} /></Field>
           </div>
           <Field label="Idea image (optional)" hint="A 16:9 creative for this idea, e.g. 1600 × 900. Shown on the home page’s Today’s idea card when this idea is posted; without one the book cover is used.">
-            <ImageField value={x.image || ""} onChange={v => setIdea(i, "image", v)} kind="cover" folder="ideas" name={slug + "-" + (i + 1)} uploads={uploads} setUploads={setUploads} toast={toast} aspect="16/9" fallback={form.cover || ""} fallbackLabel="Book cover (used now)" />
+            <ImageField value={x.image || ""} onChange={v => setIdea(i, "image", v)} kind="share" folder="ideas" name={slug + "-" + (i + 1)} uploads={uploads} setUploads={setUploads} toast={toast} aspect="16/9" fallback={form.cover || ""} fallbackLabel="Book cover (used now)" />
           </Field>
           <Field label="Text" required count={x.text || ""} hint={(x.text || "").trim().split(/\s+/).filter(Boolean).length + " words · aim for 50–80"}><RichText value={x.text} onChange={v => setIdea(i, "text", v)} rows={5} /></Field>
           <Field label="Reflection question"><RichText value={x.question} onChange={v => setIdea(i, "question", v)} rows={2} /></Field>
@@ -274,6 +278,26 @@ function BookEditor({ ctx, id, onDone }) {
           <Field label="Extra journaling prompts (optional)" hint="One per line."><Lines key={"j" + i} value={x.prompts} onChange={v => setIdea(i, "prompts", v)} /></Field>
         </div>}
       </div>)}</div>
+
+      {/* Ads: shown to readers after every 5 ideas, in this order (then repeating). */}
+      <div className="adsadmin">
+        <h3>Ads in this book</h3>
+        <p className="af-hint">Readers see an ad after ideas 5, 10, 15… Ad 1 shows first, then Ad 2 and so on, starting again when they run out. Readers can tap it (if it has a link) and share it. {ideas.length <= 5 ? "This book has 5 ideas or fewer, so ads won’t show until it has more." : ""}</p>
+        {(form.ads || []).length === 0 && <p className="muted small">No ads yet. Use “Add Ad” above.</p>}
+        {(form.ads || []).map((ad, k) => <div key={k} className="adrow">
+          <span className="idea-n">Ad {k + 1}</span>
+          <div className="adrow-img"><ImageField value={ad.image || ""} onChange={v => set("ads", form.ads.map((x, j) => j === k ? { ...x, image: v } : x))} kind="share" folder="ads" name={slug + "-ad-" + (k + 1)} uploads={uploads} setUploads={setUploads} toast={toast} aspect="auto" /></div>
+          <div className="adrow-main">
+            <Field label="Link (optional)" hint="Where the ad goes when tapped. Must start with https://"><Text value={ad.url || ""} onChange={v => set("ads", form.ads.map((x, j) => j === k ? { ...x, url: v.trim() } : x))} placeholder="https://…" /></Field>
+            {ad.url && !/^https:\/\//i.test(ad.url) && <div className="anote warn">This link must start with https://</div>}
+            <div style={{ display: "flex", gap: 6 }}>
+              <button className="iconbtn sm" onClick={() => { const a = [...form.ads]; [a[k - 1], a[k]] = [a[k], a[k - 1]]; set("ads", a); }} disabled={k === 0} aria-label="Move up"><Icon name="up" /></button>
+              <button className="iconbtn sm" onClick={() => { const a = [...form.ads]; [a[k + 1], a[k]] = [a[k], a[k + 1]]; set("ads", a); }} disabled={k === form.ads.length - 1} aria-label="Move down"><Icon name="down" /></button>
+              <button className="abtn ghost sm" onClick={() => set("ads", form.ads.filter((_, j) => j !== k))}><Icon name="trash" />Remove ad</button>
+            </div>
+          </div>
+        </div>)}
+      </div>
     </Section>
 
     <Section title="SEO">
