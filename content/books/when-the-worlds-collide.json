@@ -130,5 +130,14 @@
     }
   ],
   "added": "2026-12-30",
-  "ads": []
+  "ads": [
+    {
+      "image": "/uploads/ads/when-the-worlds-collide-ad-1-my9ysoee.jpg",
+      "url": ""
+    },
+    {
+      "image": "/uploads/ads/when-the-worlds-collide-ad-2-my9yt26o.jpg",
+      "url": ""
+    }
+  ]
 }
