@@ -4,7 +4,6 @@ import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { assemble } from "../lib/content.js";
 import { parseRef, refKey } from "../lib/scripture.js";
-import { createRequire } from "node:module";
 
 const files = {};
 function walk(dir) {
@@ -21,22 +20,24 @@ walk("content");
 writeFileSync("data/content.generated.json", JSON.stringify({ files }));
 
 /* Verse text for the scripture pop-up: every reference used in the books and
-   Today's idea, looked up in the King James Version (public domain). */
+   Today's idea, looked up in the World English Bible (public domain).
+   vendor/bible-webbe.json is the WEB British Edition ("the LORD"), from
+   github.com/seven1m/open-bibles (eng-gb-webbe.usfx.xml), one entry per verse. */
 {
-  let kjv = null;
-  try { kjv = createRequire(import.meta.url)("kjv/json/verses-1769.json"); } catch (e) { console.warn("Bible text not installed (npm i): verse pop-ups will link online only."); }
+  let bible = null;
+  try { bible = JSON.parse(readFileSync("vendor/bible-webbe.json", "utf8")); } catch (e) { console.warn("Bible text missing (vendor/bible-webbe.json): verse pop-ups will link online only."); }
   const refs = new Set();
   for (const [p, d] of Object.entries(files)) {
     if (/^content\/books\//.test(p)) for (const i of d.ideas || []) if (i.ref) refs.add(refKey(i.ref));
     if (p === "content/daily.json") for (const e of Object.values(d || {})) if (e && e.ref) refs.add(refKey(e.ref));
   }
-  const clean = t => String(t).replace(/#\s*/g, "").replace(/\s+/g, " ").trim();
+  const clean = t => String(t).replace(/\s+/g, " ").trim();
   const verses = {};
   let missing = 0;
   for (const r of refs) {
     const passages = parseRef(r).map(ps => {
       const list = [];
-      for (let v = ps.from; v <= ps.to; v++) { const t = kjv && kjv[ps.book + " " + ps.chapter + ":" + v]; if (t) list.push([v, clean(t)]); }
+      for (let v = ps.from; v <= ps.to; v++) { const t = bible && bible[ps.book + " " + ps.chapter + ":" + v]; if (t) list.push([v, clean(t)]); }
       return { ...ps, verses: list };
     }).filter(ps => ps.verses.length);
     if (passages.length) verses[r] = passages; else missing++;

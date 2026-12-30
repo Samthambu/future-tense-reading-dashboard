@@ -2,8 +2,8 @@ import { Icon, Sheet } from "./ui";
 import VERSES from "../data/verses.generated.json";
 import { BIBLE_VERSION, parseRef, refKey, onlineUrl } from "../lib/scripture";
 
-/* KJV marks words added by the translators with [brackets]; show them in italics. */
-const Verse = ({ t }) => String(t).split(/(\[[^\]]*\])/).map((s, i) => s.startsWith("[") ? <i key={i}>{s.slice(1, -1)}</i> : s);
+/* Plain verse text (World English Bible). */
+const Verse = ({ t }) => String(t);
 
 /* The scripture reference under an idea. Tapping it opens the verse(s). */
 export function ScriptureRef({ refText, onOpen }) {
