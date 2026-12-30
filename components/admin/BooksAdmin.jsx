@@ -264,6 +264,9 @@ function BookEditor({ ctx, id, onDone }) {
             <Field label="Greek word (optional)"><Text value={x.greek} onChange={v => setIdea(i, "greek", v)} /></Field>
             <Field label="Section name (optional)"><Text value={x.part} onChange={v => setIdea(i, "part", v)} /></Field>
           </div>
+          <Field label="Idea image (optional)" hint="A 16:9 creative for this idea, e.g. 1600 × 900. Shown on the home page’s Today’s idea card when this idea is posted; without one the book cover is used.">
+            <ImageField value={x.image || ""} onChange={v => setIdea(i, "image", v)} kind="cover" folder="ideas" name={slug + "-" + (i + 1)} uploads={uploads} setUploads={setUploads} toast={toast} aspect="16/9" fallback={form.cover || ""} fallbackLabel="Book cover (used now)" />
+          </Field>
           <Field label="Text" required count={x.text || ""} hint={(x.text || "").trim().split(/\s+/).filter(Boolean).length + " words · aim for 50–80"}><RichText value={x.text} onChange={v => setIdea(i, "text", v)} rows={5} /></Field>
           <Field label="Reflection question"><RichText value={x.question} onChange={v => setIdea(i, "question", v)} rows={2} /></Field>
           <Field label="Apply (optional)" hint="One action per line."><Lines key={"p" + i} value={x.practice} onChange={v => setIdea(i, "practice", v)} /></Field>

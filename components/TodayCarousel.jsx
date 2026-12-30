@@ -52,10 +52,12 @@ export function TodayCarousel({ state, openIdea, openCustom }) {
         const book = it.idea.bookId ? bookById(it.idea.bookId) : null;
         const p = (book && book.palette) || { bg: "#4A120B", fg: "#F5A536", sun: "#DA7028", sun2: "#FBE9C9" };
         const done = it.kind === "idea" && state.completed[it.idea.id];
+        const pic = it.image || (it.kind === "idea" && it.idea.image) || "";
         return <div key={it.key + i} className={"tc-card" + (d === 0 ? " on" : "")} aria-hidden={d !== 0 ? "true" : undefined}
           style={{ "--x": s * OFFSET[ad], "--r": -s * Math.min(ad, 3) * 9 + "deg", "--s": SCALE[ad], zIndex: 20 - ad, opacity: Math.abs(d) > 4 ? 0 : 1, background: p.bg }}>
-          <div className={"tc-media" + (!it.image && book && book.cover ? " is-cover" : "")}>
-            {it.image ? <img src={assetUrl(it.image)} alt="" />
+          {/* Picture: the day's own image, else the idea's image (Books), else the book cover. */}
+          <div className={"tc-media" + (!pic && book && book.cover ? " is-cover" : "")}>
+            {pic ? <img src={assetUrl(pic)} alt="" />
               : book && book.cover ? <><img className="tc-blur" src={assetUrl(book.cover)} alt="" /><img className="tc-cov" src={assetUrl(book.cover)} alt="" /></>
               : <><span className="tc-sun" style={{ background: p.sun }} /><span className="tc-sun2" style={{ background: p.sun2 }} /></>}
             <span className="tc-date">{runLabel(it)}</span>
