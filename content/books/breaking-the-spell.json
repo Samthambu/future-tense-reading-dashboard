@@ -139,5 +139,15 @@
       "image": "/uploads/ideas/breaking-the-spell-10-my9unsap.jpg"
     }
   ],
-  "added": "2026-12-21"
+  "added": "2026-12-21",
+  "ads": [
+    {
+      "image": "/uploads/ads/breaking-the-spell-ad-1-my9w6szq.jpg",
+      "url": ""
+    },
+    {
+      "image": "/uploads/ads/breaking-the-spell-ad-2-my9w76lj.jpg",
+      "url": ""
+    }
+  ]
 }
