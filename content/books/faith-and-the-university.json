@@ -5,7 +5,7 @@
   "author": "Samuel Thambusamy",
   "category": "Faith & Culture",
   "price": 0,
-  "status": "draft",
+  "status": "available",
   "featured": false,
   "sample": false,
   "order": 18,
@@ -31,7 +31,7 @@
     {
       "title": "Thinking is a Christian calling",
       "ref": "Matthew 22:37",
-      "text": "What does it look like to love God with the way you think?\n\nLoving God with our minds involves more than acquiring biblical knowledge. It includes \n\nasking meaningful questions, \nexamining assumptions, \npursuing truth \nand developing a deeper understanding of the world. \n\nIntellectual work, undertaken with humility and integrity, can be an expression of Christian discipleship.\n",
+      "text": "*What does it look like to love God with the way you think?*\n\nLoving God with our minds involves more than acquiring biblical knowledge. It includes \n\nasking meaningful questions, \nexamining assumptions, \npursuing truth \nand developing a deeper understanding of the world. \n\nIntellectual work, undertaken with humility and integrity, can be an expression of Christian discipleship.\n",
       "question": " Do I see intellectual work as part of my Christian calling?",
       "practice": [
         "Identify one way your academic work can become an expression of your love for God."
@@ -41,7 +41,7 @@
     {
       "title": "Discovery is an act of stewardship",
       "ref": "Genesis 2:19–20",
-      "text": "God has entrusted us with a world rich in possibilities waiting to be explored. Every scientific discovery and scholarly investigation can deepen our understanding of creation and human experience. Research is one way of exercising responsible stewardship of our intellectual abilities.",
+      "text": "*What could you discover by looking a little closer at God's world? *\n\nGod has entrusted us with a world rich in possibilities waiting to be explored. Every scientific discovery and scholarly investigation can deepen our understanding of creation and human experience. \n\nResearch is one way of exercising responsible stewardship of our intellectual abilities.",
       "question": "How does my research contribute to a better understanding of God's world?",
       "practice": [
         "Reflect on the wider significance of your current area of research."
@@ -51,7 +51,7 @@
     {
       "title": "Faith can enrich scholarship",
       "ref": " Romans 12:2",
-      "text": "Christian faith can shape the questions we ask, the assumptions we examine and the purposes for which we pursue knowledge. Our theological convictions can open up new avenues of intellectual enquiry without compromising academic rigour or intellectual honesty.",
+      "text": "*What questions does your faith prompt you to ask in your field?*\n\nChristian faith can shape the questions we ask, the assumptions we examine and the purposes for which we pursue knowledge. \n\nOur theological convictions can open up new avenues of intellectual enquiry without compromising academic rigour or intellectual honesty.",
       "question": "How does my Christian faith inform my academic thinking?",
       "practice": [
         "Identify a research question that emerges from your Christian understanding of life."
@@ -61,7 +61,7 @@
     {
       "title": "Ideas can transform culture",
       "ref": "Acts 17:22–28",
-      "text": "Ideas influence how societies understand identity, relationships, justice, progress and human dignity. Scholars in literature, history, philosophy, sociology and the arts have opportunities to shape these conversations. Christian scholars can offer perspectives that challenge destructive assumptions and inspire healthier ways of living.\n",
+      "text": "*What idea about success or human worth have you absorbed without realising it?*\n\nIdeas influence how societies understand identity, relationships, justice, progress and human dignity. Scholars in literature, history, philosophy, sociology and the arts have opportunities to shape these conversations. \n\nChristian scholars can offer perspectives that challenge destructive assumptions and inspire healthier ways of living.\n",
       "question": "What prevailing cultural assumptions could my scholarship help people reconsider?",
       "practice": [
         "Contribute an informed Christian perspective to a contemporary cultural conversation."
@@ -71,7 +71,7 @@
     {
       "title": "Innovation can serve humanity",
       "ref": "Mark 12:31",
-      "text": "Scientific and technological innovations can improve healthcare, strengthen agriculture, protect the environment and enhance people's quality of life. Christian researchers can express love for their neighbours by developing solutions to problems that affect everyday life, particularly those of vulnerable communities.",
+      "text": "*Whose everyday problems could your next innovation help solve?*\n\nScientific and technological innovations can improve healthcare, strengthen agriculture, protect the environment and enhance people's quality of life. \n\nChristian researchers can express love for their neighbours by developing solutions to problems that affect everyday life, particularly those of vulnerable communities.",
       "question": "Whose life could become better because of my research?",
       "practice": [
         "Explore how your academic expertise could address a practical human need."
@@ -81,7 +81,7 @@
     {
       "title": "Expertise can advance the common good",
       "ref": "Jeremiah 29:7",
-      "text": "Christian scholars can contribute to public policy, governance, economics and social development. Their research can help institutions make informed decisions and develop policies that promote justice and human dignity. Serving God includes working towards the welfare of the wider society.",
+      "text": "*What public decision could be better informed by what you know?*\n\nChristian scholars can contribute to public policy, governance, economics and social development. Their research can help institutions make informed decisions and develop policies that promote justice and human dignity. \n\nServing God includes working towards the welfare of the wider society.",
       "question": "How can my specialised knowledge contribute to the welfare of my community or nation?",
       "practice": [
         "Identify a public policy issue to which your academic expertise could contribute."
@@ -91,7 +91,7 @@
     {
       "title": "Knowledge needs wisdom",
       "ref": "James 3:17",
-      "text": "Scientific progress continually expands what human beings can do. But what is technologically possible may not always be ethically desirable. Christian scholars have an important responsibility to contribute to ethical conversations surrounding artificial intelligence, biotechnology, environmental sustainability and other emerging developments.\n",
+      "text": "*What should we ask before we put a new technology to use? *\n\nScientific progress continually expands what human beings can do.  But what is technologically possible may not always be ethically desirable. \n\nChristian scholars have an important responsibility to contribute to ethical conversations surrounding artificial intelligence, biotechnology, environmental sustainability and other emerging developments.\n",
       "question": "What ethical questions are emerging within my academic discipline?",
       "practice": [
         "Examine one development in your field from a Christian ethical perspective."
@@ -101,7 +101,7 @@
     {
       "title": "Knowledge is meant to be shared",
       "ref": "1 Peter 4:10",
-      "text": "Much valuable academic knowledge remains inaccessible to ordinary people because it is confined to specialised journals, conferences and institutions. Christian scholars can serve others by making complex ideas understandable and useful. Sharing knowledge can be an expression of intellectual generosity.\n",
+      "text": "*Who could you help by sharing what you know?*\n\nMuch valuable academic knowledge remains inaccessible to ordinary people because it is confined to specialised journals, conferences and institutions. \n\nChristian scholars can serve others by making complex ideas understandable and useful. Sharing knowledge can be an expression of intellectual generosity.\n",
       "question": "Who could benefit from what I know but currently has little access to it?",
       "practice": [
         "Communicate one important insight from your discipline in simple, accessible language."
@@ -111,7 +111,7 @@
     {
       "title": "Academic spaces are places of witness",
       "ref": "Colossians 3:23–24",
-      "text": "Universities, laboratories and research institutions are places where people develop their understanding of the world and their aspirations for life. Christian academics can bear witness through intellectual honesty, professional integrity, respectful engagement, student mentoring and meaningful relationships.",
+      "text": "*How does your faith show in the way you work?*\n\nUniversities, laboratories and research institutions are places where people develop their understanding of the world and their aspirations for life. \n\nChristian academics can bear witness through intellectual honesty, professional integrity, respectful engagement, student mentoring and meaningful relationships.",
       "question": "What does faithful Christian presence look like in my academic environment?",
       "practice": [
         "Invest intentionally in the intellectual and personal development of a student or colleague."
@@ -121,7 +121,7 @@
     {
       "title": "Scholarship opens new possibilities for mission",
       "ref": " 1 Corinthians 12:4–7",
-      "text": "Christian scholars possess specialised knowledge, intellectual skills, professional networks and access to institutions that traditional missionary structures may not easily reach. By collaborating across disciplines, they can create new opportunities for Christian service. Churches and missionary organisations must learn to recognise and mobilise these intellectual resources.",
+      "text": "*What doors could your research open for Christian mission?*\n\nChristian scholars possess specialised knowledge, intellectual skills, professional networks and access to institutions that traditional missionary structures may not easily reach. \n\nBy collaborating across disciplines, they can create new opportunities for Christian service. Churches and missionary organisations must learn to recognise and mobilise these intellectual resources.",
       "question": "What possibilities for Christian mission does my academic expertise uniquely open up?",
       "practice": [
         "Connect with other Christian scholars and explore opportunities for collaborative service."
